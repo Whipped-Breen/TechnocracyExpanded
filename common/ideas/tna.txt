@@ -341,6 +341,11 @@ ideas = {
 				has_government = neutrality
 			}
 
+			allowed = {
+				NOT = { has_government = neutrality }
+				always = no
+			}
+
 			removal_cost = -1
 
 			picture = continental_hydrology
@@ -398,7 +403,7 @@ ideas = {
 				neutrality_acceptance = 100
 			}	
 		}
-		TNA_pacific_technate_idea = {
+		TNA_pacific_technate = {
 		
 			allowed_civil_war = {
 				OR = {

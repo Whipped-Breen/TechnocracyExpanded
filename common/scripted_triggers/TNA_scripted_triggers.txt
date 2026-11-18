@@ -1,7 +1,11 @@
 administration_support_trigger = {
 	custom_trigger_tooltip = {
 		tooltip = continental_quorum_tt
-		check_variable = { var = continental_support value = continental_quorum compare = greater_than_or_equals }
+		check_variable = {
+			var = continental_support
+			value = continental_quorum
+			compare = greater_than_or_equals
+		}
 	}
 }
 
@@ -157,21 +161,32 @@ is_latin_tna_state = {
 
 is_rebellion_tna_state = {
 	OR = {
-		state = 375
-		state = 372
 		state = 371
+		state = 372
 		state = 370
 		state = 367
+		state = 365
+		state = 366
+		state = 364
 	}
 }
 is_rebellion_tna_state_2 = {
 	OR = {
-		state = 364
-		state = 365
-		state = 366
-		state = 376
-		state = 389
+		state = 368
+		state = 363
 		state = 388
-		state = 387
+		state = 381
+	}
+}
+
+is_TOC_state = {
+	OR = {
+		is_on_continent = australia
+		is_core_of = FSM
+		state = 636
+		state = 641
+		state = 711
+		state = 712
+		state = 336
 	}
 }

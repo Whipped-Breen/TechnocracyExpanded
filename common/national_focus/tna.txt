@@ -6,10 +6,8 @@ focus_tree = {
 		
 		modifier = {
 			add = 20
-			AND = {
-				tag = USA
-				has_country_flag = technate
-			}
+			tag = USA
+			has_country_flag = technate
 		}
 	}
 	
@@ -119,7 +117,7 @@ focus_tree = {
 		completion_reward = {
 			USA_senate_large_support = yes
 			swap_ideas = { remove_idea = TNA_STV add_idea = TNA_adapt_senate }
-			remove_ideas = { home_of_the_free }
+			remove_ideas = home_of_the_free
 			add_popularity = { ideology = democratic popularity = 0.1 }
 		}
 	}
@@ -214,6 +212,18 @@ focus_tree = {
 		
 		completion_reward = {
 			PHI = { country_event = tna.5 }
+			effect_tooltip = {
+				PHI = {
+					set_cosmetic_tag = TAS_philippines
+					add_stability = -0.1
+					add_popularity = { ideology = neutrality popularity = 0.5 }
+					set_politics = {
+						ruling_party = neutrality
+						elections_allowed = no
+					}
+				}
+				set_autonomy = { target = PHI autonomy_state = autonomy_tech_puppet } 
+			}
 		}
 	}
 	focus = {
@@ -420,7 +430,8 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			add_ideas = TNA_dynamic_command_economy
+			add_ideas = civilian_economy
+			remove_ideas = TNA_company_resource_management 
 		}
 	}
 	focus = {
@@ -487,7 +498,7 @@ focus_tree = {
 				limit = {
 					362 = { is_owned_and_controlled_by = USA }
 				}
-				add_resource = { type = steel amount = 20 state = 362 }
+				add_resource = { type = steel amount = 60 state = 362 }
 			}
 			if = {
 				limit = {
@@ -792,7 +803,6 @@ focus_tree = {
 						state = 371
 						state = 370
 						state = 367
-						state = 366
 						state = 365
 						state = 365
 						state = 364
@@ -810,14 +820,11 @@ focus_tree = {
 						state = 374
 						state = 383
 						state = 384
-						state = 390
-						state = 389
 						state = 467
 						state = 683
 						state = 372
 						state = 373
 						state = 392
-						state = 391
 						state = 394
 						state = 393
 						state = 395
@@ -834,7 +841,6 @@ focus_tree = {
 						state = 471
 						state = 463
 						state = 387
-						state = 388
 						state = 470
 						state = 469
 						state = 472
@@ -1121,7 +1127,6 @@ focus_tree = {
 			all_state = {
 				OR = {
 					NOT = { is_core_of = MEX }
-					NOT = { is_owned_by = MEX }
 					AND = {
 						is_core_of = MEX
 						is_owned_or_subject_trigger = yes
@@ -1133,9 +1138,14 @@ focus_tree = {
 		completion_reward = {
 			MEX = {
 				country_event = tna.7
+				custom_effect_tooltip = needs_approval
 				effect_tooltip = {
-					custom_effect_tooltip = needs_approval 
-					ROOT = { puppet = MEX }
+					ROOT = {
+						set_autonomy = {
+							target = MEX 
+							autonomy_state = autonomy_tech_puppet 
+						}
+					}
 					transfer_navy = { target = ROOT }
 				}
 			}
@@ -1228,6 +1238,15 @@ focus_tree = {
 		cost = 10
 		
 		completion_reward = {
+			add_to_array = { TNA_canadian_provinces = 470 }# Alberta
+			add_to_array = { TNA_canadian_provinces = 473 }# British Columbia
+			add_to_array = { TNA_canadian_provinces = 467 }# Manitoba
+			add_to_array = { TNA_canadian_provinces = 465 }# New Brunswick
+			add_to_array = { TNA_canadian_provinces = 464 }# Nova Scotia
+			add_to_array = { TNA_canadian_provinces = 468 }# Saint Lawrence/Quebec
+			add_to_array = { TNA_canadian_provinces = 469 }# Saskatchewan
+			add_to_array = { TNA_canadian_provinces = 276 }# Ontario (Southern)
+			add_to_array = { TNA_canadian_provinces = 331 }# Newfoundland (& Labrador)
 			CAN = { 
 				country_event = tna.8 
 			}
@@ -1240,8 +1259,8 @@ focus_tree = {
 		relative_position_id = TNA_technocracy_in_canada
 		x = 0
 		y = 1
-		cost = 10
-		
+		cost = 5
+
 		bypass = {
 			all_state = {
 				OR = {
@@ -1251,6 +1270,17 @@ focus_tree = {
 						is_core_of = CAN
 						is_owned_or_subject_trigger = yes
 					}
+				}
+			}
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = canada_support_tt
+				check_variable = {
+					var = can.tech_popularity
+					value = can.check_popularity
+					compare = greater_than_or_equals
 				}
 			}
 		}
@@ -1342,12 +1372,24 @@ focus_tree = {
 					}
 
 				}
-				NOT = { has_war_with = USA }
+				NOT = { has_war_with = ROOT }
 			}
 		}
 		
 		completion_reward = {
-			HOL = { country_event = tna.2 }
+			HOL = {
+				country_event = tna.2
+				custom_effect_tooltip = needs_approval
+			}
+			effect_tooltip = {
+				every_state = {
+					limit = {
+						is_tna_state = yes
+						is_owned_by = HOL
+					}
+					ROOT = { transfer_state = PREV }
+				}
+			}
 		}
 	}
 	focus = {
@@ -1374,12 +1416,24 @@ focus_tree = {
 					}
 
 				}
-				NOT = { has_war_with = USA }
+				NOT = { has_war_with = ROOT }
 			}
 		}
 		
 		completion_reward = {
-			DEN = { country_event = tna.2 }
+			DEN = {
+				country_event = tna.2
+				custom_effect_tooltip = needs_approval
+			}
+			effect_tooltip = {
+				every_state = {
+					limit = {
+						is_tna_state = yes
+						is_owned_by = DEN
+					}
+					ROOT = { transfer_state = PREV }
+				}
+			}
 		}
 	}
 	focus = {
@@ -1408,12 +1462,24 @@ focus_tree = {
 					}
 
 				}
-				NOT = { has_war_with = USA }
+				NOT = { has_war_with = ROOT }
 			}
 		}
 		
 		completion_reward = {
-			FRA = { country_event = tna.2 }
+			FRA = {
+				country_event = tna.2
+				custom_effect_tooltip = needs_approval
+			}
+			effect_tooltip = {
+				every_state = {
+					limit = {
+						is_tna_state = yes
+						is_owned_by = FRA
+					}
+					ROOT = { transfer_state = PREV }
+				}
+			}
 		}
 	}
 	focus = {
@@ -1462,11 +1528,14 @@ focus_tree = {
 						original_tag = MEX
 					}
 				}
+				every_character = {
+					set_nationality = USA
+				}
 			}
 			hidden_effect = {
 				load_focus_tree = tna_focus
-
 				country_event = { id = tna_continental_control.1 days = 2 }
+				TNA_end_research_north_american_technate = yes
 
 				every_other_country = {
 					limit = {
@@ -1553,7 +1622,7 @@ focus_tree = {
 		relative_position_id = TNA_mosley_plot
 		x = -1
 		y = 1
-		cost = 5
+		cost = 10
 		
 		bypass = {
 			any_country = {
@@ -1566,7 +1635,7 @@ focus_tree = {
 			GER = { exists = no }
 			ENG = { 
 				NOT = { has_government = fascism }
-				fascism > 0.25
+				fascism > 0.29
 			}
 		}
 		
@@ -1579,7 +1648,10 @@ focus_tree = {
 					start_civil_war = { 
 						ideology = communism
 						size = 0.2
-					} 
+						keep_unit_leaders_trigger = {
+							always = yes
+						}
+					}
 				}
 			}
 		}
@@ -1607,7 +1679,7 @@ focus_tree = {
 			ENG = { 
 				has_war_with = GER
 				NOT = { has_government = fascism }
-				fascism > 0.5
+				fascism > 0.49
 			}
 		}
 		
@@ -1615,6 +1687,7 @@ focus_tree = {
 			ENG = {
 				start_civil_war = { 
 					ideology = fascism
+					size = party_popularity@fascism
 				}
 			}
 			hidden_effect = {
@@ -1639,7 +1712,7 @@ focus_tree = {
 						has_government = fascism
 					}
 					load_focus_tree = south_african_focus
-					set_capital = { state = 275 }
+#					set_capital = { state = 275 }
 					event_target:ENG_Mosley = {
 						puppet = PREV
 					}
@@ -1655,7 +1728,7 @@ focus_tree = {
 		relative_position_id = TNA_mosley_plot
 		x = 0
 		y = 2
-		cost = 10
+		cost = 5
 		
 		available = {
 			OR = {
@@ -1676,15 +1749,15 @@ focus_tree = {
 				}
 				country_event = { days = 1 id = tna.12 }
 			}
-			hidden_effect = {
-				every_country = {
-					limit = {
-						original_tag = SAF
-						has_government = fascism
-					}
-					country_event = { days = 1 id = tna.19 }
-				}
-			}
+		#	hidden_effect = {
+		#		every_country = {
+		#			limit = {
+		#				original_tag = SAF
+		#				has_government = fascism
+		#			}
+		#			country_event = { days = 1 id = tna.19 }
+		#		}
+		#	}
 		}
 	}
 	focus = {
@@ -1715,34 +1788,56 @@ focus_tree = {
 		cost = 10
 		
 		available = {
-			AST = { is_in_faction_with = USA }
-			NZL = { is_in_faction_with = USA }
+			AST = {
+				OR = {
+					strength_ratio = { tag = AST ratio > 1 }
+					is_in_faction_with = USA
+					exists = no
+				}
+			}
+			NZL = {
+				OR = {
+					strength_ratio = { tag = NZL ratio > 1 }
+					is_in_faction_with = USA
+					exists = no
+				}
+			}
 		}
 		
 		completion_reward = {
 			add_state_claim = 726
-			every_other_country = {
-				limit = {
-					capital_scope = {
-						is_on_continent = australia
+			effect_tooltip = {
+				every_other_country = {
+					limit = {
+						capital_scope = {
+							is_TOC_state = yes
+						}
 					}
-					NOT = { tag = PNG }
+					country_event = tna.16
 				}
-				country_event = tna.15
 			}
 			every_other_country = {
 				limit = {
 					any_owned_state = {
-						OR = {
-							is_on_continent = australia
-							state = 636
-							state = 641
-							state = 711
-						}
+						is_TOC_state = yes
 					}
-					NOT = { capital_scope = { is_on_continent = australia } }
+					capital_scope = {
+						is_TOC_state = no
+					}
 				}
-				country_event = tna.16
+				country_event = tna.18
+			}
+			hidden_effect = {
+				every_other_country = {
+					limit = {
+						capital_scope = {
+							is_TOC_state = yes
+						}
+						NOT = { tag = AST }
+					}
+					country_event = tna.16
+				}
+				AST = { country_event = tna.15 }
 			}
 		}
 	}
@@ -1904,7 +1999,7 @@ focus = {
 						is_tna_state = no
 					}
 				}
-			#	country_event = tna.21
+				country_event = tna.23
 				effect_tooltip = {
 					USA = {
 						diplomatic_relation = {
@@ -2042,6 +2137,10 @@ focus = {
 		
 		available = {
 			is_faction_leader = yes
+			any_country = {
+				has_country_flag = technate
+				is_in_faction_with = ROOT
+			}
 		}
 		
 		completion_reward = {
@@ -2049,6 +2148,7 @@ focus = {
 			every_other_country = {
 				limit = {
 					has_country_flag = technate
+					is_in_faction_with = ROOT
 				}
 				add_to_tech_sharing_group = TNA_research_sphere
 			}

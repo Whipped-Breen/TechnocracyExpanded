@@ -1,65 +1,55 @@
 ﻿##### Division Templates ####
+division_template = {
+	name = "Whiteshirt"
+
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 0 y = 2 }
+		motorized = { x = 1 y = 0 }
+		motorized = { x = 1 y = 1 }
+		motorized = { x = 1 y = 2 }
+	}
+	support = {
+		military_police = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+		recon = { x = 0 y = 2 }
+	}
+	priority = 1
+}
 ###### OOB ######
 units = {
-	division = {			
+	division = {			#1
 		name = "Whiteshirt Division"
-		location = 7588
+		location = 3957
 		division_template = "Whiteshirt"
 		start_experience_factor = 0.75
 		start_equipment_factor = 1	
 	}
-	division = {			
+	division = {			#2
 		name = "Whiteshirt Division"
-		location = 7588
+		location = 3957
 		division_template = "Whiteshirt"
 		start_experience_factor = 0.75
 		start_equipment_factor = 1	
 	}
-	division = {			
+	division = {			#3
 		name = "Whiteshirt Division"
-		location = 7588
+		location = 3957
 		division_template = "Whiteshirt"
 		start_experience_factor = 0.75
 		start_equipment_factor = 1	
 	}
-	division = {			
+	division = {			#4
 		name = "Whiteshirt Division"
-		location = 7588
+		location = 3957
 		division_template = "Whiteshirt"
 		start_experience_factor = 0.75
 		start_equipment_factor = 1	
 	}
-	division = {			
+	division = {			#5
 		name = "Whiteshirt Division"
-		location = 7588
-		division_template = "Whiteshirt"
-		start_experience_factor = 0.75
-		start_equipment_factor = 1	
-	}
-	division = {			
-		name = "Whiteshirt Division"
-		location = 7588
-		division_template = "Whiteshirt"
-		start_experience_factor = 0.75
-		start_equipment_factor = 1	
-	}
-	division = {			
-		name = "Whiteshirt Division"
-		location = 7588
-		division_template = "Whiteshirt"
-		start_experience_factor = 0.75
-		start_equipment_factor = 1	
-	}
-	division = {			
-		name = "Whiteshirt Division"
-		location = 7588
-		division_template = "Whiteshirt"
-		start_experience_factor = 0.75
-		start_equipment_factor = 1	
-	}
-	division = {			
-		name = "Whiteshirt Division"
-		location = 7588
+		location = 3957
 		division_template = "Whiteshirt"
 		start_experience_factor = 0.75
 		start_equipment_factor = 1	

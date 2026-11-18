@@ -84,101 +84,6 @@ TNA_administration_category = {
 	}
 }
 
-economy_decisions = {
-	tna_continental_infrastructure_0 = {
-
-		icon = GFX_decision_tna_railway
-
-		visible = { has_completed_focus = TNA_continental_design }
-
-		fire_only_once = yes
-
-		available = {
-			num_of_civilian_factories > 5
-			any_state = {
-				infrastructure < 3
-				infrastructure > 1
-				is_core_of = USA
-			}
-			administration_support_trigger = yes
-		}
-
-		highlight_states = {
-			highlight_states_trigger = { 
-				infrastructure < 3
-				infrastructure > 1
-				is_core_of = USA
-			}
-		}
-
-		modifier = { civilian_factory_use = 5 }
-
-		days_remove = 90
-
-		remove_effect  = {
-			every_state = {
-				limit = {
-					infrastructure < 3
-					infrastructure > 1
-					is_core_of = USA
-					is_owned_and_controlled_by = USA
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 1
-					instant_build = yes
-				}
-			}
-		}
-	}
-	tna_continental_infrastructure_1 = {
-
-		icon = GFX_decision_tna_railway
-
-		visible = { has_completed_focus = TNA_continental_design }
-
-		fire_only_once = yes
-
-		available = {
-			num_of_civilian_factories > 5
-			any_state = {
-				infrastructure < 4
-				infrastructure > 2
-				is_core_of = USA
-			}
-			administration_support_trigger = yes
-		}
-
-		highlight_states = {
-			highlight_states_trigger = { 
-				infrastructure < 4
-				infrastructure > 2
-				is_core_of = USA
-			}
-		}
-
-		modifier = { civilian_factory_use = 5 }
-
-		days_remove = 90
-
-		remove_effect  = {
-			every_state = {
-				limit = {
-					infrastructure < 4
-					infrastructure > 2
-					is_core_of = USA
-					is_owned_and_controlled_by = USA
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 1
-					instant_build = yes
-				}
-			}
-		}
-	}
-}
-
 prospect_for_resources = {
 	develop_canadian_oil_deposits = {
 		
@@ -335,7 +240,7 @@ prospect_for_resources = {
 			}
 		}
 	}
-	develop_greenland_steel_deposits = { #101
+	develop_greenland_steel_deposits = {
 		
 		icon = steel
 
@@ -389,7 +294,7 @@ prospect_for_resources = {
 			}
 		}
 	}
-	develop_greenland_oil_deposits = { #101
+	develop_greenland_oil_deposits = {
 		
 		icon = oil
 
@@ -491,7 +396,7 @@ TNA_urbanates_category = {
 	}
 }
 
-foreign_politics = {
+foreign_influence = {
 	TNA_philippines_independence = {
 		icon = generic_nationalism
 		allowed = {
@@ -501,8 +406,8 @@ foreign_politics = {
 			PHI = {
 				exists = yes
 				is_subject_of = USA
-				has_completed_focus = TNA_teknolohiya
 			}
+			has_completed_focus = TNA_teknolohiya
 		}
 		visible = {
 			has_country_flag = technate
@@ -556,7 +461,7 @@ foreign_politics = {
 			hidden_effect = {
 				PHI = {
 					drop_cosmetic_tag = yes
-					set_cosmetic_tag = TAS_philippines_neutrality
+					set_cosmetic_tag = TAS_philippines
 				}
 			}
 		}
@@ -577,7 +482,10 @@ foreign_politics = {
 		}
 		visible = {
 			has_country_flag = technate
-			country_exists = MEX
+			MEX = {
+				is_subject_of = ROOT
+				exists = yes
+			}
 		}
 
 		ai_will_do = {
@@ -631,13 +539,108 @@ TNA_functional_sequences_category = {
 			stability_factor = 0.05
 		}
 	}
+	tna_continental_infrastructure_0 = {
+
+		icon = GFX_decision_tna_railway
+
+		visible = { has_completed_focus = TNA_continental_design }
+
+		fire_only_once = yes
+
+		available = {
+			num_of_civilian_factories > 5
+			any_state = {
+				infrastructure < 3
+				infrastructure > 1
+				is_core_of = USA
+			}
+			administration_support_trigger = yes
+		}
+
+		highlight_states = {
+			highlight_states_trigger = { 
+				infrastructure < 3
+				infrastructure > 1
+				is_core_of = USA
+			}
+		}
+
+		modifier = { civilian_factory_use = 5 }
+
+		days_remove = 90
+
+		remove_effect  = {
+			every_state = {
+				limit = {
+					infrastructure < 3
+					infrastructure > 1
+					is_core_of = USA
+					is_owned_and_controlled_by = USA
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	tna_continental_infrastructure_1 = {
+
+		icon = GFX_decision_tna_railway
+
+		visible = { has_completed_focus = TNA_continental_design }
+
+		fire_only_once = yes
+
+		available = {
+			num_of_civilian_factories > 5
+			any_state = {
+				infrastructure < 4
+				infrastructure > 2
+				is_core_of = USA
+			}
+			administration_support_trigger = yes
+		}
+
+		highlight_states = {
+			highlight_states_trigger = { 
+				infrastructure < 4
+				infrastructure > 2
+				is_core_of = USA
+			}
+		}
+
+		modifier = { civilian_factory_use = 5 }
+
+		days_remove = 90
+
+		remove_effect  = {
+			every_state = {
+				limit = {
+					infrastructure < 4
+					infrastructure > 2
+					is_core_of = USA
+					is_owned_and_controlled_by = USA
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
 	TNA_enginearing_greenland = {
 		icon = infiltrate_state
 		available = {
 			101 = { is_controlled_by = ROOT }
 		}
 		visible = {
-			101 = { is_controlled_by = ROOT }
+			101 = { 
+				is_controlled_by = ROOT 
+				NOT = { has_state_flag = TNA_enginearing_greenland }
+			}
 		}
 		cost = 50
 		days_remove = 90
@@ -672,7 +675,7 @@ TNA_functional_sequences_category = {
 	}
 }
 operations = {
-	TNA_war_with_soviet_union = {
+	TNA_war_FROM = {
 
 		icon = generic_ignite_civil_war
 
@@ -681,9 +684,8 @@ operations = {
 		}
 
 		visible = {
-			has_completed_focus = TNA_pacific_technate
 			FROM = {
-				has_country_flag = FROM_refused
+				has_country_flag = tna_FROM_refused
 			}
 		}
 
@@ -695,19 +697,25 @@ operations = {
 			factor = 1
 		}
 
-		target_array = countries
+		target_array = global.countries
 
 		target_trigger = {
 			FROM = {
-				has_country_flag = FROM_refused
+				has_country_flag = tna_FROM_refused
 			}
 		}
 
 		complete_effect = {
+			hidden_effect = {
+				ENG = {
+					end_puppet = FROM
+					remove_from_faction = FROM
+				}
+			}
 			declare_war_on = { target = FROM type = puppet_wargoal_focus }
 			every_other_country = {
 				limit = {
-					has_cosmetic_tag = TOC_australia_technate
+					has_country_flag = TNA_accepted_pacific
 				}
 				declare_war_on = { target = FROM type = puppet_wargoal_focus }
 			}
@@ -720,15 +728,15 @@ TNA_technocracy_in_canada = {
 
 		icon = generic_civil_support
 
-		cancel_trigger = {
-			hidden_trigger = {
-				has_civil_war = yes
-			}
+		available = {
+			NOT = { focus_progress = { focus = TNA_canada progress > 0.035 } }
 		}
 		
-		fire_only_once = no
-		
-		cost = 0
+		cancel_trigger = {
+			CAN = {
+				has_government = neutrality
+			}
+		}
 
 		days_remove = 30
 
@@ -736,11 +744,18 @@ TNA_technocracy_in_canada = {
 			CAN = {
 				add_to_variable = { TNA_tpc_neutrality_drift = 0.04 }
 			}
+			custom_effect_tooltip = civil_technocracy_support_tt
 		}
 
 		remove_effect = {
-			CAN = {
-				add_to_variable = { TNA_tpc_neutrality_drift = -0.04 }
+			if = {
+				limit = {
+					NOT = { focus_progress = { focus = TNA_canada progress > 0.035 } }
+				}
+				CAN = {
+					add_to_variable = { TNA_tpc_neutrality_drift = -0.04 }
+					TNA_canada_support_time = yes
+				}
 			}
 		}
 		
@@ -754,7 +769,7 @@ TNA_technocracy_in_canada = {
 		icon = generic_political_discourse
 
 		available = {
-			
+			congress_low_support_trigger = yes
 		}
 
 		visible = {
@@ -764,7 +779,7 @@ TNA_technocracy_in_canada = {
 			}
 		}
 		
-		cost = 26
+		cost = 75
 		
 		complete_effect = {
 			CAN = { set_country_flag = open_up_political_discourse_technocracy }
@@ -782,11 +797,14 @@ TNA_technocracy_in_canada = {
 		days_remove = 7
 		   
 		available = {
-			
+			NOT = {
+				has_country_flag = TNA_CAN_rally_in_progress
+				focus_progress = { focus = TNA_canada progress > 0.035 }
+			}
 		}
 
 		state_target = yes
-		on_map_mode = map_only
+#		on_map_mode = map_only
 
 		visible = {
 			CAN = {
@@ -798,48 +816,37 @@ TNA_technocracy_in_canada = {
 			}
 		}
 
-		target_array = CAN.core_states
+		target_array = TNA_canadian_provinces
 
 		target_trigger = {
 			FROM = {
-				NOT = {
-					has_state_flag = TNA_CAN_rally_flag
-				}
+				NOT = { has_state_flag = TNA_CAN_rally_flag }
+				is_owned_by = CAN
 			}
 		}
 		
 		fire_only_once = yes
 		
-		cost = 75
+		cost = 25
+
+		complete_effect = {
+			set_country_flag = TNA_CAN_rally_in_progress
+			save_event_target_as = TNA_CAN_rally_state
+		}
 		
 		remove_effect = {
 			FROM = { set_state_flag = TNA_CAN_rally_flag }
+			clr_country_flag = TNA_CAN_rally_in_progress
 			CAN = {
 				random_list = {
-					25 = {
-						country_event = { id = mtg_britain.57 days = 1 }
-						effect_tooltip = {
-							add_stability = -0.041
-							add_popularity = { ideology = neutrality popularity = 0.027 }
-						}
+					30 = {
+						country_event = { id = TNA.20 days = 1 }
 					}
 					50 = {
-						country_event = { id = mtg_britain.58 days = 1 }
-						effect_tooltip = {
-							add_stability = -0.054
-							add_popularity = { ideology = neutrality popularity = 0.027 }
-						}
+						country_event = { id = TNA.21 days = 1 }
 					}
-					25 = {
-						modifier = {
-							factor = 0.2
-							has_country_flag = ENG_restrained_march_flag
-						}
-						country_event = { id = mtg_britain.59 days = 1 }
-						effect_tooltip = {
-							add_stability = -0.081
-							add_popularity = { ideology = neutrality popularity = 0.027 }
-						}
+					20 = {
+						country_event = { id = TNA.22 days = 1 }
 					}
 				}
 			}
@@ -853,39 +860,44 @@ TNA_technocracy_in_canada = {
 			}
 		}
 	}
-	
-	TNA_CAN_hold_the_technocracy_national_referendum = {
+	TNA_discredit_government_canada = {
 
 		icon = generic_political_discourse
 
 		available = {
-			neutrality > 0.5
+			CAN = {
+				fascism < 0.8
+				democratic < 0.8
+				communism < 0.8
+				neutrality < 0.8
+			}
+			NOT = { focus_progress = { focus = TNA_canada progress > 0.035 } }
 		}
 
 		visible = {
 			CAN = {
 				NOT = { has_government = neutrality }
-				OR = {
-					neutrality > 0.6
-					has_country_flag = open_up_political_discourse_technocracy
-				}
+				has_country_flag = open_up_political_discourse_technocracy
 			}
 		}
 		
 		fire_only_once = yes
 		
-		cost = 75
+		cost = 50
 		
 		complete_effect = {
-			country_event = { id = political.18 }
+			CAN = {
+				add_stability = -0.010
+				add_popularity = {
+					ideology = CAN
+					popularity = -0.1
+				}
+				TNA_canada_support_time = yes
+			}
 		}
 		
 		ai_will_do = {
-			factor = 210
-			modifier = {
-				CAN = { neutrality > 0.6 }
-				factor = 10
-			}
+			factor = 1
 		}
 	}
 }
@@ -1458,6 +1470,7 @@ TNA_europe_category = {
 			LUX = { has_idea = TNA_teu }
 			WGR = { has_idea = TNA_teu }
 			ITA = { has_idea = TNA_teu }
+			ENG = { has_political_power > 99 }
 		}
 		visible = {
 			has_completed_focus = TNA_technate_of_europe
@@ -1467,10 +1480,15 @@ TNA_europe_category = {
 		}
 		fire_only_once = yes
 		days_remove = 90
-		cost = 200
+		cost = 100
 		modifier = {
 			political_power_gain = -0.5
 			civilian_factory_use = 2
+		}
+		complete_effect = {
+			ENG = {
+				add_political_power = -100
+			}
 		}
 		remove_effect = {
 			ENG = { country_event = teu.1 }
@@ -1481,6 +1499,25 @@ TNA_europe_category = {
 					NOT = { original_tag = ENG }
 				}
 				country_event = { id = teu.2 }
+			}
+			if = {
+				limit = {
+					is_debug = yes
+				}
+				every_other_country = {
+					limit = {
+						OR = {
+							tag = FRA
+							tag = HOL
+							tag = BEL
+							tag = LUX
+							tag = WGR
+							tag = GER
+							tag = ITA
+						}
+					}
+					country_event = { id = teu.2 }
+				}
 			}
 		}
 	}

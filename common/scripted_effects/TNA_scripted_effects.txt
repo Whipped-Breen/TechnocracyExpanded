@@ -82,6 +82,29 @@ TNA_recalc_administration_icon_frames = {
 	set_variable = { current_continental_icon_frame = continental_temp }
 }
 
+TNA_canada_support_time = {
+	set_variable = { tni_drf = can.TNA_tpc_neutrality_drift }
+	add_to_variable = { tni_drf = 0.03 }
+
+	set_temp_variable = { tni_cmt = 35 }
+	multiply_temp_variable = { tni_cmt = tni_drf }
+
+	set_variable = { check_popularity = 50 }
+	subtract_from_variable = { check_popularity = tni_cmt }
+
+	set_variable = { tech_popularity = party_popularity_100@neutrality }
+
+	set_variable = { growth_days = check_popularity }
+	subtract_from_variable = { growth_days = tech_popularity }
+	divide_variable = { growth_days = tni_drf }
+	round_variable = growth_days
+
+	if = {
+		limit = { check_variable = { growth_days < 0 } }
+		set_variable = { growth_days = 0 }
+	}
+}
+
 TNA_join_research_sphere = {
 	if = {
 		limit = {
@@ -93,13 +116,40 @@ TNA_join_research_sphere = {
 	}
 }
 
+TNA_join_research_north_american_technate = {
+	if = {
+		limit = {
+			USA = {
+				NOT = { has_cosmetic_tag = TNA_north_american_technate }
+			}
+		}
+		USA = {
+			if = {
+				limit = {
+					NOT = { is_in_tech_sharing_group = TNA_north_american_technate }
+				}
+				add_to_tech_sharing_group = TNA_north_american_technate
+			}
+		}
+		add_to_tech_sharing_group = TNA_north_american_technate
+	}
+}
+TNA_end_research_north_american_technate = {
+	every_country = {
+		limit = {
+			is_in_tech_sharing_group = TNA_north_american_technate
+		}
+		remove_from_tech_sharing_group = TNA_north_american_technate
+	}
+}
+
 TNA_join_technate = {
 	ROOT = {
 		if = {
 			limit = {
 				original_tag = MEX
 			}
-			MEX = { country_event = tna.7 }
+			MEX = { country_event = tna.7 retire_character = MEX_lazaro_cardenas }
 		}
 		if = {
 			limit = {
@@ -117,7 +167,7 @@ TNA_join_technate = {
 			limit = {
 				original_tag = AST
 			}
-			AST = { country_event = tna.18 }
+			AST = { country_event = tna.15 }
 		}
 	#	if = {
 	#		limit = {

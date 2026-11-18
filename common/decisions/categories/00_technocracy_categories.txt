@@ -61,9 +61,11 @@ TNA_europe_category = {
 	allowed = {
 		original_tag = USA
 	}
+	priority = 100
 }
 TNA_technocracy_in_canada = {
 	icon = generic_crisis
+	scripted_gui = TNA_canada_scripted_decision_ui
 	allowed = {
 		original_tag = USA
 	}
@@ -72,6 +74,7 @@ TNA_technocracy_in_canada = {
 			CAN = { has_dynamic_modifier = { modifier = TNA_technocracy_in_canada } }
 			CAN = { has_idea = TNA_technocracy_in_canada }
 		}
+		country_exists = CAN
 	}
 
 	priority = 80

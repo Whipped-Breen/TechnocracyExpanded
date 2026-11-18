@@ -28,4 +28,8 @@ spriteTypes = {
 		name = "GFX_modifier_continental_hydrology"
 		texturefile = "gfx/interface/ideas/continental_hydrology.dds"
 	}
+	spriteType = {
+		name = "GFX_tna_research_sphere"
+		texturefile = "gfx/interface/technology_sharing/technocracy.dds"
+	}
 }

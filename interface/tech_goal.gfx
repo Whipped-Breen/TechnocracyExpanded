@@ -41,20 +41,12 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/central_america.dds"
 	}
 	spriteType = {
-		name = "GFX_goal_production_consumption_monitoring"
-		texturefile = "gfx/interface/goals/production_consumption_monitoring.dds"
-	}
-	spriteType = {
 		name = "GFX_goal_education_reform"
 		texturefile = "gfx/interface/goals/education_reform.dds"
 	}
 	spriteType = {
 		name = "GFX_goal_tna_canada"
 		texturefile = "gfx/interface/goals/tna_canada.dds"
-	}
-	spriteType = {
-		name = "GFX_goal_energy_certificate"
-		texturefile = "gfx/interface/goals/focus_energy_certificate.dds"
 	}
 	spriteType = {
 		name = "GFX_goal_computing_machine"
@@ -79,9 +71,5 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_goal_joule"
 		texturefile = "gfx/interface/goals/joule.dds"
-	}
-	spriteType = {
-		name = "GFX_goal_continuous_energy_registration"
-		texturefile = "gfx/interface/goals/continuous_energy_registration.dds"
 	}
 }

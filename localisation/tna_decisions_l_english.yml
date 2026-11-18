@@ -38,11 +38,13 @@
  tna_continental_infrastructure_2:0 "Continental Infrastructure Tier III"
  tna_continental_infrastructure_3:0 "Continental Infrastructure Tier IV"
  tna_continental_infrastructure_4:0 "Continental Infrastructure Tier V"
- TNA_south_america_railway_0:0 "Cundinamarca-Ecuador"
- TNA_south_america_railway_1:0 "Ecuador-Lima"
- TNA_south_america_railway_2:0 "Lima-Arequipa"
- TNA_south_america_railway_3:0 "Pampas-Uruquay"
- TNA_south_america_railway_4:0 "Miranda-Rio Grande do Norte"
+ TNA_CAN_expand_civil_technocracy_support:0 "Expand Civil Support"
+ TNA_CAN_expand_civil_technocracy_support_desc:1 "We must ensure the continuing spread of support for our cause among the people, and encourage them to publicly challenge the authority of the present government. As the position of the government is increasingly undermined and civil unrest continues to mount, it will become easier for us to achieve our goals. This holds especially true if, unlike a legal change in government, these goals involves a more... sinister means of regime change."
+ TNA_CAN_open_up_political_discourse_technocracy:0 "Open Up Political Discourse"
+ TNA_CAN_open_up_political_discourse_technocracy_desc:0 "We must open up the acceptance of diverging viewpoints in the government. Perhaps this will eventually make it possible to affect a peaceful change in the politics of [CAN.GetNameDef]."
+ TNA_CAN_rally:0 "Hold Speech in [From.GetName]"
+ TNA_discredit_government_canada:0 "Discredit Government of [CAN.GetNameDef]"
+ TNA_war_FROM:0 "Coup De Main on [FROM.GetNameDef]"
 
  ###CUSTOM TOOLTIPS###
  land_cores:0 "Get cores on all the states required"
@@ -52,6 +54,7 @@
  hispanic_industry_tt:0 "Controls §Yall§! Hispanic majority Technate states."
  civil_war:0 "§RWill lead to a civil war.§!"
  become_puppet:0 "§RWe will become a puppet.§!"
+ civil_technocracy_support_tt:0 "Daily Technocracy support will §Gincrease§! by §Y4%§!"
  add_to_congress:0 "Restructures Congress to fit the new system."
  add_to_research:0 "One research slot is attained from assimilated countries."
  research_pool_north_america:0 "Creats North American research pool."
@@ -64,6 +67,7 @@
  teknolohiya_guam_tt:0 "[PHI.GetNameDef] will get control of our west pacific islands."
 
  TNA_support_in_progress:0 " Support in progress"
+ TNA_CAN_rally_in_progress:0 " Speach in progress"
 
  war_plans_division_tt:0 "Has completed focus §YWar Plans Division§!"
  main_battle_tanks_tt:0 "Has completed focus §YMain Battle Tanks§!"
@@ -81,4 +85,7 @@
  tna_social_relations_text:0 "Director of Social Relations:\n§Y Stuart Chase§!"
  tna_area_control_text:0 "Director of Area Control:\n§Y Benton MacKaye§!"
 
- 
+ ###Canada###
+ tna_canada_scripted_decision_ui:0 "Support in Canada"
+ tna_canada_scripted_decision_support_amount:0 "Current Support §Y[?can.tech_popularity]%§! Out of §G[?can.check_popularity]%§! Needed"
+ tna_canada_scripted_decision_growth_amount:0 "§Y[?can.growth_days]§! Days at §G[?can.tni_drf]%§! per day"

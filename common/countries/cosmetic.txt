@@ -5,27 +5,27 @@ TNA_the_design_cosmetic = {
 
 TNA_north_american_technate = {
     color = rgb { 135 135 135 }
-	color_ui = rgb { 150 150 150 }
+	color_ui = rgb { 135 135 135 }
 }
 
 TEU_britain = {
     color = rgb { 160 160 160 }
-	color_ui = rgb { 150 150 150 }
+	color_ui = rgb { 135 135 135 }
 }
 
 TEU_european_technate = {
   	color = rgb { 0 0 130 }
-	color_ui = rgb { 150 150 150 }
+	color_ui = rgb { 135 135 135 }
 }
 
 TAS_japan = {
-    color = rgb { 135 135 135 }
-	color_ui = rgb { 150 150 150 }
+    color = rgb { 165 165 165 }
+	color_ui = rgb { 135 135 135 }
 }
 	
 TOC_australia_technate = {
-    color = rgb { 105 140 120 }
-	color_ui = rgb { 150 150 150 }
+    color = rgb { 105 135 135 }
+	color_ui = rgb { 135 135 135 }
 }
 
 ENG_MOSL = {

@@ -11,24 +11,24 @@
  tna.2.a:0 "We cannot controll it, nor fight them in a war."
  tna.2.b:0 "It's our teratory!"
 
- tna.4.t:0 "[FROM.GetNameDef] Refuses our offer"
- tna.4.desc:0 "The [From.GetRulingParty] has foolishly decided to cling onto there colonies in America, but since they have no army to defend them we can just seize them.\n Buy recruiting personnel from within the Coast Guard, discharging them, but retaining their ratings, we can form the nucleus of an armed guard to create a legal fiction that would avoid charges of an [USA.GetAdjective] invasion of [FROM.GetNameDef]."
- tna.4.a:0 "Seize them anyway."
-
+ tna.3.t:0 "[FROM.GetNameDef] Refuses our offer"
+ tna.3.desc:0 "The [From.GetRulingPartyLong] has foolishly decided to cling onto there colonies in America, but since they have no army to defend them we can just seize them.\nBuy recruiting personnel from within the Coast Guard, discharging them, but retaining their ratings, we can form the nucleus of an armed guard to create a legal fiction that would avoid charges of an [USA.GetAdjective] invasion of [FROM.GetNameDef]."
+ tna.3.a:0 "Seize them anyway."
+ 
  tna.4.t:0 "[USA.GetNameDef] Seizes Land"
- tna.4.d:0 "Amidst the current war [USA.GetNameDef] has seized our land in the Americas."
- tna.4.a:0 "That's unfortunate"
+ tna.4.d:0 "Amidst the current war [USA.GetRulingParty] has seized our land in the Americas."
+ tna.4.a:0 "That is unfortunate"
  
  tna.5.t:0 "Change in Government"
- tna.5.desc:0 "[USA.GetNameDef]  have modified an article of the Constitution that makes the executive branch of a country a council of expertees instead of a cabinet of ministers. As a pseudo-independent nation led by [USA.GetNameDef] we have to follow orders."
+ tna.5.desc:0 "[USA.GetNameDef] have modified an article of the Constitution that makes the executive branch of a country a council of expertees instead of a cabinet of ministers. As a pseudo-independent nation led by [USA.GetNameDef] we have to follow orders."
  tna.5.a:0 "Fine..."
  
  tna.6.t:0 "Submission to the Technate"
- tna.6.desc:0 "[USA.GetNameDef]  are offering us to join the new Technate that will span across North America. This project will allow a better future for all north americans. They promise to keep our integrated country as an aoutonomous region with customs and traditions intact. However, by accepting this treaty he wave to accept the terms of giving up the current political system to a new one led by [USA.GetNameDef]. If we refuse, they'll have no other choice but to declare war. What should we do?"
+ tna.6.desc:0 "[USA.GetNameDef] are offering us to join the new Technate that will span across North America. This project will allow a better future for all north americans. They promise to keep our integrated country as an aoutonomous region with customs and traditions intact. However, by accepting this treaty he wave to accept the terms of giving up the current political system to a new one led by [USA.GetNameDef]. If we refuse, they'll have no other choice but to declare war. What should we do?"
  tna.6.a:0 "For a better future"
  tna.6.b:0 "Who are they to harm sovereignity?"
  
- tna.7.t:0 "Mexican submission to the Technate"
+ tna.7.t:0 "[MEX.GetAdjective] submission to the Technate"
  tna.7.desc:0 "[USA.GetNameDef] are offering us to join the new Technate that will span across North America. This project will allow a better future for all north americans. They promise to keep our integrated country as an aoutonomous region with customs and traditions intact. However, by accepting this treaty he wave to accept the terms of giving up the current political system to a new one led by [USA.GetNameDef]. If we refuse, they'll have no other choice but to declare war. What should we do?"
  tna.7.a:0 "For a better future"
  tna.7.b:0 "Who are they to harm sovereignity?"
@@ -51,10 +51,13 @@
  tna.9.a:0 "We would have too many enemies to fight"
  tna.9.b:0 "We shall never surrender any land of the Empire!"
  
- tna.10.t:0 "The [USA.GetName] Demand British West Indies"
- tna.10.desc:0 "The [USA.GetName] are demanding our Caribbean possessions as their plan to achieve a continental Empire. We're busy fighting the germans and it'll be hard to fight on two fronts. It is advised to avoid any armed conflict with more countries. What should we do?"
- tna.10.a:0 "We would have too many enemies to fight"
- tna.10.b:0 "We shall never surrender any land of the Empire!"
+ tna.10.t:0 "[From.GetNameDefCap] accepts Destroyers for West Indies Agreement"
+ tna.10.desc:0 "British Prime Minister [From.GetLeader] has signaled his acceptance of the terms of the Destroyers for West Indies Agreement. A group of [From.GetAdjective] naval officers has arrived to inspect the destroyers and oversee the transfer.\n\n There is evidently still some work to do as several [From.GetAdjective] officers seem a little concerned about the sheer amount and thickness of guano and rust on the ships to be transfered."
+ tna.10.a:0 "Beggars can't be choosers."
+
+ tna.11.t:0 "[From.GetNameDefCap] Refuses"
+ tna.11.d:0 "[From.GetLeader] has reacted with deep consternation to our diplomatic note. In his answer, he declared that [From.GetNameDef] has a long and proud history of independence and sovereignity and would never permit a foreign power to enforce its will on them.\n\nHe further implored [USA.GetLeader] to consider the ramifications of a war on this issue, which would surely see [USA.GetNameDef] labeled the largest threat to peace and would have unimaginable consequences."
+ tna.11.a:0 "Brave words from someone so weak."
  
  tna.12.t:0 "Join The Scientific Revolution"
  tna.12.desc:0 "The [USA.GetName] are offering us to join their faction as the beacon of technocracy in Europe. We must take into account that we've been heavily aided by [TNA.GetNameDef]. What should we do?"
@@ -62,8 +65,35 @@
  tna.12.b:0 "Is this a joke?"
  
  tna.14.t:0 "Technocratic Japan"
- tna.14.desc:0 "The technocrats want to create the Technocratic Japanese Archipelago"
+ tna.14.desc:0 "The [FROM.GetRulingParty] want to create the Technocratic Japanese Archipelago"
  tna.14.a:0 "Hai"
+
+ tna.15.t:0 "Become the Technate of The Pacific"
+ tna.15.desc:0 "The [USA.GetName] are offering us to join their faction as the beacon of technocracy in The Pacific. We must take into account that we've been heavily aided by [TNA.GetNameDef]. What should we do?"
+ tna.15.a:0 "For a better future"
+ tna.15.b:0 "Is this a joke?"
+
+ tna.16.t:0 "Join Technate of The Pacific"
+ tna.18.t:0 "Secede to the Technate of The Pacific"
+ tna.18.desc:0 "The [USA.GetName] are asking us to secede our territory to their faction to join the beacon of technocracy in The Pacific. What should we do?"
+
+ tna.17.t:0 "[From.GetNameDefCap] Refuses"
+ tna.17.desc:0 "The government of [From.GetNameDef] has refused to even meet with our delegation, claiming that there are no outstanding issues between our nations. However, the military attaches in [GET_AUSTRALIA_NEW_ZEALAND_STATUS] have reported a significant increase in military maneuvers recently."
+ tna.17.a:0 "We have no choice but to use force."
+
+ tna.20.t:0 "Successful Speech in [TNA_CAN_rally_state.GetName]"
+ tna.20.desc:0 "The march in [TNA_CAN_rally_state.GetName] was a tremendous success; counter-protests were at a minimum. The surge of popularity that resulted from this has allowed us to make significant political gains to the benefit of our movement in [CAN.GetNameDef]."
+ tna.20.a:0 "Marching on inexorably to victory!"
+
+ tna.21.t:0 "Speech in [TNA_CAN_rally_state.GetName]"
+ tna.21.desc:0 "Despite some counter-protests and minor clashes, the march in [TNA_CAN_rally_state.GetName] was a success. We continue marching onwards towards total political victory."
+ tna.21.a:0 "None can stand in the way of progress."
+
+ tna.22.t:0 "Riot in [TNA_CAN_rally_state.GetName]"
+ tna.22.desc:0 "The march in [TNA_CAN_rally_state.GetName] resulted in huge counter-protests and extensive street-fighting. Despite large numbers of wounded, our Members managed to hold their own against the troubleshooters until police intervened."
+ tna.22.a:0 "What are a few broken eggs in the face of the future of the nation?"
+
+ tna.23.t:0 "Join South American Dominance"
  
  tna_continental_control.2.t:0 "Continental controller votes for Government Proposal"
  tna_continental_control.2.desc:0 "In a recent vote, a continental controller has surprisingly switched sides to vote for a government proposal. While the issue itself was fairly minor, the public vote of support from a previously outspoken critic of [USA.GetLeader] has raised many eyebrows around 8741.\n\nSome analysts believe that this example will lead additional senators to reconsider their stance."
@@ -109,8 +139,8 @@
  tna_civil_war.16.desc:1 "According to a confidential support from the Department of Commerce, a growing number of industrialists in the northern parts of the US have made plans to move production to other states after a number of strikes were called by unions, demanding higher wages and shorter workdays. A climate of deep worry has set in in the business community, with many arguing that it is becoming increasingly difficult to turn a reasonable profit in states that will not act to suppress these strikers."
  tna_civil_war.16.a:1 "An absurd and unamerican position."
  tna_civil_war.20.t:1 "The Dallas Rebellion"
- tna_civil_war.20.desc:1 "The series of protests against the President have at last reached a climax. Yesterday, after the march had reached its destination in the center of Dallas, the protesters did not disperse to go home. Instead, they broke into smaller groups and seized vital locations around the city. By nightfall, they had full control of the city. The police have largely gone over to the protesters, and the governor of Texas has refused to send in the National Guard.\n\nA "Dallas Citizen Committee" has taken over control of the city and is reportedly cooperating with the rebels. Other states in democratic south have passed motions of support, stating that they no longer consider themselves bound by any law signed by [USA.GetLeader]. Instead, they call on all other state governments in the United States to declare the [USA.GetLeader] deposed, Congress dissolved and to hold new elections.\n\nWhile parts of the military remain on our side, entire formations have informed their officers that they would not obey orders to crush the rebellion."
- tna_civil_war.20.a:1 "Not a sigal star will be removed from our flag! - not yet anyway."
+ tna_civil_war.20.desc:1 "The series of protests against the President have at last reached a climax. Yesterday, after the march had reached its destination in the center of New Orleans, the protesters did not disperse to go home. Instead, they broke into smaller groups and seized vital locations around the city. By nightfall, they had full control of the city. The police have largely gone over to the protesters, and the governor of Louisiana has refused to send in the National Guard.\n\nA "New Orleans Citizen Committee" has taken over control of the city and is reportedly cooperating with the rebels. Other states in democratic south have passed motions of support, stating that they no longer consider themselves bound by any law signed by [USA.GetLeader]. Instead, they call on all other state governments in the United States to declare the [USA.GetLeader] deposed, Congress dissolved and to hold new elections.\n\nWhile most of the military remain on our side, entire formations have informed their officers that they would not obey orders to crush the rebellion."
+ tna_civil_war.20.a:1 "No."
 
  teu.1.t:0 "The European Technate"
  teu.1.desc:0 "[USA.GetNameDef] are offering us to join their faction as the beacon of technocracy in Europe. We must take into account that we've been heavily aided by [TNA.GetNameDef]. What should we do?"

@@ -149,6 +149,10 @@ USA_congress = {
 		icon = eng_trade_unions_support
 		available = {
 			has_completed_focus = TNA_adapt_senate
+			OR = {
+				check_variable = { senators_support < senators_total }
+				check_variable = { representatives_support < representatives_total }
+			}
 		}
 		visible = { has_focus_tree = tna_focus }
 		cost = 35
@@ -460,10 +464,15 @@ USA_congress = {
 				not = { is_core_of = ROOT }
 			}
 			political_power_daily > 0.1
+			NOT = { has_completed_focus = TNA_the_design }
 		}
 		visible = {
 			463 = {
 				is_fully_controlled_by = USA
+			}
+			NOT = {
+				has_country_flag = delete_congress
+				has_cosmetic_tag = TNA_north_american_technate
 			}
 		}
 		ai_will_do = {
@@ -493,10 +502,15 @@ USA_congress = {
 				not = { is_core_of = ROOT }
 			}
 			political_power_daily > 0.1
+			NOT = { has_completed_focus = TNA_the_design }
 		}
 		visible = {
 			629 = {
 				is_fully_controlled_by = USA
+			}
+			NOT = {
+				has_country_flag = delete_congress
+				has_cosmetic_tag = TNA_north_american_technate
 			}
 		}
 		ai_will_do = {
@@ -525,10 +539,15 @@ USA_congress = {
 				not = { is_core_of = ROOT }
 			}
 			political_power_daily > 0.1
+			NOT = { has_completed_focus = TNA_the_design }
 		}
 		visible = {
 			686 = {
 				is_fully_controlled_by = USA
+			}
+			NOT = {
+				has_country_flag = delete_congress
+				has_cosmetic_tag = TNA_north_american_technate
 			}
 		}
 		ai_will_do = {
@@ -599,7 +618,9 @@ USA_congress = {
 
 		}
 		visible = {
-			has_completed_focus = USA_union_representation_act
+			OR = {
+				has_completed_focus = USA_union_representation_act
+			}
 		}
 		days_re_enable = 180
 		cost = 50
