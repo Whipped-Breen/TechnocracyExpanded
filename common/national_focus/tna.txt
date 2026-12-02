@@ -1720,9 +1720,9 @@ focus_tree = {
 						has_government = fascism
 					}
 					load_focus_tree = south_african_focus
-#					set_capital = { state = 275 }
+					set_capital = { state = 275 }
 					event_target:ENG_Mosley = {
-						puppet = PREV
+						set_autonomy = { target = PREV autonomous_state = autonomy_satellite end_civil_wars = no }
 					}
 				}
 				news_event = { id = tech_news.005 days = 1 }
