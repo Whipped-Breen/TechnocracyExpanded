@@ -483,10 +483,10 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_central_management
+			picture = NORDIC_industry_communist
 
 			modifier = {
-				conscription = -0.05
+				conscription = -0.02
 			}
 			
 			equipment_bonus = {
