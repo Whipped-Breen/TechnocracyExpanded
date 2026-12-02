@@ -466,11 +466,11 @@ country_event = {
 			custom_effect_tooltip = usa.4.a.tt
 			hidden_effect = {
 				if = {
-					limit = { not = { has_dlc = "Man the Guns" } }
-					ENG = {	load_oob = "ENG_destroyers_for_bases" }
+					limit = { has_dlc = "Man the Guns" }
+					ENG = {	load_oob = "ENG_destroyers_for_bases_mtg" }
 				}
 				else = {
-					ENG = {	load_oob = "ENG_destroyers_for_bases_mtg" }
+					ENG = {	load_oob = "ENG_destroyers_for_bases" }
 				}
 			}
 		}
