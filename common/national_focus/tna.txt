@@ -732,7 +732,7 @@ focus_tree = {
 		id = TNA_neotropical_road
 		icon = GFX_focus_hol_prepare_the_inundation_lines
 		prerequisite = { focus = TNA_north_american_railroad }
-		x = 13
+		x = 14
 		y = 6
 		cost = 10
 		
@@ -910,7 +910,7 @@ focus_tree = {
 	focus = {
 		id = TNA_technocratic_war_machine
 		icon = GFX_goal_generic_construct_mil_factory
-		prerequisite = { focus = TNA_north_american_railroad }
+		prerequisite = { focus = TNA_neotropical_road }
 		prerequisite = { focus = TNA_war_department }
 		x = 14
 		y = 7

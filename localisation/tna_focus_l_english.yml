@@ -431,7 +431,7 @@
  tna.000.b:0 "Concerning"
  
  tnews.001.t:0 "33nd President of the United States"
- tnews.001.d:0 "Howard Scott, an American engineer and founder of Technocracy Incorporated has just been inaugurated as the 33nd president of the United States and Technocracy Incorporated replaced the Democrats as the leading political party in America. But it remains to be seen whether his ideology of 'Technocracy' can overcome the hardships of the great depression and secure peace and prosperity for America now and forever."
+ tnews.001.d:0 "Howard Scott, an American engineer and founder of Technocracy Incorporated has been inaugurated as the 33nd president of the United States and Technocracy Incorporated replaced the Democrats as the leading political party in America. But it remains to be seen whether his ideology of 'Technocracy' can overcome the hardships of the great depression and secure peace and prosperity for America now and forever."
  tnews.001.a:0 "An interesting development"
  tnews.001.b:0 "Now and forever!"
  
@@ -487,8 +487,8 @@
  AST_technocrat_party:0 "Technocracy Inc. of Oceania"
  RAJ_technocrat_party:0 "Technocracy Inc. of Southeast Asia"
  SAF_technocrat_party:0 "Technocracy Inc. of South Africa"
- CAN_technocrat_party:0 "Technocracy Inc. (Canadian branch)"
- MEX_technocrat_party:0 "Technocracy Inc. (Mexican branch)"
+ CAN_technocrat_party:0 "Technocracy Inc."
+ MEX_technocrat_party:0 "Technocracy Inc."
  
  ###NAMES###
  
