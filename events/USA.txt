@@ -14,7 +14,7 @@ country_event = {
 	fire_only_once = yes
 	
 	trigger = {
-		tag = USA
+		original_tag = USA
 		has_war = yes
 		NOT = { has_global_flag = earhart_disappeared }
 	}
@@ -214,6 +214,7 @@ country_event = {
 					OR = {
 						has_completed_focus = USA_voter_registration_act
 						has_completed_focus = USA_union_representation_act
+						has_completed_focus = TNA_IQ_based_elections
 					}
 				}
 				country_event = { id = usa.32 days = 730 } # midterms
@@ -312,18 +313,16 @@ country_event = {
 		ai_chance = {
 			factor = 100
 		}
-		hidden_effect = {
-			remove_ideas = TNA_technocrat_campaign
-			set_country_flag = technate
-			USA_election_senate = yes
-			USA_election_house = yes
-			USA_flip_support = yes
-			set_country_flag = TNA_president_scott_neutrality
-			set_cosmetic_tag = TNA_president_scott
-			news_event = { id = tech_news.001 days = 1 }
-		}
+		remove_ideas = TNA_technocrat_campaign
 		set_party_name = { ideology = neutrality long_name = USA_technocrat_party name = USA_technocrat_party }
 		set_politics = { ruling_party = neutrality elections_allowed = yes }
+		set_variable = { election_factor = random }
+		add_to_variable = { election_factor = -0.6 }
+		USA_election_senate = yes
+		USA_election_house = yes
+		USA_flip_support = yes
+		custom_effect_tooltip = usa_congress_elections_tt_good
+		add_political_power = 60
 		load_focus_tree = tna_focus
 		create_country_leader = {
 			name = "Howard Scott"
@@ -336,6 +335,12 @@ country_event = {
 			}
 		}
 		country_event = usa.31
+		hidden_effect = {
+			news_event = { id = tech_news.001 hours = 6 }
+			set_country_flag = technate
+			set_country_flag = TNA_president_scott_flag
+			set_cosmetic_tag = TNA_president_scott
+		}
 	}
 }
 

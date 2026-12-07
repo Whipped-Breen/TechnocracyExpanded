@@ -1,4 +1,4 @@
-#scottia_category = {
+scottia_category = {
 #	build_scottia_1 = {
 #	
 #		icon = border_war
@@ -38,7 +38,86 @@
 #			factor = 1
 #		}
 #	}
-#}
+	build_tech_1 = {
+	
+		icon = generic_construction
+		
+		cost = 50
+		
+		fire_only_once = yes
+		
+		visible = {
+			original_tag = USA
+			has_government = neutrality
+			has_completed_focus = TNA_north_american_technate
+		}
+		
+		available = {
+			num_of_civilian_factories > 5
+			any_state = {
+				infrastructure < 6
+				infrastructure > 1
+				is_core_of = USA
+			}
+		}
+		
+		complete_effect = {
+		
+		}
+		
+		modifier = {
+			civilian_factory_use = 5
+		}
+		
+		days_remove = 70
+		
+		remove_effect = {
+			every_state = {
+				limit = {
+					infrastructure < 5
+					infrastructure > 3
+					is_core_of = USA
+					is_owned_and_controlled_by = USA
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			every_state = {
+				limit = {
+					infrastructure < 4
+					infrastructure > 2
+					is_core_of = USA
+					is_owned_and_controlled_by = USA
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			every_state = {
+				limit = {
+					infrastructure < 3
+					infrastructure > 1
+					is_core_of = USA
+					is_owned_and_controlled_by = USA
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}
 TNA_enforcement_category = {
 	TNA_enforcement_occupation = {
 
@@ -81,9 +160,8 @@ TNA_enforcement_category = {
 				}
 				add_state_modifier = {
 					modifier = {
-						resistance_target = -0.15
-						resistance_damage_to_garrison = -0.25
-						compliance_gain = 0.10
+						resistance_target = -0.30
+						resistance_damage_to_garrison = -0.30
 					}
 				}
 			}
@@ -112,7 +190,7 @@ TNA_enforcement_category = {
 		}
 
 		complete_effect = {
-			MEX = { country_event = { id = tna.M days = 1 } }
+			MEX = { country_event = { id = tna.21 days = 1 } }
 		}
 		
 		ai_will_do = {
@@ -143,6 +221,36 @@ TNA_enforcement_category = {
 
 		complete_effect = {
 			ENG = { country_event = { id = tna.12 days = 1 } }
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	TNA_enforcement_africa = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			SAF = { is_subject_of = ROOT }
+		}
+		
+		fire_only_once = yes
+		
+		ai_will_do = {
+			factor = 1
+		}
+
+		visible = {
+			has_global_flag = africa_refused
+		}
+
+		complete_effect = {
+			SAF = { country_event = { id = tna.19 days = 1 } }
 		}
 		
 		ai_will_do = {
@@ -180,67 +288,67 @@ TNA_enforcement_category = {
 		}
 	}
 }
-TNA_technocratic_war_machine_category = {
-	technocratic_training = {
-		icon = generic_army_support
-		available = {
-			has_war = yes
-		}
-		visible = {
-			has_completed_focus = TNA_technocratic_war_machine
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		fire_only_once = yes
-		days_remove = 25
-		cost = 50
-		
-		complete_effect = {
-			add_ideas = TNA_technocratic_war_machine
-		}
-	}
-	technocratic_movement = {
-		icon = hol_draw_up_staff_plans
-		available = {
-			has_war = yes
-			has_decision = technocratic_training
-		}
-		visible = {
-			has_completed_focus = TNA_technocratic_war_machine
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		fire_only_once = yes
-		days_remove = 25
-		cost = 50
-		
-		complete_effect = {
-			swap_ideas = { remove_idea = TNA_technocratic_war_machine add_idea = TNA_technocratic_war_machine_1 }
-		}
-	}
-	technocratic_war = {
-		icon = ger_mefo_bills
-		available = {
-			has_war = yes
-			has_decision = technocratic_movement
-		}
-		visible = {
-			has_completed_focus = TNA_technocratic_war_machine
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		fire_only_once = yes
-		days_remove = 25
-		cost = 50
-		
-		complete_effect = {
-			swap_ideas = { remove_idea = TNA_technocratic_war_machine_1 add_idea = TNA_technocratic_war_machine_2 }
-		}
-	}
-}
+#TNA_technate_war_machine_category = {
+#	technocratic_training = {
+#		icon = generic_army_support
+#		available = {
+#			has_war = yes
+#		}
+#		visible = {
+#			has_completed_focus = TNA_technate_war_machine
+#		}
+#		ai_will_do = {
+#			factor = 1
+#		}
+#		fire_only_once = yes
+#		days_remove = 25
+#		cost = 50
+#		
+#		complete_effect = {
+#			add_ideas = TNA_improved_training
+#		}
+#	}
+#	technocratic_movement = {
+#		icon = hol_draw_up_staff_plans
+#		available = {
+#			has_war = yes
+#			has_decision = technocratic_training
+#		}
+#		visible = {
+#			has_completed_focus = TNA_improved_training
+#		}
+#		ai_will_do = {
+#			factor = 1
+#		}
+#		fire_only_once = yes
+#		days_remove = 25
+#		cost = 50
+#		
+#		complete_effect = {
+#			swap_ideas = { remove_idea = TNA_improved_training add_idea = TNA_improved_training_1 }
+#		}
+#	}
+#	technocratic_war = {
+#		icon = ger_mefo_bills
+#		available = {
+#			has_war = yes
+#			has_decision = technocratic_movement
+#		}
+#		visible = {
+#			has_completed_focus = TNA_improved_training
+#		}
+#		ai_will_do = {
+#			factor = 1
+#		}
+#		fire_only_once = yes
+#		days_remove = 25
+#		cost = 50
+#		
+#		complete_effect = {
+#			swap_ideas = { remove_idea = TNA_improved_training_1 add_idea = TNA_improved_training_2 }
+#		}
+#	}
+#}
 TNA_europe_category = {
 	TNA_teu_FRA = {
 		icon = eng_propaganda_campaigns

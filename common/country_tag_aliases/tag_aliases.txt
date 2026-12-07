@@ -75,14 +75,14 @@ TNA = {
 	has_country_flag = TNA_north_american_technate
 }
 
-TNA = {
-	original_tag = USA
-	has_country_flag = TNA_north_american_technate
+TPA = {
+	original_tag = AST
+	has_country_flag = TPA_pacific_technate
 }
 
-TNA = {
-	original_tag = USA
-	has_country_flag = TNA_north_american_technate
+TUE = {
+	original_tag = ENG
+	has_country_flag = TEU_european_technate
 }
 
 # operative operation target

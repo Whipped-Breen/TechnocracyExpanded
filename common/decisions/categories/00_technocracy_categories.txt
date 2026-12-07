@@ -4,9 +4,9 @@ scottia_category = {
 }
 TNA_enforcement_category = {
 	icon = generic_propaganda
-	picture = GFX_decision_cat_generic_mefo_bills
+	picture = GFX_decision_picture_technocratic_war_machine
 }
-TNA_technocratic_war_machine_category = {
+TNA_technate_war_machine_category = {
 	icon = usa_intervention_mandate
 	picture = GFX_decision_picture_technocratic_war_machine
 }

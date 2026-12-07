@@ -12,7 +12,7 @@ focus_tree = {
 	
 	default = no
 	
-	continuous_focus_position = { x = 100, y = 1500 }
+	continuous_focus_position = { x = 100 y = 3250 }
 	
 	focus = {
 		id = TEC_scientific_revolution
@@ -84,7 +84,7 @@ focus_tree = {
 					expire = "1965.1.1"
 					ideology = technocracy
 					traits = {
-					
+						continental_board
 					}
 				}
 			}
@@ -96,9 +96,15 @@ focus_tree = {
 					expire = "1965.1.1"
 					ideology = technocracy
 					traits = {
-					
+						continental_board
 					}
 				}
+			}
+			if = {
+				limit = {
+					original_tag = ENG
+				}
+				add_country_leader_trait = champion_of_peace_5
 			}
 		}
 	}
@@ -173,6 +179,32 @@ focus_tree = {
 		}
 	}
 	focus = {
+		id = TEC_goverment_collaboration
+		icon = GFX_goal_joule
+		prerequisite = { focus = TEC_education_reform }
+		relative_position_id = TEC_education_reform
+		x = 0
+		y = 2
+		cost = 10
+		
+		completion_reward = {
+			add_ideas = TEC_goverment_collaboration
+			random_owned_controlled_state = {
+				limit = {
+					infrastructure > 5
+				}
+				add_manpower = 25000
+			}
+			random_owned_controlled_state = {
+				limit = {
+					infrastructure > 5
+				}
+				add_manpower = 25000
+			}
+			add_stability = -0.1
+		}
+	}
+	focus = {
 		id = TEC_science_heaven
 		icon = GFX_focus_research
 		prerequisite = { focus = TEC_education_reform }
@@ -182,34 +214,7 @@ focus_tree = {
 		cost = 10
 		
 		completion_reward = {
-			if = {
-				limit = {
-					has_autonomy_state = autonomy_tech_puppet
-				}
-				add_research_slot = 1
-			}
-			else = {
-				SOV = { add_research_slot = -1 }
-				ROM = { add_research_slot = -1 }
-				add_research_slot = 2
-			}
-		}
-	}
-	focus = {
-		id = TEC_bilingual_schools
-		icon = GFX_goal_tripartite_pact
-		prerequisite = { focus = TEC_education_reform }
-		relative_position_id = TEC_education_reform
-		x = 0
-		y = 2
-		cost = 10
-
-		available = {
-			has_country_leader = { ruling_only = yes name = "The Continental Board" }
-		}
-
-		completion_reward = {
-			add_ideas = TNA_bilingual_schools
+			add_research_slot = 2
 		}
 	}
 ##### ECONOMIC EFFORT #####
@@ -244,7 +249,7 @@ focus_tree = {
 	}
 	focus = {
 		id = TEC_company_resource_management
-		icon = GFX_focus_generic_the_giant_wakes
+		icon = GFX_focus_generic_industry_1
 		prerequisite = { focus = TEC_new_timetables }
 		relative_position_id = TEC_energy_accounting
 		x = -2
@@ -306,10 +311,6 @@ focus_tree = {
 		y = 2
 		cost = 10
 		
-		available = {
-			NOT = { has_autonomy_state = autonomy_tech_puppet }
-		}
-		
 		bypass = {
 			has_idea = closed_economy
 		}
@@ -320,13 +321,17 @@ focus_tree = {
 	}
 	focus = {
 		id = TEC_limited_exports
-		icon = GFX_focus_generic_coastal_fort
+		icon = GFX_goal_generic_trade
 		prerequisite = { focus = TEC_protectionism }
 		mutually_exclusive = { focus = TEC_closed_economy }
 		relative_position_id = TEC_energy_accounting
 		x = 3
 		y = 2
 		cost = 10
+		
+		available = {
+			NOT = { has_autonomy_state = autonomy_tech_puppet }
+		}
 		
 		bypass = {
 			has_idea = limited_exports
@@ -346,56 +351,40 @@ focus_tree = {
 		cost = 10
 		
 		bypass = {
-			custom_trigger_tooltip = {
-				tooltip = construction_effort_tt
-				all_owned_state = {
-					free_building_slots = {
-						building = industrial_complex
-						size < 1
-						include_locked = yes
-					}
-				}
-			}
-		}
-
-		complete_tooltip = {
-			add_extra_state_shared_building_slots = 1
-			add_building_construction = {
-				type = industrial_complex
-				level = 1
-				instant_build = yes
-			}
-		}		
+		
+		}	
 
 		completion_reward = {
 			add_ideas = TNA_state_industry
 			random_owned_controlled_state = {
 				limit = {
+					industrial_complex > 0
 					free_building_slots = {
 						building = industrial_complex
-						size > 0
+						size > 1
 						include_locked = yes
 					}
-					OR = {
-						is_in_home_area = yes
-						NOT = {
-							owner = {
-								any_owned_state = {
-									free_building_slots = {
-										building = industrial_complex
-										size > 0
-										include_locked = yes
-									}
-									is_in_home_area = yes
-								}
-							}
-						}
-					}
 				}
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 1
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					industrial_complex > 0
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -568,7 +557,7 @@ focus_tree = {
 		#}
 		
 		available = {
-			has_completed_focus = TEC_scientific_revolution
+		
 		}
 
 		available_if_capitulated = yes
@@ -794,7 +783,7 @@ focus_tree = {
 		cost = 10
 		
 		available = {
-			has_completed_focus = TEC_scientific_revolution
+		
 		}
 
 		available_if_capitulated = yes

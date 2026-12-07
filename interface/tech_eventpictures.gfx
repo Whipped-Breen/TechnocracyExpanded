@@ -1,0 +1,8 @@
+spriteTypes = {
+	
+	spriteType = {
+		name = "GFX_tech_news_event_001"
+		texturefile = "gfx/event_pictures/tech_news_event_001.dds"
+	}
+	
+}

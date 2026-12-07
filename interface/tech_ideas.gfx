@@ -5,6 +5,14 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/computing_machine.dds"
 	}
 	spriteType = {
+		name = "GFX_goal_technate_of_europe"
+		texturefile = "gfx/interface/goals/technate_of_europe.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_TNA_scientific_revolution"
+		texturefile = "gfx/interface/goals/scientific_revolution.dds"
+	}
+	spriteType = {
 		name = "GFX_goal_continental_hydrology"
 		texturefile = "gfx/interface/goals/continental_hydrology.dds"
 	}

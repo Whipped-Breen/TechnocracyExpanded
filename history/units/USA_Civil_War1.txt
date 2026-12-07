@@ -1,6 +1,6 @@
 ﻿##### Division Templates ####
 division_template = {
-	name = "Freedom Militia"
+	name = "Peoples Militia"
 
 	regiments = {
 		infantry = { x = 0 y = 0 }
@@ -14,83 +14,83 @@ division_template = {
 ###### OOB ######
 units = {
 	division = {			
-		name = "Peoples Militia"
+		name = "People's Militia"
 		location = 10327
-		division_template = "Freedom Militia"
+		division_template = "Peoples Militia"
 		start_experience_factor = 0.25
 		start_equipment_factor = 0.25
 
 	}
 	division = {			
-		name = "Peoples Militia"
+		name = "People's Militia"
 		location = 10327
-		division_template = "Freedom Militia"
+		division_template = "Peoples Militia"
 		start_experience_factor = 0.25
 		start_equipment_factor = 0.25
 
 	}
 	division = {			
-		name = "Peoples Militia"
+		name = "People's Militia"
 		location = 10327
-		division_template = "Freedom Militia"
+		division_template = "Peoples Militia"
 		start_experience_factor = 0.25
 		start_equipment_factor = 0.25
 
 	}
 	division = {			
-		name = "Peoples Militia"
+		name = "People's Militia"
 		location = 10327
-		division_template = "Freedom Militia"
+		division_template = "Peoples Militia"
 		start_experience_factor = 0.25
 		start_equipment_factor = 0.25
 
 	}
 	#####
 	division = {			
-		name = "Peoples Militia"
+		name = "People's Militia"
 		location = 1414
-		division_template = "Freedom Militia"
+		division_template = "Peoples Militia"
 		start_experience_factor = 0.25
 		start_equipment_factor = 0.25
 
 	}
 	division = {			
-		name = "Peoples Militia"
+		name = "People's Militia"
 		location = 1414
-		division_template = "Freedom Militia"
+		division_template = "Peoples Militia"
 		start_experience_factor = 0.25
 		start_equipment_factor = 0.25
 
 	}
 	division = {			
-		name = "Peoples Militia"
+		name = "People's Militia"
 		location = 1414
-		division_template = "Freedom Militia"
+		division_template = "Peoples Militia"
 		start_experience_factor = 0.25
 		start_equipment_factor = 0.25
 
 	}
 	#####
 	division = {			
-		name = "Peoples Militia"
+		name = "People's Militia"
 		location = 1601
-		division_template = "Freedom Militia"
+		division_template = "Peoples Militia"
 		start_experience_factor = 0.25
 		start_equipment_factor = 0.25
 
 	}
 	division = {			
-		name = "Peoples Militia"
+		name = "People's Militia"
 		location = 1601
-		division_template = "Freedom Militia"
+		division_template = "Peoples Militia"
 		start_experience_factor = 0.25
 		start_equipment_factor = 0.25
 
 	}
 	division = {			
-		name = "Peoples Militia"
+		name = "People's Militia"
 		location = 1601
-		division_template = "Freedom Militia"
+		division_template = "Peoples Militia"
 		start_experience_factor = 0.25
 		start_equipment_factor = 0.25
 

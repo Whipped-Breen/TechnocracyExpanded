@@ -13,7 +13,6 @@ leader_traits = {
 	continental_board = {
 		random = no
 		political_advisor_cost_factor = -0.25
-		mobilization_laws_cost_factor = -0.25
 		high_command_cost_factor = -0.25
 		air_chief_cost_factor = -0.25
 		army_chief_cost_factor = -0.25
