@@ -3,47 +3,48 @@ TNA_social_technocracy = {
 	color_ui = rgb { 150 150 150 }
 }
 
-TNA_north_american_technate = {
-    color = rgb { 130 130 130 }
-	color_ui = rgb { 130 130 130 }
-}
-
 TNA_IQ_based_elections = {
     color = rgb { 150 150 150 }
 	color_ui = rgb { 150 150 150 }
 }
 
-EUR_britain = {
-    color = rgb { 200 150 150 }
+TNA_north_american_technate = {
+    color = rgb { 135 135 135 }
 	color_ui = rgb { 150 150 150 }
 }
 
-ASI_philippines = {
-    color = rgb { 150 150 150 }
+TEU_britain = {
+    color = rgb { 160 160 160 }
 	color_ui = rgb { 150 150 150 }
 }
-ASI_japan = {
+
+TEU = {
+    color = rgb { 0 0 130 }
+	color_ui = rgb { 150 150 150 }
+}
+
+TAS_japan = {
     color = rgb { 191 191 191 }
 	color_ui = rgb { 150 150 150 }
 }
 	
-OCE = {
+TPA = {
     color = rgb { 100 150 150 }
 	color_ui = rgb { 150 150 150 }
 }
 
-AFR = {
+TAF = {
     color = rgb { 150 225 150 }
 	color_ui = rgb { 150 150 150 }
 }
 
-SOU = {
+TSE = {
     color = rgb { 150 150 100 }
 	color_ui = rgb { 150 150 150 }
 }
 
 ENG_MOSL = {
-	color = rgb { 100.5 28 46.5 }
+	color = rgb { 101 28 47 }
 	color_ui = rgb { 100 100 100 }
 }
 

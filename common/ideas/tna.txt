@@ -3,6 +3,10 @@ ideas = {
 	country = {
 		TNA_technocrat_campaign = {
 		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+		
 			removal_cost = -1
 
 			picture = generic_neutrality_drift_bonus
@@ -23,7 +27,8 @@ ideas = {
 			
 			modifier = {
 				political_power_factor = -0.05
-				planning_speed = 0.2
+				planning_speed = 0.5
+				experience_gain_army = 0.2
 			}
 		}
 		TNA_protectionism = {
@@ -94,9 +99,16 @@ ideas = {
 
 			picture = generic_constitutional_guarantees
 			
+			rule = {
+				can_join_factions = no
+				can_create_factions = yes
+			}
+			
 			modifier = {
 				research_speed_factor = 0.1
 				democratic_drift = -0.05
+				drift_defence_factor = 0.35
+				ai_badass_factor = 0.05 # cares for 5% of normal threat
 			}
 		}	
 		TNA_social_technocracy = {
@@ -105,9 +117,54 @@ ideas = {
 
 			picture = generic_constitutional_guarantees
 			
+			rule = {
+				can_create_factions = yes
+			}
+			
 			modifier = {
 				research_speed_factor = 0.1
 				stability_weekly = 0.005
+				drift_defence_factor = 0.2
+				ai_badass_factor = 0.03 # cares for 3% of normal threat
+			}
+		}
+		TEC_IQ_based_elections = {
+		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = generic_constitutional_guarantees
+			
+			rule = {
+				#can_join_factions = no
+				#can_create_factions = yes
+			}
+			
+			modifier = {
+				research_speed_factor = 0.1
+				democratic_drift = -0.05
+				drift_defence_factor = 0.35
+				#ai_badass_factor = 0.05 # cares for 5% of normal threat
+			}
+		}	
+		TEC_social_technocracy = {
+
+			removal_cost = -1
+
+			picture = generic_constitutional_guarantees
+			
+			rule = {
+				#can_create_factions = yes
+			}
+			
+			modifier = {
+				research_speed_factor = 0.1
+				stability_weekly = 0.005
+				drift_defence_factor = 0.2
+				#ai_badass_factor = 0.03 # cares for 3% of normal threat
 			}
 		}
 		TNA_company_resource_management = {
@@ -121,7 +178,7 @@ ideas = {
 			picture = generic_central_management
 			
 			modifier = {
-				consumer_goods_factor = -0.2   
+				consumer_goods_factor = -0.25   
 			}
 		}
 		TNA_new_timetables = {
@@ -135,7 +192,7 @@ ideas = {
 			picture = generic_goods_red_bonus
 			
 			modifier = {
-				production_factory_max_efficiency_factor = 0.1
+				production_factory_max_efficiency_factor = 0.2
 			}
 		}
 		TNA_education_reform = {
@@ -165,6 +222,21 @@ ideas = {
 			modifier = {
 				research_speed_factor = 0.1
 				neutrality_drift = 0.1
+			}
+		}
+		TNA_goverment_collaboration = {
+		
+			allowed_civil_war = {
+				OVERLORD = { has_government = neutrality }
+			}
+
+			removal_cost = -1
+
+			picture = generic_research_bonus
+			
+			modifier = {
+				planning_speed = 0.15
+				drift_defence_factor = 0.5
 			}
 		}
 		TNA_adopt_metric_system = {
@@ -197,7 +269,59 @@ ideas = {
 				democratic_acceptance = 50
 			}
 		}
-		 TNA_bilingual_schools = {
+		TNA_universal_basic_income = {
+		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+			
+			modifier = {
+				political_power_factor = 0.20
+				consumer_goods_factor = -0.22
+			}
+		}
+		TNA_greater_canada = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			removal_cost = -1
+
+			picture = ast_abandon_the_westminster_system
+
+			modifier = {
+				autonomy_gain = 2
+				democratic_drift = -0.07
+				political_power_factor = -0.25
+			}
+		}
+		TNA_continental_hydrology = {
+		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = continental_hydrology
+			
+			modifier = {
+				production_speed_buildings_factor = 0.45
+				industrial_capacity_factory = 0.25
+				industrial_capacity_dockyard = 0.25
+				local_resources_factor = 0.10
+			}
+		}
+		TNA_bilingual_schools = {
 		
 			allowed_civil_war = {
 				has_government = neutrality
@@ -208,10 +332,72 @@ ideas = {
 			picture = jap_supremacy_of_technology
 			
 			modifier = {
-				research_speed_factor = 0.01
-				neutrality_drift = 0.02
+				stability_factor = 0.05
+				research_speed_factor = 0.02
 				conscription = 0.05
 			}
+		}
+		TNA_technocratic_war_machine = {
+		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = FRA_scw_intervention_republicans_focus
+			
+			modifier = {
+				training_time_factor = -0.15
+			}	
+		}
+		TNA_technocratic_war_machine_1 = {
+		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = FRA_scw_intervention_republicans_focus
+			
+			modifier = {
+				training_time_factor = -0.15
+				navy_fuel_consumption_factor = -0.15
+				air_fuel_consumption_factor = -0.15
+			}	
+		}
+		TNA_technocratic_war_machine_2 = {
+		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = FRA_scw_intervention_republicans_focus
+			
+			modifier = {
+				training_time_factor = -0.15
+				navy_fuel_consumption_factor = -0.15
+				air_fuel_consumption_factor = -0.15
+				consumer_goods_factor = -0.05
+				conversion_cost_civ_to_mil_factor= -0.5
+			}	
+		}
+		TNA_enforcement_occupation = {
+		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = idea_mex_politicised_army_2
+			
+			modifier = {
+				resistance_damage_to_garrison = -0.25
+			}	
 		}
 		TNA_mosley_plot_idea = {
 
@@ -220,7 +406,20 @@ ideas = {
 			picture = generic_fascism_drift_bonus
 			
 			modifier = {
-				fascism_drift = 0.1
+				fascism_drift = 0.35
+			}
+		}
+		TNA_teu = {
+
+			removal_cost = -1
+
+			picture = spa_recovering_from_the_civil_war
+			
+			modifier = {
+				research_speed_factor = 0.07
+				neutrality_acceptance = 95
+				industry_repair_factor = 0.3
+				industrial_capacity_factory = 0.2
 			}
 		}
 	}

@@ -12,12 +12,12 @@ focus_tree = {
 	
 	default = no
 	
-	continuous_focus_position = { x = 50, y = 1500 }
+	continuous_focus_position = { x = 100, y = 1500 }
 	
 	focus = {
 		id = TEC_scientific_revolution
 		icon = GFX_goal_tfv_generic_tech_sharing
-		x = 3
+		x = 1
 		y = 0
 		cost = 5
 
@@ -45,9 +45,9 @@ focus_tree = {
 		id = TEC_STV
 		icon = GFX_goal_support_democracy
 		prerequisite = { focus = TEC_scientific_revolution }
+		relative_position_id = TEC_scientific_revolution
 		x = 1
 		y = 1
-		relative_position_id = TEC_scientific_revolution
 		cost = 10
 		
 		completion_reward = {
@@ -60,7 +60,8 @@ focus_tree = {
 		id = TEC_minister_reform
 		icon = GFX_focus_generic_self_management
 		prerequisite = { focus = TEC_encourage_decision_making }
-		x = -1
+		prerequisite = { focus = TEC_STV }
+		x = 0
 		y = 2
 		relative_position_id = TEC_scientific_revolution
 		cost = 10
@@ -72,41 +73,39 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.1
 			add_popularity = { ideology = neutrality popularity = 0.1 }
-			create_country_leader = {
-				name = "The Federal Council"
-				desc = "POLITICS_FEDERAL_COUNCIL_DESC"
-				picture = "gfx/leaders/USA/Portrait_TNA_Technate_Council.tga"
-				expire = "1965.1.1"
-				ideology = centrism
-				traits = {
-					technocrat
+			if = {
+				limit = {
+					has_autonomy_state = autonomy_tech_puppet
+				}
+				create_country_leader = {
+					name = "The Area Board"
+					desc = "POLITICS_THE_AREA_BOARD_DESC"
+					picture = "Portrait_TNA_Technate_Council.tga"
+					expire = "1965.1.1"
+					ideology = technocracy
+					traits = {
+					
+					}
 				}
 			}
-		}
-	}
-	focus = {
-		id = TEC_adapt_senate
-		icon = GFX_goal_generic_production2
-		prerequisite = { focus = TEC_STV }
-		x = 1
-		y = 2
-		relative_position_id = TEC_scientific_revolution
-		cost = 10
-		
-		available = {
-			
-		}
-		
-		completion_reward = {
-			swap_ideas = { remove_idea = TNA_STV add_idea = TNA_adapt_senate }
-			add_popularity = { ideology = democratic popularity = 0.1 }
+			else = {
+				create_country_leader = {
+					name = "The Continental Board"
+					desc = "POLITICS_THE_CONTINENTAL_BOARD_DESC"
+					picture = "Portrait_TNA_Technate_Council.tga"
+					expire = "1965.1.1"
+					ideology = technocracy
+					traits = {
+					
+					}
+				}
+			}
 		}
 	}
 	focus = {
 		id = TEC_IQ_based_elections
 		icon = GFX_focus_generic_strike_at_democracy3
 		prerequisite = { focus = TEC_minister_reform }
-		prerequisite = { focus = TEC_adapt_senate }
 		mutually_exclusive = { focus = TEC_social_technocracy }
 		x = -1
 		y = 3
@@ -129,7 +128,6 @@ focus_tree = {
 		id = TEC_social_technocracy
 		icon = GFX_focus_generic_the_giant_wakes
 		prerequisite = { focus = TEC_minister_reform }
-		prerequisite = { focus = TEC_adapt_senate }
 		mutually_exclusive = { focus = TEC_IQ_based_elections }
 		x = 1
 		y = 3
@@ -148,25 +146,12 @@ focus_tree = {
 		}
 	}
 	focus = {
-		id = TEC_planned_economy
-		icon = GFX_focus_generic_industry_3
-		prerequisite = { focus = TEC_IQ_based_elections focus = TEC_social_technocracy }
-		x = 0
-		y = 4
-		relative_position_id = TEC_scientific_revolution
-		cost = 10
-		
-		completion_reward = {
-			add_political_power = 50
-		}
-	}
-	focus = {
 		id = TEC_education_reform
 		icon = GFX_goal_generic_national_unity
-		prerequisite = { focus = TEC_planned_economy }
-		x = -1
-		y = 5
+		prerequisite = { focus = TEC_scientific_revolution }
 		relative_position_id = TEC_scientific_revolution
+		x = 3
+		y = 1
 		cost = 10
 		
 		completion_reward = {
@@ -177,51 +162,80 @@ focus_tree = {
 		id = TEC_party_propaganda
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = TEC_education_reform }
-		x = -2
-		y = 7
-		relative_position_id = TEC_scientific_revolution
+		relative_position_id = TEC_education_reform
+		x = -1
+		y = 1
 		cost = 10
 		
 		completion_reward = {
-				swap_ideas = { remove_idea = TNA_education_reform add_idea = TNA_party_propaganda }
-				add_popularity = { ideology = democratic  popularity = 0.1 }
+			swap_ideas = { remove_idea = TNA_education_reform add_idea = TNA_party_propaganda }
+			add_popularity = { ideology = democratic  popularity = 0.1 }
 		}
 	}
 	focus = {
 		id = TEC_science_heaven
 		icon = GFX_focus_research
-		prerequisite = { focus = TEC_adopt_metric_system }
-		x = 0
-		y = 2
-		relative_position_id = TEC_adopt_metric_system
+		prerequisite = { focus = TEC_education_reform }
+		relative_position_id = TEC_education_reform
+		x = 1
+		y = 1
 		cost = 10
 		
 		completion_reward = {
-			SOV = { add_research_slot = -1 }
-			HUN = { add_research_slot = -1 }
-			add_research_slot = 2
+			if = {
+				limit = {
+					has_autonomy_state = autonomy_tech_puppet
+				}
+				add_research_slot = 1
+			}
+			else = {
+				SOV = { add_research_slot = -1 }
+				ROM = { add_research_slot = -1 }
+				add_research_slot = 2
+			}
 		}
 	}
 	focus = {
-		id = TEC_adopt_metric_system
-		icon = GFX_goal_generic_position_armies
+		id = TEC_bilingual_schools
+		icon = GFX_goal_tripartite_pact
 		prerequisite = { focus = TEC_education_reform }
-		x = -1
-		y = 6
-		relative_position_id = TEC_scientific_revolution
+		relative_position_id = TEC_education_reform
+		x = 0
+		y = 2
+		cost = 10
+
+		available = {
+			has_country_leader = { ruling_only = yes name = "The Continental Board" }
+		}
+
+		completion_reward = {
+			add_ideas = TNA_bilingual_schools
+		}
+	}
+##### ECONOMIC EFFORT #####
+	focus = {
+		id = TEC_energy_accounting
+		icon = GFX_focus_generic_industry_3
+		prerequisite = { focus = TEC_IQ_based_elections focus = TEC_social_technocracy }
+		x = 1
+		y = 4
 		cost = 10
 		
+		available = {
+			USA = { has_completed_focus = TNA_energy_accounting }
+		}
+		
 		completion_reward = {
-			add_ideas = TNA_adopt_metric_system
+			add_political_power = 50
 		}
 	}
 	focus = {
 		id = TEC_new_timetables
 		icon = GFX_goal_generic_consumer_goods
-		prerequisite = { focus = TEC_planned_economy }
-		x = 1
-		y = 5
-		relative_position_id = TEC_scientific_revolution
+		prerequisite = { focus = TEC_energy_accounting }
+		relative_position_id = TEC_energy_accounting
+		x = -2
+		y = 1
 		cost = 10
 		
 		completion_reward = {
@@ -232,9 +246,9 @@ focus_tree = {
 		id = TEC_company_resource_management
 		icon = GFX_focus_generic_the_giant_wakes
 		prerequisite = { focus = TEC_new_timetables }
-		x = 1
-		y = 6
-		relative_position_id = TEC_scientific_revolution
+		relative_position_id = TEC_energy_accounting
+		x = -2
+		y = 2
 		cost = 10
 		
 		completion_reward = {
@@ -243,12 +257,39 @@ focus_tree = {
 		}
 	}
 	focus = {
+		id = TEC_universal_basic_income
+		icon = GFX_focus_mex_privatisation
+		prerequisite = { focus = TEC_product_unit_standardization }
+		relative_position_id = TEC_energy_accounting
+		x = -2
+		y = 4
+		cost = 10
+		
+		completion_reward = {
+			add_ideas = civilian_economy
+			add_popularity = { ideology = neutrality popularity = 0.1 }
+		}
+	}
+	focus = {
+		id = TEC_product_unit_standardization
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = TEC_company_resource_management }
+		relative_position_id = TEC_energy_accounting
+		x = -2
+		y = 3
+		cost = 10
+		
+		completion_reward = {
+			add_ideas = TNA_product_unit_standardization
+		}
+	}
+	focus = {
 		id = TEC_protectionism
 		icon = GFX_goal_generic_defence
-		prerequisite = { focus = TEC_new_timetables }
+		prerequisite = { focus = TEC_energy_accounting }
+		relative_position_id = TEC_energy_accounting
 		x = 2
-		y = 7
-		relative_position_id = TEC_scientific_revolution
+		y = 1
 		cost = 10
 		
 		completion_reward = {
@@ -260,10 +301,14 @@ focus_tree = {
 		icon = GFX_focus_generic_coastal_fort
 		prerequisite = { focus = TEC_protectionism }
 		mutually_exclusive = { focus = TEC_limited_exports }
-		x = -1
-		y = 1
-		relative_position_id = TEC_protectionism
+		relative_position_id = TEC_energy_accounting
+		x = 1
+		y = 2
 		cost = 10
+		
+		available = {
+			NOT = { has_autonomy_state = autonomy_tech_puppet }
+		}
 		
 		bypass = {
 			has_idea = closed_economy
@@ -278,9 +323,9 @@ focus_tree = {
 		icon = GFX_focus_generic_coastal_fort
 		prerequisite = { focus = TEC_protectionism }
 		mutually_exclusive = { focus = TEC_closed_economy }
-		x = 1
-		y = 1
-		relative_position_id = TEC_protectionism
+		relative_position_id = TEC_energy_accounting
+		x = 3
+		y = 2
 		cost = 10
 		
 		bypass = {
@@ -292,31 +337,84 @@ focus_tree = {
 		}
 	}
 	focus = {
-		id = TEC_product_unit_standardization
-		icon = GFX_goal_generic_production
-		prerequisite = { focus = TEC_company_resource_management }
-		prerequisite = { focus = TEC_adopt_metric_system }
-		x = 0
-		y = 7
-		relative_position_id = TEC_scientific_revolution
+		id = TEC_state_industry
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = TEC_limited_exports focus = TEC_closed_economy }
+		relative_position_id = TEC_energy_accounting
+		x = 2
+		y = 4
 		cost = 10
 		
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = construction_effort_tt
+				all_owned_state = {
+					free_building_slots = {
+						building = industrial_complex
+						size < 1
+						include_locked = yes
+					}
+				}
+			}
+		}
+
+		complete_tooltip = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}		
+
 		completion_reward = {
-			add_ideas = TNA_product_unit_standardization
+			add_ideas = TNA_state_industry
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = industrial_complex
+										size > 0
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
 		}
 	}
+##### AIR EFFORT #####
 	focus = {
 		id = TEC_air_war_plans_division
 		icon = GFX_goal_generic_build_airforce
+		prerequisite = { focus = TEC_scientific_revolution }
 		x = 8
-		y = 0
+		y = 1
 		cost = 10
 		#ai_will_do = {
 		#	factor = 1
 		#}
 		
 		available = {
-			has_completed_focus = TEC_scientific_revolution
+		
 		}
 
 		available_if_capitulated = yes
@@ -456,10 +554,13 @@ focus_tree = {
 			add_ideas = combined_bomber_offensive
 		}
 	}
+##### NAVEL EFFORT #####
 	focus = {
 		id = TEC_bureau_of_ships
 		icon = GFX_goal_generic_build_navy
-		x = 15
+		prerequisite = { focus = TEC_scientific_revolution }
+		relative_position_id = TEC_air_war_plans_division
+		x = 6
 		y = 0
 		cost = 10
 		#ai_will_do = {
@@ -682,11 +783,13 @@ focus_tree = {
 			}
 		}
 	}
-	
+##### ARMY EFFORT #####
 	focus = {
 		id = TEC_army_effort
 		icon = GFX_goal_generic_allies_build_infantry
-		x = 22
+		prerequisite = { focus = TEC_scientific_revolution }
+		relative_position_id = TEC_bureau_of_ships
+		x = 6
 		y = 0
 		cost = 10
 		

@@ -12,7 +12,7 @@ focus_tree = {
 	
 	default = no
 	
-	continuous_focus_position = { x = 50, y = 1200 }
+	continuous_focus_position = { x = 50, y = 1400 }
 
 ##### POLITICAL EFFORT #####
 	focus = {
@@ -37,7 +37,8 @@ focus_tree = {
 		id = TNA_encourage_decision_making
 		icon = GFX_focus_generic_military_academy
 		prerequisite = { focus = TNA_scientific_revolution }
-		x = 0
+		relative_position_id = TNA_scientific_revolution
+		x = -1
 		y = 1
 		cost = 10
 		
@@ -49,7 +50,8 @@ focus_tree = {
 		id = TNA_STV
 		icon = GFX_goal_support_democracy
 		prerequisite = { focus = TNA_scientific_revolution }
-		x = 2
+		relative_position_id = TNA_scientific_revolution
+		x = 1
 		y = 1
 		cost = 10
 		
@@ -63,7 +65,8 @@ focus_tree = {
 		id = TNA_minister_reform
 		icon = GFX_focus_generic_self_management
 		prerequisite = { focus = TNA_encourage_decision_making }
-		x = 0
+		relative_position_id = TNA_scientific_revolution
+		x = -1
 		y = 2
 		cost = 10
 		
@@ -75,13 +78,13 @@ focus_tree = {
 			add_stability = 0.1
 			add_popularity = { ideology = neutrality popularity = 0.1 }
 			create_country_leader = {
-				name = "The Federal Council"
-				desc = "POLITICS_FEDERAL_COUNCIL_DESC"
+				name = "The Continental Board"
+				desc = "POLITICS_THE_CONTINENTAL_BOARD_DESC"
 				picture = "Portrait_TNA_Technate_Council.tga"
 				expire = "1965.1.1"
-				ideology = centrism
+				ideology = technocracy
 				traits = {
-					dislikes_germany
+					continental_board
 				}
 			}
 		}
@@ -90,7 +93,8 @@ focus_tree = {
 		id = TNA_adapt_senate
 		icon = GFX_goal_generic_production2
 		prerequisite = { focus = TNA_STV }
-		x = 2
+		relative_position_id = TNA_scientific_revolution
+		x = 1
 		y = 2
 		cost = 10
 		
@@ -106,19 +110,56 @@ focus_tree = {
 		}
 	}
 	focus = {
-		id = TNA_IQ_based_elections
-		icon = GFX_focus_generic_strike_at_democracy3
+		id = TNA_social_technocracy
+		icon = GFX_focus_generic_the_giant_wakes
 		prerequisite = { focus = TNA_minister_reform }
 		prerequisite = { focus = TNA_adapt_senate }
-		mutually_exclusive = { focus = TNA_social_technocracy }
-		x = 0
+		mutually_exclusive = { focus = TNA_IQ_based_elections }
+		relative_position_id = TNA_scientific_revolution
+		x = 1
 		y = 3
 		cost = 10
 		
 		available = {
 			has_war = no
 			if = {
-				congress_high_support_trigger = yes
+				congress_low_support_trigger = yes
+			}
+			else = {
+				congress_low_support_trigger = yes
+			}
+		}
+		
+		completion_reward = {
+			add_ideas = TNA_social_technocracy
+			USA_house_large_support = yes
+			drop_cosmetic_tag = yes
+			set_cosmetic_tag = TNA_social_technocracy
+			USA = {
+				set_politics = { ruling_party = neutrality elections_allowed = yes election_frequency = 12 }
+			}
+			hidden_effect = {
+				set_country_flag = TNA_States_flag
+				load_focus_tree = tna_focus
+				add_country_leader_trait = dislikes_germany
+			}
+		}
+	}
+	focus = {
+		id = TNA_IQ_based_elections
+		icon = GFX_focus_generic_strike_at_democracy3
+		prerequisite = { focus = TNA_minister_reform }
+		prerequisite = { focus = TNA_adapt_senate }
+		mutually_exclusive = { focus = TNA_social_technocracy }
+		relative_position_id = TNA_scientific_revolution
+		x = -1
+		y = 3
+		cost = 10
+		
+		available = {
+			has_war = no
+			if = {
+				congress_medium_support_trigger = yes
 			}
 			else = {
 				congress_low_support_trigger = yes
@@ -133,6 +174,8 @@ focus_tree = {
 			set_cosmetic_tag = TNA_IQ_based_elections
 			custom_effect_tooltip = civil_war
 			hidden_effect = {
+				set_country_flag = TNA_States_flag
+				load_focus_tree = tna_focus
 				start_civil_war = {
 					ideology = democratic
 					capital = 375
@@ -156,40 +199,11 @@ focus_tree = {
 		}
 	}
 	focus = {
-		id = TNA_social_technocracy
-		icon = GFX_focus_generic_the_giant_wakes
-		prerequisite = { focus = TNA_minister_reform }
-		prerequisite = { focus = TNA_adapt_senate }
-		mutually_exclusive = { focus = TNA_IQ_based_elections }
-		x = 2
-		y = 3
-		cost = 10
-		
-		available = {
-			has_war = no
-			if = {
-				congress_medium_support_trigger = yes
-			}
-			else = {
-				congress_low_support_trigger = yes
-			}
-		}
-		
-		completion_reward = {
-			add_ideas = TNA_social_technocracy
-			USA_house_large_support = yes
-			drop_cosmetic_tag = yes
-			set_cosmetic_tag = TNA_social_technocracy
-			USA = {
-				set_politics = { ruling_party = neutrality elections_allowed = yes election_frequency = 12 }
-			}
-		}
-	}
-	focus = {
 		id = TNA_education_reform
 		icon = GFX_goal_generic_national_unity
 		prerequisite = { focus = TNA_scientific_revolution }
-		x = 5
+		relative_position_id = TNA_scientific_revolution
+		x = 4
 		y = 1
 		cost = 10
 		
@@ -201,8 +215,9 @@ focus_tree = {
 		id = TNA_party_propaganda
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = TNA_education_reform }
-		x = 4
-		y = 2
+		relative_position_id = TNA_education_reform
+		x = -1
+		y = 1
 		cost = 10
 		
 		completion_reward = {
@@ -214,80 +229,83 @@ focus_tree = {
 		id = TNA_adopt_metric_system
 		icon = GFX_goal_generic_position_armies
 		prerequisite = { focus = TNA_education_reform }
-		x = 6
-		y = 2
+		relative_position_id = TNA_education_reform
+		x = 1
+		y = 1
 		cost = 10
 		
 		completion_reward = {
 			add_ideas = TNA_adopt_metric_system
 		}
 	}
+
 ###ASIA###
 	focus = {
 		id = TNA_teknolohiya
 		icon = GFX_focus_generic_self_management
 		prerequisite = { focus = TNA_party_propaganda }
-		x = 4
-		y = 3
+		relative_position_id = TNA_education_reform
+		x = -1
+		y = 2
 		cost = 3
 		
 		available = {
-			if = {
-				PHI = { is_puppet_of = USA }
-			}
+			PHI = { is_subject_of = USA }
+		}
+		
+		bypass = {
+			PHI = { exists = no }
 		}
 		
 		completion_reward = {
-				PHI = { country_event = { id = tna.5 days = 1 } }
+			PHI = { country_event = { id = tna.5 days = 1 } }
 		}
 	}
 	focus = {
 		id = TNA_Tekunokurashi
 		icon = GFX_focus_jap_pacific_guardian
 		prerequisite = { focus = TNA_teknolohiya }
-		x = 4
-		y = 4
-		cost = 2
+		relative_position_id = TNA_education_reform
+		x = -1
+		y = 3
+		cost = 3
 		
 		available = {
 			JAP = { is_subject_of = USA }
 		}
-		bypass = { 
-			OR = {
-				JAP = { exists = no }
-				AND = {
-					JAP = { is_subject = yes }
-					JAP = { NOT = { is_subject_of = USA } }
-				}
-			}
-		}	
+		
+		bypass = {
+			JAP = { exists = no }
+		}
+		
 		completion_reward = {
 			JAP = { country_event = { id = tna.14 days = 1 } }
 		}
 	}
+
 ###RESEARCH###
 	focus = {
 		id = TNA_science_heaven
 		icon = GFX_focus_research
 		prerequisite = { focus = TNA_adopt_metric_system }
-		x = 6
-		y = 3
+		relative_position_id = TNA_education_reform
+		x = 1
+		y = 2
 		cost = 10
 		
 		completion_reward = {
-			HUN = { add_research_slot = -1 }
 			GER = { add_research_slot = -1 }
 			ITA = { add_research_slot = -1 }
-			add_research_slot = 3
+			add_research_slot = 2
 		}
 	}
 	focus = {
 		id = TNA_manhattan_project
 		icon = GFX_focus_wonderweapons
 		prerequisite = { focus = TNA_science_heaven }
-		
-		x = 6
-		y = 4
+		relative_position_id = TNA_education_reform
+		x = 1
+		y = 3
 		cost = 10
 
 		completion_reward = {
@@ -299,22 +317,39 @@ focus_tree = {
 			}
 		}
 	}
+	focus = {
+		id = TNA_computing_machine
+		icon = GFX_goal_computing_machine
+		prerequisite = { focus = TNA_science_heaven }
+		relative_position_id = TNA_education_reform
+		x = 2
+		y = 4
+		cost = 10
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = TNA_computing_machine
+				bonus = 1.0
+				uses = 3
+				category = computing_tech
+				category = decryption_tech
+			}
+		}
+	}
 	
-##### SOCIAL JUSTICE #####
+#####SOCIAL JUSTICE#####
 	focus = {
 		id = TNA_bilingual_schools
 		icon = GFX_goal_tripartite_pact
 		prerequisite = { focus = TNA_education_reform }
-		
-		x = 5
-		y = 5
+		relative_position_id = TNA_education_reform
+		x = 0
+		y = 4
 		cost = 10
 
 		available = {
-			AND = {
-				has_completed_focus = TNA_mexico
-				has_completed_focus = TNA_canada
-			}
+			has_completed_focus = TNA_mexico
+			has_completed_focus = TNA_canada
 		}
 
 		completion_reward = {
@@ -326,8 +361,9 @@ focus_tree = {
 	focus = {
 		id = TNA_desegregate_the_armed_forces
 		icon = GFX_goal_generic_small_arms
-		x = 5
-		y = 6
+		relative_position_id = TNA_education_reform
+		x = 0
+		y = 5
 		prerequisite = { focus = TNA_bilingual_schools }
 		cost = 10
 
@@ -353,7 +389,7 @@ focus_tree = {
 	
 ##### ECONOMIC EFFORT #####
 	focus = {
-		id = TNA_planned_economy
+		id = TNA_energy_accounting
 		icon = GFX_focus_generic_industry_3
 		x = 10
 		y = 0
@@ -371,13 +407,20 @@ focus_tree = {
 		
 		completion_reward = {
 			add_political_power = 50
+			add_tech_bonus = {
+				name = energy_accounting
+				bonus = 1.0
+				uses = 1
+				category = industry
+			}
 		}
 	}
 	focus = {
 		id = TNA_new_timetables
 		icon = GFX_goal_generic_consumer_goods
-		prerequisite = { focus = TNA_planned_economy }
-		x = 8
+		prerequisite = { focus = TNA_energy_accounting }
+		relative_position_id = TNA_energy_accounting
+		x = -2
 		y = 1
 		cost = 10
 		
@@ -389,7 +432,8 @@ focus_tree = {
 		id = TNA_company_resource_management
 		icon = GFX_focus_generic_the_giant_wakes
 		prerequisite = { focus = TNA_new_timetables }
-		x = 8
+		relative_position_id = TNA_energy_accounting
+		x = -2
 		y = 2
 		cost = 10
 		
@@ -399,16 +443,18 @@ focus_tree = {
 		}
 	}
 	focus = {
-		id = TNA_collectivise_company_benefits
+		id = TNA_universal_basic_income
 		icon = GFX_focus_mex_privatisation
 		prerequisite = { focus = TNA_product_unit_standardization }
-		x = 8
+		relative_position_id = TNA_energy_accounting
+		x = -2
 		y = 4
 		cost = 10
 		
 		completion_reward = {
 			add_ideas = civilian_economy
-			add_popularity = { ideology = democratic popularity = 0.1 }
+			swap_ideas = { remove_idea = TNA_company_resource_management add_idea = TNA_universal_basic_income }
+			add_popularity = { ideology = neutrality popularity = 0.1 }
 		}
 	}
 	focus = {
@@ -416,7 +462,8 @@ focus_tree = {
 		icon = GFX_goal_generic_production
 		prerequisite = { focus = TNA_company_resource_management }
 		prerequisite = { focus = TNA_adopt_metric_system }
-		x = 8
+		relative_position_id = TNA_energy_accounting
+		x = -2
 		y = 3
 		cost = 10
 		
@@ -427,8 +474,9 @@ focus_tree = {
 	focus = {
 		id = TNA_protectionism
 		icon = GFX_goal_generic_defence
-		prerequisite = { focus = TNA_planned_economy }
-		x = 12
+		prerequisite = { focus = TNA_energy_accounting }
+		relative_position_id = TNA_energy_accounting
+		x = 2
 		y = 1
 		cost = 10
 		
@@ -441,7 +489,8 @@ focus_tree = {
 		icon = GFX_focus_generic_coastal_fort
 		prerequisite = { focus = TNA_protectionism }
 		mutually_exclusive = { focus = TNA_limited_exports }
-		x = 11
+		relative_position_id = TNA_energy_accounting
+		x = 1
 		y = 2
 		cost = 10
 		
@@ -458,7 +507,8 @@ focus_tree = {
 		icon = GFX_focus_generic_coastal_fort
 		prerequisite = { focus = TNA_protectionism }
 		mutually_exclusive = { focus = TNA_closed_economy }
-		x = 13
+		relative_position_id = TNA_energy_accounting
+		x = 3
 		y = 2
 		cost = 10
 		
@@ -474,7 +524,8 @@ focus_tree = {
 		id = TNA_prospect
 		icon = GFX_goal_generic_construction2
 		prerequisite = { focus = TNA_closed_economy  focus= TNA_limited_exports }
-		x = 12
+		relative_position_id = TNA_energy_accounting
+		x = 2
 		y = 3
 		cost = 10
 		
@@ -500,7 +551,8 @@ focus_tree = {
 		icon = GFX_focus_generic_rubber
 		prerequisite = { focus = TNA_prospect }
 		prerequisite = { focus = TNA_mexico }
-		x = 14
+		relative_position_id = TNA_energy_accounting
+		x = 4
 		y = 4
 		cost = 10
 		
@@ -508,42 +560,27 @@ focus_tree = {
 			OR = {
 				MEX = { is_puppet_of = ROOT }
 				AND = {
-					USA = { owns_state = 474 }
-					USA = { owns_state = 475 }
-					USA = { owns_state = 313 }
+					USA = { 
+						owns_state = 474
+						owns_state = 475
+						owns_state = 313 
+					}
 				}
 			}
 		}
 		
 		completion_reward = {
-			if = {
-				limit = {
-					USA = { controls_state = 474 }
-					USA = { owns_state = 474 }
-				}
-				add_resource = { type = rubber amount = 56 state = 474 }
-			}
-			if = {
-				limit = {
-					USA = { controls_state = 475 }
-					USA = { owns_state = 475 }
-				}
-				add_resource = { type = rubber amount = 23 state = 475 }
-			}
-			if = {
-				limit = {
-					USA = { controls_state = 313 }
-					USA = { owns_state = 313 }
-				}
-				add_resource = { type = rubber amount = 19 state = 313 }
-			}
+			add_resource = { type = rubber amount = 56 state = 474 }
+			add_resource = { type = rubber amount = 23 state = 475 }
+			add_resource = { type = rubber amount = 19 state = 313 }
 		}
 	}
 	focus = {
 		id = TNA_state_industry
 		icon = GFX_goal_generic_construct_civilian
 		prerequisite = { focus = TNA_prospect }
-		x = 12
+		relative_position_id = TNA_energy_accounting
+		x = 2
 		y = 4
 		cost = 10
 		
@@ -558,7 +595,7 @@ focus_tree = {
 					add_building_construction = {
 						type = industrial_complex
 						level = 1
-						iinstant_build = yes
+						instant_build = yes
 					}
 				}
 			}
@@ -571,7 +608,7 @@ focus_tree = {
 					add_building_construction = {
 						type = industrial_complex
 						level = 1
-						iinstant_build = yes
+						instant_build = yes
 					}
 				}
 			}
@@ -584,7 +621,7 @@ focus_tree = {
 					add_building_construction = {
 						type = industrial_complex
 						level = 2
-						iinstant_build = yes
+						instant_build = yes
 					}
 				}
 			}
@@ -593,368 +630,62 @@ focus_tree = {
 	focus = {
 		id = TNA_adopt_joule
 		icon = GFX_goal_joule
-		prerequisite = { focus = TNA_collectivise_company_benefits }
+		prerequisite = { focus = TNA_universal_basic_income }
 		prerequisite = { focus = TNA_state_industry }
-		x = 10
+		relative_position_id = TNA_energy_accounting
+		x = 0
 		y = 5
 		cost = 10
 		
 		completion_reward = {
-			remove_ideas = great_depression
+			if = {
+				limit = {
+					has_idea = great_depression
+				}
+				remove_ideas = {
+					great_depression
+				}
+			}
+			if = {
+				limit = {
+					has_idea = great_depression_2
+				}
+				remove_ideas = {
+					great_depression_2
+				}
+			}
+			if = {
+				limit = {
+					has_idea = great_depression_3
+				}
+				remove_ideas = {
+					great_depression_3
+				}
+			}
 		}
 	}
 	focus = {
-		id = TNA_north_american_railroad
-		icon = GFX_goal_generic_construct_infrastructure
+		id = TNA_continental_hydrology
+		icon = GFX_goal_continental_hydrology
 		prerequisite = { focus = TNA_state_industry }
 		prerequisite = { focus = TNA_north_american_technate }
-		x = 14
+		relative_position_id = TNA_energy_accounting
+		x = 4
 		y = 5
 		cost = 10
 		
 		completion_reward = {
-			470 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				iinstant_build = yes
-				}
-			}
-			467 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				iinstant_build = yes
-				}
-			}
-			467 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				iinstant_build = yes
-				}
-			}
-			387 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				iinstant_build = yes
-				}
-			}
-			388 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				iinstant_build = yes
-				}
-			}
-			381 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 2
-				iinstant_build = yes
-				}
-			}
-			379 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				iinstant_build = yes
-				}
-			}
-			380 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				iinstant_build = yes
-				}
-			}
-			382 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				iinstant_build = yes
-				}
-			}
-			377 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				iinstant_build = yes
-				}
-			}
-			376 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				iinstant_build = yes
-				}
-			}
-			389 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				iinstant_build = yes
-				}
-			}
-			390 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				iinstant_build = yes
-				}
-			}
-			384 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				iinstant_build = yes
-				}
-			}
-			383 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				iinstant_build = yes
-				}
-			}
-			374 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				iinstant_build = yes
-				}
-			}
-			373 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				iinstant_build = yes
-				}
-			}
-			372 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				iinstant_build = yes
-				}
-			}
-			370 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				iinstant_build = yes
-				}
-			}
-			483 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				iinstant_build = yes
-				}
-			}
-			482 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				iinstant_build = yes
-				}
-			}
-			481 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				iinstant_build = yes
-				}
-			}
-		}
-	}
-	focus = {
-		id = TNA_neotropical_road
-		icon = GFX_focus_hol_prepare_the_inundation_lines
-		prerequisite = { focus = TNA_north_american_railroad }
-		x = 13
-		y = 6
-		cost = 10
-		
-		completion_reward = {
-			485 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			476 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			475 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			366 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			690 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			693 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			315 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			689 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			318 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			319 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			686 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			474 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			311 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			313 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			314 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			312 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			317 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			316 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			304 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			493 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			489 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			307 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			309 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
-			687 = {
-				add_building_construction = {
-				type = infrastructure
-				level = 1
-				instant_build = yes
-				}
-			}
+			add_ideas = TNA_continental_hydrology
 		}
 	}
 	focus = {
 		id = TNA_technocratic_war_machine
 		icon = GFX_goal_generic_construct_mil_factory
-		prerequisite = { focus = TNA_north_american_railroad }
+		prerequisite = { focus = TNA_continental_hydrology }
 		prerequisite = { focus = TNA_war_department }
-		x = 14
-		y = 7
+		relative_position_id = TNA_continental_hydrology
+		x = -1
+		y = 2
 		cost = 10
 		
 		available = {
@@ -996,6 +727,8 @@ focus_tree = {
 				instant_build = yes
 				}
 			}
+			add_ideas = war_economy
+			unlock_decision_category_tooltip = TNA_technocratic_war_machine_category
 		}
 	}
 ##### FOREIGN RELATIONS #####
@@ -1070,6 +803,8 @@ focus_tree = {
 				691 = { add_claim_by = FROM }
 				696 = { add_claim_by = FROM }
 				493 = { add_claim_by = FROM }
+				306 = { add_claim_by = FROM }
+				486 = { add_claim_by = FROM }
 				489 = { add_claim_by = FROM }
 				307 = { add_claim_by = FROM }
 				488 = { add_claim_by = FROM }
@@ -1085,7 +820,8 @@ focus_tree = {
 		id = TNA_mexico
 		icon = GFX_focus_mex_jefe_maximo
 		prerequisite = { focus = TNA_scott_doctrine }
-		x = 16
+		relative_position_id = TNA_scott_doctrine
+		x = -2
 		y = 1
 		cost = 10
 		
@@ -1109,8 +845,9 @@ focus_tree = {
 		id = TNA_central_america
 		icon = GFX_focus_secret_rearmament
 		prerequisite = { focus = TNA_mexico }
-		x = 16
-		y = 2
+		relative_position_id = TNA_mexico
+		x = 0
+		y = 1
 		cost = 10
 		
 		bypass = { 
@@ -1123,14 +860,13 @@ focus_tree = {
 				owns_state = 304
 			 }
 		}
-		
 		completion_reward = {
 			GUA = { country_event = { id = tna.6 days = 1 } }
 			ELS = { country_event = { id = tna.6 days = 1 } }
 			HON = { country_event = { id = tna.6 days = 1 } }
 			NIC = { country_event = { id = tna.6 days = 1 } }
 			COS = { country_event = { id = tna.6 days = 1 } }
-			"PAN" = { country_event = { id = tna.6 days = 1 } }
+			PAN = { country_event = { id = tna.6 days = 1 } }
 			CUB = { country_event = { id = tna.6 days = 1 } }
 			HAI = { country_event = { id = tna.6 days = 1 } }
 			DOM = { country_event = { id = tna.6 days = 1 } }
@@ -1140,8 +876,9 @@ focus_tree = {
 		id = TNA_south
 		icon = GFX_goal_generic_oil_refinery
 		prerequisite = { focus = TNA_central_america }
-		x = 16
-		y = 3
+		relative_position_id = TNA_mexico
+		x = 0
+		y = 2
 		cost = 10
 		
 		bypass = { 
@@ -1165,15 +902,16 @@ focus_tree = {
 		id = TNA_greater_canada
 		icon = GFX_goal_generic_forceful_treaty
 		prerequisite = { focus = TNA_scott_doctrine }
-		x = 18
+		relative_position_id = TNA_scott_doctrine
+		x = 0
 		y = 1
 		cost = 10
 		
 		available = {
-			strength_ratio = { tag = ENG ratio > 1.3 }
+			strength_ratio = { tag = ENG ratio > 1 }
 			ENG = { 
 				NOT = { has_war_with = USA }
-				#has_war_with = GER
+				has_war_with = GER
 			}
 		}
 		
@@ -1195,15 +933,18 @@ focus_tree = {
 		}
 		
 		completion_reward = {
-			ENG = { country_event = { id = tna.8 days = 1 } }
+			CAN = { 
+				country_event = { id = tna.8 days = 1 }
+			}
 		}
 	}
 	focus = {
 		id = TNA_canada
 		icon = GFX_focus_AST_never_gallipoli
 		prerequisite = { focus = TNA_greater_canada }
-		x = 18
-		y = 2
+		relative_position_id = TNA_greater_canada
+		x = 0
+		y = 1
 		cost = 10
 		
 		bypass = { 
@@ -1224,23 +965,25 @@ focus_tree = {
 		}
 		
 		available = {
-			strength_ratio = { tag = ENG ratio > 1.3 }
-			ENG = { 
+			strength_ratio = { tag = ENG ratio > 1.5 }
+			CAN = { 
+				neutrality > 0.35
+				compare_autonomy_progress_ratio > 0.65
 				NOT = { has_war_with = USA }
-				#has_war_with = GER
 			}
 		}
 		
 		completion_reward = {
-			ENG = { country_event = { id = tna.9 days = 1 } }
+			CAN = { country_event = { id = tna.9 days = 1 } }
 		}
 	}
 	focus = {
 		id = TNA_british_caribbean
 		icon = GFX_goal_generic_territory_or_war
 		prerequisite = { focus = TNA_canada }
-		x = 18
-		y = 3
+		relative_position_id = TNA_greater_canada
+		x = 0
+		y = 2
 		cost = 10
 		
 		bypass = {
@@ -1257,7 +1000,7 @@ focus_tree = {
 		}
 		
 		available = {
-			strength_ratio = { tag = ENG ratio > 1.3 }
+			strength_ratio = { tag = ENG ratio > 1.5 }
 			ENG = { 
 				NOT = { has_war_with = USA }
 				has_war_with = GER
@@ -1273,7 +1016,8 @@ focus_tree = {
 		id = TNA_dutch_america
 		icon = GFX_goal_generic_occupy_states_ongoing_war
 		prerequisite = { focus = TNA_scott_doctrine }
-		x = 20
+		relative_position_id = TNA_scott_doctrine
+		x = 2
 		y = 1
 		cost = 1
 		
@@ -1309,14 +1053,15 @@ focus_tree = {
 		id = TNA_danish_america
 		icon = GFX_goal_generic_political_pressure
 		prerequisite = { focus = TNA_dutch_america }
-		x = 20
-		y = 2
+		relative_position_id = TNA_dutch_america
+		x = 0
+		y = 1
 		cost = 1
 		
 		bypass = { 
 			AND = {
 				owns_state = 101
-			 }
+			}
 		}
 		
 		available = {
@@ -1341,8 +1086,9 @@ focus_tree = {
 		id = TNA_french_america
 		icon = GFX_goal_generic_major_war
 		prerequisite = { focus = TNA_danish_america }
-		x = 20
-		y = 3
+		relative_position_id = TNA_dutch_america
+		x = 0
+		y = 2
 		cost = 1
 		
 		bypass = { 
@@ -1383,7 +1129,8 @@ focus_tree = {
 		prerequisite = { focus = TNA_south }
 		prerequisite = { focus = TNA_british_caribbean }
 		prerequisite = { focus = TNA_french_america }
-		x = 18
+		relative_position_id = TNA_scott_doctrine
+		x = 0
 		y = 4
 		cost = 10
 		
@@ -1422,6 +1169,7 @@ focus_tree = {
 					310 = { is_controlled_by = FROM }
 					695 = { is_controlled_by = FROM }
 					311 = { is_controlled_by = FROM }
+					629 = { is_controlled_by = FROM }
 					OR = {
 						AND = {
 							OR = {
@@ -1481,6 +1229,7 @@ focus_tree = {
 			custom_effect_tooltip = add_to_congress
 			custom_effect_tooltip = unit_leaders
 			hidden_effect = {
+				load_focus_tree = tna_focus
 				USA = { annex_country = { target = MEX  transfer_troops = yes } }
 				USA = { annex_country = { target = CAN  transfer_troops = yes } }
 				730 = { add_core_of = FROM }#1
@@ -1545,70 +1294,9 @@ focus_tree = {
 				695 = { add_core_of = FROM }#60
 				463 = { add_core_of = FROM }#61	
 				306 = { add_core_of = FROM }#62
-				486 = { add_core_of = FROM }#63		
-				USA_congress_add_state = yes#1
-				USA_congress_add_state = yes#2
-				USA_congress_add_state = yes#3
-				USA_congress_add_state = yes#4
-				USA_congress_add_state = yes#5
-				USA_congress_add_state = yes#6
-				USA_congress_add_state = yes#7
-				USA_congress_add_state = yes#8
-				USA_congress_add_state = yes#9
-				USA_congress_add_state = yes#10
-				USA_congress_add_state = yes#11
-				USA_congress_add_state = yes#12
-				USA_congress_add_state = yes#13
-				USA_congress_add_state = yes#14
-				USA_congress_add_state = yes#15
-				USA_congress_add_state = yes#16
-				USA_congress_add_state = yes#17
-				USA_congress_add_state = yes#18
-				USA_congress_add_state = yes#19
-				USA_congress_add_state = yes#20
-				USA_congress_add_state = yes#21
-				USA_congress_add_state = yes#22
-				USA_congress_add_state = yes#23
-				USA_congress_add_state = yes#24
-				USA_congress_add_state = yes#25
-				USA_congress_add_state = yes#26
-				USA_congress_add_state = yes#27
-				USA_congress_add_state = yes#28
-				USA_congress_add_state = yes#29
-				USA_congress_add_state = yes#30
-				USA_congress_add_state = yes#31
-				USA_congress_add_state = yes#32
-				USA_congress_add_state = yes#33
-				USA_congress_add_state = yes#34
-				USA_congress_add_state = yes#35
-				USA_congress_add_state = yes#36
-				USA_congress_add_state = yes#37
-				USA_congress_add_state = yes#38
-				USA_congress_add_state = yes#39
-				USA_congress_add_state = yes#40
-				USA_congress_add_state = yes#41
-				USA_congress_add_state = yes#42
-				USA_congress_add_state = yes#43
-				USA_congress_add_state = yes#44
-				USA_congress_add_state = yes#45
-				USA_congress_add_state = yes#46
-				USA_congress_add_state = yes#47
-				USA_congress_add_state = yes#48
-				USA_congress_add_state = yes#49
-				USA_congress_add_state = yes#50
-				USA_congress_add_state = yes#51
-				USA_congress_add_state = yes#52
-				USA_congress_add_state = yes#53
-				USA_congress_add_state = yes#54
-				USA_congress_add_state = yes#55
-				USA_congress_add_state = yes#56
-				USA_congress_add_state = yes#57
-				USA_congress_add_state = yes#58
-				USA_congress_add_state = yes#59
-				USA_congress_add_state = yes#60
-				USA_congress_add_state = yes#61	
-				USA_congress_add_state = yes#62
-				USA_congress_add_state = yes#63	
+				486 = { add_core_of = FROM }#63	
+				629 = { add_core_of = FROM }#64	
+				630 = { add_core_of = FROM }#65					
 				CAN = {
 					every_unit_leader = {
 					set_nationality = USA
@@ -1619,9 +1307,15 @@ focus_tree = {
 					set_nationality = USA
 					}
 				}
-				set_variable = { var = representatives_support value = 900 }
-				set_variable = { var = representatives_total value = 1000 }
-				news_event = { id = tnews.002 days = 1 }
+				set_variable = { var = senators_support value = 104 }
+				set_variable = { var = senators_total value = 125 }
+				set_variable = { var = representatives_support value = 240 }
+				set_variable = { var = representatives_total value = 240 }
+				set_variable = { var = quorum_low value = 39 }
+				set_variable = { var = quorum_medium value = 49 }
+				set_variable = { var = quorum_high value = 58 }
+				set_country_flag = TNA_north_american_technate
+				news_event = { id = tech_news.002 days = 1 }
 			}
 		}
 	}
@@ -1630,7 +1324,8 @@ focus_tree = {
 		id = TNA_mosley_plot
 		icon = GFX_focus_eng_organise_the_blackshirts
 		prerequisite = { focus = TNA_IQ_based_elections focus = TNA_social_technocracy }
-		x = 1
+		relative_position_id = TNA_scientific_revolution
+		x = 0
 		y = 4
 		cost = 10
 		
@@ -1656,9 +1351,9 @@ focus_tree = {
 		icon = GFX_goal_support_fascism
 		prerequisite = { focus = TNA_mosley_plot }
 		mutually_exclusive = { focus = TNA_mosley_coup }
-
-		x = 0
-		y = 5
+		relative_position_id = TNA_mosley_plot
+		x = -1
+		y = 1
 		cost = 5
 		
 		bypass = {
@@ -1682,7 +1377,7 @@ focus_tree = {
 				ruling_party = fascism
 				}
 				hidden_effect = {
-					news_event = { id = tnews.004 days = 1 }
+					news_event = { id = tech_news.004 days = 1 }
 					set_capital = 121
 					start_civil_war = { 
 						ideology = communism
@@ -1697,9 +1392,9 @@ focus_tree = {
 		icon = GFX_focus_generic_strike_at_democracy2
 		prerequisite = { focus = TNA_mosley_plot }
 		mutually_exclusive = { focus = TNA_man_of_action }
-
-		x = 2
-		y = 5
+		relative_position_id = TNA_mosley_plot
+		x = 1
+		y = 1
 		cost = 10
 		
 		bypass = {
@@ -1721,7 +1416,7 @@ focus_tree = {
 		
 		completion_reward = {
 			hidden_effect = {
-				news_event = { id = tnews.005 days = 1 }
+				news_event = { id = tech_news.005 days = 1 }
 			}
 			ENG = { 
 				start_civil_war = { 
@@ -1732,13 +1427,13 @@ focus_tree = {
 				}
 			}
 			random_other_country = {
-					limit = {
-						original_tag = ENG
-						has_government = fascism
-					}
-					load_focus_tree = british_focus
-					set_cosmetic_tag = ENG_MOSL
-					set_capital = 126
+				limit = {
+					original_tag = ENG
+					has_government = fascism
+				}
+				load_focus_tree = british_focus
+				set_cosmetic_tag = ENG_MOSL
+				set_capital = 126
 			}
 		}
 	}
@@ -1746,8 +1441,9 @@ focus_tree = {
 		id = TNA_coerce_mosley
 		icon = GFX_focus_generic_anti_fascist_diplomacy
 		prerequisite = { focus = TNA_mosley_coup  focus = TNA_man_of_action }
-		x = 1
-		y = 6
+		relative_position_id = TNA_mosley_plot
+		x = 0
+		y = 2
 		cost = 10
 		
 		available = {
@@ -1774,8 +1470,9 @@ focus_tree = {
 		id = TNA_assimilate_ireland
 		icon = GFX_goal_anschluss
 		prerequisite = { focus = TNA_coerce_mosley }	
+		relative_position_id = TNA_mosley_plot
 		x = 0
-		y = 7
+		y = 3
 		cost = 10
 		
 		available = {
@@ -1788,61 +1485,63 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
-			IRE = { country_event = { days = 7 id = tna.13 } }
+			IRE = { country_event = { days = 1 id = tna.13 } }
 		}
 	}
 	focus = {
-		id = TNA_british_colony_technates
-		icon = GFX_focus_eng_bring_the_dominions_back_into_the_fold
+		id = TNA_pacific_technate
+		icon = GFX_goal_generic_major_alliance
 		prerequisite = { focus = TNA_coerce_mosley }
 		prerequisite = { focus = TNA_Tekunokurashi }	
-		x = 3
-		y = 7
+		relative_position_id = TNA_mosley_plot
+		x = 2
+		y = 3
 		cost = 10
 		
 		available = {
 			strength_ratio = { tag = AST ratio > 2.5 }
-			strength_ratio = { tag = RAJ ratio > 2.5 }
-			strength_ratio = { tag = SAF ratio > 2.5 }
 			strength_ratio = { tag = NZL ratio > 2.5 }
+			JAP = { is_subject_of = USA }
+			PHI = { is_subject_of = USA }
+			
 		}
 		
 		completion_reward = {
-			AST = {country_event = { days = 1 id = tna.151 }}
-			RAJ = {country_event = { days = 1 id = tna.152 }}
-			SAF = {country_event = { days = 1 id = tna.153 }}
-			NZL = {country_event = { days = 1 id = tna.154 }}
-			
-			hidden_effect = {
-				ITA = {
-					if = {
-						limit = {
-							USA = { strength_ratio = { tag = ITA ratio > 1 } }
-							has_full_control_of_state = 541
-							has_full_control_of_state = 681
-							has_full_control_of_state = 275
-							has_full_control_of_state = 719
-						}
-						ITA = { release = SAF }
-					}
+			AST = {country_event = { days = 1 id = tna.15 }}
+			NZL = {country_event = { days = 1 id = tna.16 }}
+			JAP = {country_event = { days = 1 id = tna.16 }}
+			INS = {country_event = { days = 1 id = tna.16 }}
+			PHI = {country_event = { days = 1 id = tna.16 }}
+			MAL = {country_event = { days = 1 id = tna.16 }}
+			SIA = {country_event = { days = 1 id = tna.16 }}
+			if = {
+				limit = {
+				670 = { CONTROLLER = { is_in_faction_with = ROOT } }
+				671 = { CONTROLLER = { is_in_faction_with = ROOT } }
+				286 = { CONTROLLER = { is_in_faction_with = ROOT } }
+				741 = { CONTROLLER = { is_in_faction_with = ROOT } }
 				}
+				PREV = {country_event = { days = 1 id = tna.18 }}
 			}
 		}
 	}
+	
 	focus = {
-		id = TNA_malaysia
-		icon = GFX_goal_generic_more_territorial_claims
-		prerequisite = { focus = TNA_british_colony_technates }	
-		x = 3
-		y = 8
-		cost = 5
+		id = TNA_technate_of_europe
+		icon = GFX_focus_eng_imperial_federation
+		prerequisite = { focus = TNA_assimilate_ireland }
+		prerequisite = { focus = TNA_pacific_technate }	
+		relative_position_id = TNA_mosley_plot
+		x = 1
+		y = 4
+		cost = 10
 		
 		available = {
-			USA = { strength_ratio = { tag = MAL ratio > 3 } }
+			has_completed_focus = TNA_man_of_action
 		}
 		
 		completion_reward = {
-			MAL = {country_event = { days = 1 id = tna.155 }}
+			unlock_decision_category_tooltip = TNA_europe_category
 		}
 	}
 	
@@ -1882,7 +1581,7 @@ focus = {
 		completion_reward = {
 			custom_effect_tooltip = available_chief_of_army
 			show_ideas_tooltip = walter_krueger
-			unlock_decision_category_tooltip = USA_war_plans
+			unlock_decision_category_tooltip = TNA_war_plans
 		}
 	}
 	focus = {
@@ -2157,60 +1856,6 @@ focus = {
 		}
 	}
 	focus = {
-		id = TNA_destroyers_for_bases
-		icon = GFX_goal_generic_navy_cruiser
-		prerequisite = { focus = TNA_war_plan_black }
-		available = {
-			country_exists = GER
-			is_subject = no
-			ENG = {
-				NOT = { is_in_faction_with = GER }
-			}
-			ENG = {
-				has_government = democratic
-				has_war = yes
-				not = { has_war_with = ROOT }
-				any_enemy_country = {
-					is_major = yes
-				}
-			}
-		}
-		bypass = {
-			NOT = { 696 = { is_controlled_by = ENG } }
-			NOT = { 331 = { is_controlled_by = ENG } }
-			NOT = { 308 = { is_controlled_by = ENG } } 
-			NOT = { 693 = { is_controlled_by = ENG } } 
-			NOT = { 689 = { is_controlled_by = ENG } } 
-			NOT = { 691 = { is_controlled_by = ENG } } 
-			ENG = { exists = no }
-		}
-
-		x = 0
-		y = 1
-		relative_position_id = TNA_war_plan_black
-		cost = 10
-		#ai_will_do = {
-		#	factor = 1
-		#}
-		completion_reward = {
-			ENG = {
-				custom_effect_tooltip = needs_approval
-				country_event = { id = usa.4 days = 1 }
-			}
-			
-			effect_tooltip = {
-				custom_effect_tooltip = USA_destroyers_for_bases_tt
-				transfer_state = 696
-				transfer_state = 331
-				transfer_state = 308
-				transfer_state = 693
-				transfer_state = 689
-				transfer_state = 691
-				
-			}
-		}
-	}
-	focus = {
 		id = TNA_war_plan_white
 		icon = GFX_focus_attack_soviet
 		prerequisite = { focus = TNA_intervention_in_europe }
@@ -2465,13 +2110,13 @@ focus = {
 					type = coastal_bunker
 					province = 13067
 					level = 2
-					iinstant_build = yes
+					instant_build = yes
 				}
 				add_building_construction = {
 					type = naval_base
 					province = 13067
 					level = 2
-					iinstant_build = yes
+					instant_build = yes
 				}
 			}
 			631 = {
@@ -2480,13 +2125,13 @@ focus = {
 					type = coastal_bunker
 					province = 13052
 					level = 2
-					iinstant_build = yes
+					instant_build = yes
 				}
 				add_building_construction = {
 					type = naval_base
 					province = 13052
 					level = 2
-					iinstant_build = yes
+					instant_build = yes
 				}
 			}
 			632 = {
@@ -2495,13 +2140,13 @@ focus = {
 					type = coastal_bunker
 					province = 13047
 					level = 2
-					iinstant_build = yes
+					instant_build = yes
 				}
 				add_building_construction = {
 					type = naval_base
 					province = 13047
 					level = 2
-					iinstant_build = yes
+					instant_build = yes
 				}
 			}
 			638 = {
@@ -2510,13 +2155,13 @@ focus = {
 					type = coastal_bunker
 					province = 12140
 					level = 2
-					iinstant_build = yes
+					instant_build = yes
 				}
 				add_building_construction = {
 					type = naval_base
 					province = 12140
 					level = 2
-					iinstant_build = yes
+					instant_build = yes
 				}
 			}
 			642 = {
@@ -2525,13 +2170,13 @@ focus = {
 					type = coastal_bunker
 					province = 13050
 					level = 2
-					iinstant_build = yes
+					instant_build = yes
 				}
 				add_building_construction = {
 					type = naval_base
 					province = 13050
 					level = 2
-					iinstant_build = yes
+					instant_build = yes
 				}
 			}
 		}
@@ -2542,19 +2187,12 @@ focus = {
 	focus = {
 		id = TNA_war_department
 		icon = GFX_focus_usa_recruit_the_free_corps
-		x = 17
+		x = 16
 		y = 6
-		offset = {
-			x = -26
-			y = 0
-			trigger = {
-				not = { has_dlc = "Man the Guns" }
-			}
-		}
 		cost = 10
 
 		available = {
-			has_completed_focus = TNA_scientific_revolution
+			has_completed_focus = TNA_encourage_decision_making
 		}
 		
 		bypass = {
@@ -3257,7 +2895,7 @@ focus = {
 				add_building_construction = {
 					type = dockyard
 					level = 5
-					iinstant_build = yes
+					instant_build = yes
 				}
 			}
 			358 = { 
@@ -3265,7 +2903,7 @@ focus = {
 				add_building_construction = {
 					type = dockyard
 					level = 5
-					iinstant_build = yes
+					instant_build = yes
 				}
 			}
 		}
@@ -3292,7 +2930,7 @@ focus = {
 					add_building_construction = {
 						type = dockyard
 						level = 5
-						iinstant_build = yes
+						instant_build = yes
 					}
 				}
 			}
@@ -3311,7 +2949,7 @@ focus = {
 					add_building_construction = {
 						type = dockyard
 						level = 5
-						iinstant_build = yes
+						instant_build = yes
 					}
 				}
 			}
@@ -3467,7 +3105,7 @@ focus = {
 					type = naval_base
 					province = 12140
 					level = 2
-					iinstant_build = yes
+					instant_build = yes
 				}
 			}
 			if = {
@@ -3483,7 +3121,7 @@ focus = {
 						type = naval_base
 						province = 10265
 						level = 2
-						iinstant_build = yes
+						instant_build = yes
 					}
 				}
 			}

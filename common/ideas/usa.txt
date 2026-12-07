@@ -2451,7 +2451,7 @@ ideas = {
 			available = {
 				OR = {
 					has_completed_focus = USA_wartime_industry
-					has_completed_focus = TNA_planned_economy
+					has_completed_focus = TNA_energy_accounting
 				}
 			}
 			

@@ -3,4 +3,12 @@ spriteTypes = {
 		name = "GFX_decision_category_scottia"
 		texturefile = "gfx/interface/decisions/decision_picture_scottia.dds"
 	}
+	spriteType = {
+		name = "GFX_decision_picture_technocratic_war_machine"
+		texturefile = "gfx/interface/decisions/decision_picture_technocratic_war_machine.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_category_europe_a_nation"
+		texturefile = "gfx/interface/decisions/decision_picture_europe_a_nation.dds"
+	}
 }

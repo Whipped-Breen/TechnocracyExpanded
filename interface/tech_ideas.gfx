@@ -1,12 +1,24 @@
 spriteTypes = {	
 
 	spriteType = {
+		name = "GFX_goal_computing_machine"
+		texturefile = "gfx/interface/goals/computing_machine.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_continental_hydrology"
+		texturefile = "gfx/interface/goals/continental_hydrology.dds"
+	}
+	spriteType = {
 		name = "GFX_goal_joule"
 		texturefile = "gfx/interface/goals/joule.dds"
 	}
 	spriteType = {
 		name = "GFX_idea_meter"
 		texturefile = "gfx/interface/ideas/meter.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_continental_hydrology"
+		texturefile = "gfx/interface/ideas/continental_hydrology.dds"
 	}
 	spriteType = {
 		name = "GFX_report_event_rosebowl"
