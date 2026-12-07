@@ -1,0 +1,83 @@
+spriteTypes = {	
+
+	spriteType = {
+		name = "GFX_goal_pacific_interests"
+		texturefile = "gfx/interface/goals/pacific_interests.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_north_american_technate"
+		texturefile = "gfx/interface/goals/north_american_technate.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_adapt_senate"
+		texturefile = "gfx/interface/goals/adapt_senate.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_hispanic_industry"
+		texturefile = "gfx/interface/goals/hispanic_industry.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_m_day"
+		texturefile = "gfx/interface/goals/m_day.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_total_conscription"
+		texturefile = "gfx/interface/goals/total_conscription.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_teknolohiya"
+		texturefile = "gfx/interface/goals/philippines_technocracy.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_adopt_metric_system"
+		texturefile = "gfx/interface/goals/adopt_metric_system.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_dynamic_command_economy"
+		texturefile = "gfx/interface/goals/dynamic_command_economy.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_foreign_relations"
+		texturefile = "gfx/interface/goals/goal_foreign_relations.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_central_america"
+		texturefile = "gfx/interface/goals/central_america.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_production_consumption_monitoring"
+		texturefile = "gfx/interface/goals/production_consumption_monitoring.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_focus_establish_federal_curriculum"
+		texturefile = "gfx/interface/goals/focus_establish_federal_curriculum.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_energy_certificate"
+		texturefile = "gfx/interface/goals/focus_energy_certificate.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_computing_machine"
+		texturefile = "gfx/interface/goals/computing_machine.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_technate_of_europe"
+		texturefile = "gfx/interface/goals/technate_of_europe.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_scientific_revolution"
+		texturefile = "gfx/interface/goals/scientific_revolution.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_continental_hydrology"
+		texturefile = "gfx/interface/goals/continental_hydrology.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_joule"
+		texturefile = "gfx/interface/goals/joule.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_continuous_energy_registration"
+		texturefile = "gfx/interface/goals/continuous_energy_registration.dds"
+	}
+}

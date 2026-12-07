@@ -70,19 +70,31 @@ VIC = {
 	has_focus_tree = vichy_french_focus
 }
 
-TNA = {
-	original_tag = USA
-	has_country_flag = TNA_north_american_technate
+BUZ = {
+	original_tag = BUL
+	has_country_flag = BUL_zveno_bulgaria_flag
 }
 
-TPA = {
+#######
+
+TNA = {
+	original_tag = USA
+	has_country_flag = TNA_north_american_technate_flag
+}
+
+TOC = {
 	original_tag = AST
-	has_country_flag = TPA_pacific_technate
+	has_country_flag = TOC_pacific_technate
 }
 
 TUE = {
 	original_tag = ENG
 	has_country_flag = TEU_european_technate
+}
+
+BUF = {
+	original_tag = ENG
+	has_country_flag = ENG_Mosley
 }
 
 # operative operation target

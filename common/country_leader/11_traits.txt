@@ -14,12 +14,21 @@ leader_traits = {
 		random = no
 		political_advisor_cost_factor = -0.25
 		high_command_cost_factor = -0.25
-		air_chief_cost_factor = -0.25
-		army_chief_cost_factor = -0.25
-		navy_chief_cost_factor = -0.25
-		production_speed_industrial_complex_factor = 0.1
-		production_speed_infrastructure_factor = 0.1
-		production_speed_synthetic_refinery_factor = 0.1
+		industry_repair_factor = 0.1
+		industrial_capacity_factory = 0.1
+		economy_cost_factor = -0.2
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	petroleum_geologist = {
+		random = no
+		sprite = 13
+
+		production_oil_factor = 0.1
+		country_resource_cost_oil = -200
 		
 		ai_will_do = {
 			factor = 1

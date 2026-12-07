@@ -15,9 +15,7 @@ The original mod: https://steamcommunity.com/sharedfiles/filedetails/?id=1402872
 Note: this is a work in progress so bug fixes are still happening.
 
 if you encounter issues with the cosmetics try using these commands:
-
-	set_cosmetic_tag USA TNA_IQ_based_elections
 	
-	set_cosmetic_tag USA TNA_social_technocracy
+	set_cosmetic_tag USA TNA_the_design_cosmetic
 	
 	set_cosmetic_tag USA TNA_north_american_technate

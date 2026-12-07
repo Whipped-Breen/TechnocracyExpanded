@@ -7,5 +7,9 @@ opinion_modifiers = {
 	pan_america = {
 		value = 65
 	}
+
+	inferring_in_our_politics = {
+		value = -25
+	}
 	
 }

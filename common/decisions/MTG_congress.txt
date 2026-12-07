@@ -145,6 +145,26 @@ USA_congress = {
 			add_popularity = { ideology = fascism popularity = 0.02 }
 		}
 	}
+	USA_reassess_technologists = {
+		icon = eng_trade_unions_support
+		available = {
+			has_completed_focus = TNA_adapt_senate
+		}
+		visible = { has_focus_tree = tna_focus }
+		cost = 35
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				congress_low_support_trigger = yes
+				factor = 0
+			}
+		}
+		days_re_enable = 90
+		complete_effect = {
+			add_stability = 0.01
+			USA_congress_medium_support = yes
+		}
+	}
 	USA_pay_farm_subsidies = {
 		icon = ger_mefo_bills
 		available = {
@@ -432,13 +452,11 @@ USA_congress = {
 				not = { is_core_of = ROOT }
 			}
 			political_power_daily > 0.1
-			not = { has_country_flag = technate }
 		}
 		visible = {
 			463 = {
 				is_fully_controlled_by = USA
 			}
-			not = { has_completed_focus = TNA_north_american_technate }
 		}
 		ai_will_do = {
 			factor = 1
@@ -467,13 +485,11 @@ USA_congress = {
 				not = { is_core_of = ROOT }
 			}
 			political_power_daily > 0.1
-			not = { has_country_flag = technate }
 		}
 		visible = {
 			629 = {
 				is_fully_controlled_by = USA
 			}
-			not = { has_completed_focus = TNA_north_american_technate }
 		}
 		ai_will_do = {
 			factor = 1
@@ -501,13 +517,11 @@ USA_congress = {
 				not = { is_core_of = ROOT }
 			}
 			political_power_daily > 0.1
-			not = { has_country_flag = technate }
 		}
 		visible = {
 			686 = {
 				is_fully_controlled_by = USA
 			}
-			not = { has_completed_focus = TNA_north_american_technate }
 		}
 		ai_will_do = {
 			factor = 1
@@ -583,58 +597,6 @@ USA_congress = {
 		cost = 50
 		complete_effect = {
 			add_stability = -0.05
-			USA_return_majority = yes
-		}
-	}
-	TNA_industry_relief = {
-		icon = generic_construction
-		available = {
-			has_government = neutrality
-		}
-		visible = { has_completed_focus = TNA_adapt_senate }
-		cost = 10
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				congress_low_support_trigger = yes
-				factor = 0
-			}
-		}
-		modifier = {
-			civilian_factory_use = 1
-		}
-		days_remove = 30
-		complete_effect = {
-			add_stability = 0.1
-			USA_congress_small_support = yes
-		}
-	}
-	TNA_reassess_experts = {
-		icon = generic_operation
-		available = {
-			OR = {
-				check_variable = { senators_support < senators_total }
-				check_variable = { representatives_support < representatives_total }
-			}
-		}
-		visible = { has_completed_focus = TNA_adapt_senate }
-		cost = 50
-		ai_will_do = {
-			factor = 100
-			modifier = {
-				congress_low_support_trigger = yes
-				factor = 0
-			}
-		}
-		
-		days_remove = 60
-		days_re_enable = 180
-		
-		modifier = {
-			political_power_gain = -0.5
-		}
-		
-		complete_effect = {
 			USA_return_majority = yes
 		}
 	}

@@ -1,32 +1,23 @@
-spriteTypes = {	
-
-	spriteType = {
-		name = "GFX_goal_computing_machine"
-		texturefile = "gfx/interface/goals/computing_machine.dds"
-	}
-	spriteType = {
-		name = "GFX_goal_technate_of_europe"
-		texturefile = "gfx/interface/goals/technate_of_europe.dds"
-	}
-	spriteType = {
-		name = "GFX_goal_TNA_scientific_revolution"
-		texturefile = "gfx/interface/goals/scientific_revolution.dds"
-	}
-	spriteType = {
-		name = "GFX_goal_continental_hydrology"
-		texturefile = "gfx/interface/goals/continental_hydrology.dds"
-	}
-	spriteType = {
-		name = "GFX_goal_joule"
-		texturefile = "gfx/interface/goals/joule.dds"
-	}
+spriteTypes = {
 	spriteType = {
 		name = "GFX_idea_meter"
 		texturefile = "gfx/interface/ideas/meter.dds"
 	}
 	spriteType = {
+		name = "GFX_idea_energy_certificate"
+		texturefile = "gfx/interface/ideas/energy_certificate.dds"
+	}
+	spriteType = {
 		name = "GFX_idea_continental_hydrology"
 		texturefile = "gfx/interface/ideas/continental_hydrology.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_continuous_energy_registration"
+		texturefile = "gfx/interface/ideas/continuous_energy_registration.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_tna_marion_king_hubbert"
+		texturefile = "gfx/interface/ideas/marion_king_hubbert.dds"
 	}
 	spriteType = {
 		name = "GFX_report_event_rosebowl"

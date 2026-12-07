@@ -1,32 +1,28 @@
 ﻿l_english:
  TNA_president_scott_neutrality:0 "United States"
  TNA_president_scott_neutrality_DEF:0 "The United States"
- TNA_president_scott_neutrality_ADJ:0 "American"
 
- TNA_social_technocracy_neutrality:0 "Technocratic States"
- TNA_social_technocracy_neutrality_DEF:0 "the Technocratic States"
- TNA_social_technocracy_neutrality_ADJ:0 "American"
- 
- TNA_IQ_based_elections_neutrality:0 "North American Technate"
- TNA_IQ_based_elections_neutrality_DEF:0 "the North American Technate"
- TNA_IQ_based_elections_neutrality_ADJ:0 "Technocratic"
+ TNA_the_design_cosmetic_neutrality:0 "Technocratic States"
+ TNA_the_design_cosmetic_neutrality_DEF:0 "the Technocratic States"
  
  TNA_north_american_technate_neutrality:0 "Technate of North America"
  TNA_north_american_technate_neutrality_DEF:0 "the Technate of North America"
- TNA_north_american_technate_neutrality_ADJ:0 "North American"
+ TNA_north_american_technate_neutrality_ADJ:0 "Technate"
  
- TNAM_neutrality:0 "Technocratic Mexican States"
- TNAM_neutrality_DEF:0 "the Technocratic Mexican States"
+ TNA_mexico_neutrality:0 "Technocratic Mexican States"
+ TNA_mexico_neutrality_DEF:0 "the Technocratic Mexican States"
  
- TNAC_neutrality:0 "Technocratic Provinces of Canada"
- TNAC_neutrality_DEF:0 "the Technocratic Provinces of Canada"
+ TNA_canada_neutrality:0 "Technocratic Provinces of Canada"
+ TNA_canada_neutrality_DEF:0 "the Technocratic Provinces of Canada"
  
  TAS_philippines_neutrality:0 "Technocratic Filipino Archipelago"
  TAS_philippines_neutrality_DEF:0 "the Technocratic Filipino Archipelago"
+
+ TAS_central_control_neutrality:0 "Central Pacific Control"
+ TAS_central_control_neutrality_DEF:0 "the Central Pacific Control"
  
  TAS_japan_neutrality:0 "Technocratic Japanese Archipelago"
  TAS_japan_neutrality_DEF:0 "the Technocratic Japanese Archipelago"
- TAS_japan_neutrality_ADJ:0 "J-Technocratic"
  
  TEU_britain_neutrality:0 "Technocratic British Isles"
  TEU_britain_neutrality_DEF:0 "the Technocratic British Isles"
@@ -35,14 +31,10 @@
  TEU_neutrality_DEF:0 "the Technate of Europe"
  TEU_neutrality_ADJ:0 "European"
  
- TPA_neutrality:0 "Technate of The Pacific"
- TPA_neutrality_DEF:0 "the Technate of The Pacific"
- TPA_neutrality_ADJ:0 "Pacific"
+ TOC_neutrality:0 "Oceanian Technate"
+ TOC_neutrality_DEF:0 "the Oceanian Technate"
+ TOC_neutrality_ADJ:0 "Oceanian"
  
- TSE_neutrality:0 "Technate of Southeast Asia"
- TSE_neutrality_DEF:0 "the Technate of Southeast Asia"
- TSE_neutrality_ADJ:0 "Southeast Asian"
- 
- TAF_neutrality:0 "Technocratic African Command Territories"
- TAF_neutrality_DEF:0 "the Technocratic African Command Territories"
- TAF_neutrality_ADJ:0 "South African"
+ TSA_territories_neutrality:0 "Technocratic Cape Command"
+ TSA_territories_neutrality_DEF:0 "the Technocratic Cape Command"
+ TSA_territories_neutrality_ADJ:0 "Technocratic African"

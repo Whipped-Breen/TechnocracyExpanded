@@ -19,10 +19,12 @@ autonomy_state = {
 		can_master_build_for_us = 1
 		extra_trade_to_overlord_factor = 0.5
 		overlord_trade_cost_factor = -0.5
-		cic_to_overlord_factor = 0.10
-		mic_to_overlord_factor = 0.05
+		mic_to_overlord_factor = 0.10
 		license_subject_master_purchase_cost = -1
 		autonomy_gain_global_factor = -0.3
+		production_speed_industrial_complex_factor = 0.1
+		production_speed_infrastructure_factor = 0.1
+		production_factory_start_efficiency_factor = 0.1
 	}
 	
 	ai_subject_wants_higher = {
@@ -38,8 +40,10 @@ autonomy_state = {
 	}
 
 	allowed = {
-		OVERLORD = { has_country_flag = technate }
-		has_focus_tree = tec_focus
+		OVERLORD = {
+			has_country_flag = technate
+		}
+		has_country_flag = technate
 	}
 	
 	allowed_levels_filter = {

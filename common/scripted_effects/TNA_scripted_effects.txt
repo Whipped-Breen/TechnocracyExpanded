@@ -1,0 +1,156 @@
+TNA_continental_support_micro = {
+	custom_effect_tooltip = continental_support_micro_tt
+	add_to_variable = { continental_support = 1 }
+	round_variable = continental_support
+	clamp_variable = { var = continental_support max = continental_total min = 0 }
+	TNA_recalc_administration_icon_frames = yes
+}
+
+TNA_continental_opposition_micro = {
+	custom_effect_tooltip = continental_opposition_micro_tt
+	subtract_from_variable = { continental_support = 1 }
+	round_variable = continental_support
+	clamp_variable = { var = continental_support max = continental_total min = 0 }
+	TNA_recalc_administration_icon_frames = yes
+}
+
+TNA_continental_support_macro_half = {
+	custom_effect_tooltip = continental_support_macro_tt
+	add_to_variable = { continental_support = 15 }
+	round_variable = continental_support
+	clamp_variable = { var = continental_support max = continental_total min = 0 }
+	TNA_recalc_administration_icon_frames = yes
+}
+
+TNA_continental_support_macro = {
+	custom_effect_tooltip = continental_support_macro_tt
+	add_to_variable = { continental_support = 30 }
+	round_variable = continental_support
+	clamp_variable = { var = continental_support max = continental_total min = 0 }
+	TNA_recalc_administration_icon_frames = yes
+}
+
+TNA_continental_opposition_macro_half = {
+	custom_effect_tooltip = continental_opposition_macro_tt
+	subtract_from_variable = { continental_support = 15 }
+	round_variable = continental_support
+	clamp_variable = { var = continental_support max = continental_total min = 0 }
+	TNA_recalc_administration_icon_frames = yes
+}
+
+TNA_continental_opposition_macro = {
+	custom_effect_tooltip = continental_opposition_macro_tt
+	subtract_from_variable = { continental_support = 30 }
+	round_variable = continental_support
+	clamp_variable = { var = continental_support max = continental_total min = 0 }
+	TNA_recalc_administration_icon_frames = yes
+}
+
+TNA_congress_to_continental = {
+	set_temp_variable = { temp_senators_support = senators_support }
+	divide_temp_variable = { temp_senators_support = senators_total }
+	multiply_temp_variable = { temp_senators_support = continental_total }
+	set_variable = { var = continental_support value = temp_senators_support }
+	round_variable = continental_support
+	TNA_recalc_administration_icon_frames = yes
+}
+
+TNA_continental_get_quorum = {
+	set_temp_variable = { temp_quorum = continental_total }
+	divide_temp_variable = { temp_quorum = 3 }
+	multiply_temp_variable = { temp_quorum = 2 }
+	set_variable = { var = continental_quorum value = temp_quorum }
+	round_variable = continental_quorum
+}
+
+TNA_recalc_administration_icon_frames = {
+	
+	set_temp_variable = { continental_temp = continental_support }
+	divide_temp_variable = { continental_temp = continental_total }
+	multiply_temp_variable = { continental_temp = 21 }
+	if = {
+		limit = { check_variable = { continental_temp > 0 } }
+		clamp_temp_variable = {
+			var = continental_temp
+			min = 1
+			max = 21
+		}
+	}
+	else = {
+		set_temp_variable = { continental_temp = 1 }
+	}
+	set_variable = { current_continental_icon_frame = continental_temp }
+}
+
+TNA_join_research_sphere = {
+	if = {
+		limit = {
+			USA = {
+				has_completed_focus = TNA_research_sphere
+			}
+		}
+		ROOT = { add_to_tech_sharing_group = TNA_research_sphere }
+	}
+}
+
+TNA_join_technate = {
+	ROOT = {
+		if = {
+			limit = {
+				original_tag = MEX
+			}
+			MEX = { country_event = tna.11 }
+		}
+		if = {
+			limit = {
+				original_tag = CAN
+			}
+			CAN = { country_event = tna.9 }
+		}
+		if = {
+			limit = {
+				original_tag = ENG
+			}
+			ENG = { country_event = tna.12 }
+		}
+		if = {
+			limit = {
+				original_tag = SAF
+			}
+			SAF = { country_event = tna.19 }
+		}
+	}
+}
+
+TNA_civil_war_create_divisions = {
+	every_controlled_state = {
+		limit = {
+			is_rebellion_tna_state = yes
+		}
+		create_unit = {
+			division = "name = \"Freedom Militia\" division_template = \"Freedom Militia\" start_experience_factor = 0.4" 
+			owner = event_target:usa_democratic
+		}
+		create_unit = {
+			division = "name = \"Freedom Militia\" division_template = \"Freedom Militia\" start_experience_factor = 0.4" 
+			owner = event_target:usa_democratic
+		}
+		create_unit = {
+			division = "name = \"Freedom Militia\" division_template = \"Freedom Militia\" start_experience_factor = 0.4" 
+			owner = event_target:usa_democratic
+		}
+		create_unit = {
+			division = "name = \"Freedom Militia\" division_template = \"Freedom Militia\" start_experience_factor = 0.4" 
+			owner = event_target:usa_democratic
+		}
+	}
+	every_controlled_state = {
+		limit = {
+			has_state_flag = ng_mobilized
+		}
+		create_unit = {
+			division = "name = \"National Guard\" division_template = \"National Guard\" start_experience_factor = 0.7" 
+			owner = event_target:usa_democratic
+		}
+	}
+}

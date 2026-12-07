@@ -10,7 +10,7 @@ add_namespace = mexico
 country_event = {
 	id = mexico.1
 	title = mexico.1.title
-	desc = mexico.1.desc
+	desc = mexico.1.descesc
 	
 	picture = GFX_report_event_yugoslavian_cavalry
 	
@@ -140,7 +140,7 @@ country_event = {
 				}
 				create_corps_commander = { # Fictitious
 					name = "Manuel Sánchez"
-					portrait_path = "gfx/leaders/South America/Portrait_South_America_Generic_land_2.dds"
+					portrait_path = "gfx/leaders/South America/Portrait_South_America_Generic_land_2.descds"
 					traits = { harsh_leader }
 					skill = 3
 					attack_skill = 2
@@ -192,7 +192,7 @@ country_event = {
 country_event = {
 	id = mexico.2
 	title = mexico.2.title
-	desc = mexico.2.desc
+	desc = mexico.2.descesc
 	
 	picture = GFX_report_event_journalists_speech
 	
@@ -312,7 +312,7 @@ country_event = {
 country_event = {
 	id = mexico.3
 	title = mexico.3.title
-	desc = mexico.3.desc
+	desc = mexico.3.descesc
 	
 	picture = GFX_report_event_merchant_ship_01
 	
@@ -338,7 +338,7 @@ country_event = {
 country_event = {
 	id = mexico.4
 	title = mexico.4.title
-	desc = mexico.4.desc
+	desc = mexico.4.descesc
 	
 	picture = GFX_report_event_FDR_speech
 	
@@ -392,7 +392,7 @@ country_event = {
 country_event = {
 	id = mexico.8
 	title = mexico.8.title
-	desc = mexico.8.desc
+	desc = mexico.8.descesc
 	
 	picture = GFX_report_event_canadian_tank
 	
@@ -543,7 +543,7 @@ country_event = {
 country_event = {
 	id = mexico.9
 	title = mexico.9.title
-	desc = mexico.9.desc
+	desc = mexico.9.descesc
 	
 	picture = GFX_report_event_soviet_soldiers_tank
 	
@@ -711,7 +711,7 @@ country_event = {
 country_event = {
 	id = mexico.11
 	title = mexico.11.title
-	desc = mexico.11.desc
+	desc = mexico.11.descesc
 	
 	picture = GFX_report_event_generic_communist_congress
 	
@@ -793,7 +793,7 @@ country_event = {
 country_event = {
 	id = mexico.12
 	title = mexico.12.title
-	desc = mexico.12.desc
+	desc = mexico.12.descesc
 	
 	picture = GFX_report_event_generic_conference
 	
@@ -858,7 +858,7 @@ country_event = {
 country_event = {
 	id = mexico.13
 	title = mexico.13.title
-	desc = mexico.13.desc
+	desc = mexico.13.descesc
 	
 	picture = GFX_report_event_generic_read_write
 	
@@ -874,7 +874,7 @@ country_event = {
 country_event = {
 	id = mexico.14
 	title = mexico.14.title
-	desc = mexico.14.desc
+	desc = mexico.14.descesc
 	
 	picture = GFX_report_event_british_inspect_troops
 	
@@ -890,7 +890,7 @@ country_event = {
 country_event = {
 	id = mexico.15
 	title = mexico.15.title
-	desc = mexico.15.desc
+	desc = mexico.15.descesc
 	
 	picture = GFX_report_event_europe_funeral
 	
@@ -962,7 +962,7 @@ country_event = {
 country_event = {
 	id = mexico.16
 	title = mexico.16.title
-	desc = mexico.16.desc
+	desc = mexico.16.descesc
 	
 	picture = GFX_report_event_american_hunger_march
 	
@@ -1038,7 +1038,7 @@ country_event = {
 country_event = {
 	id = mexico.17
 	title = mexico.17.title
-	desc = mexico.17.desc
+	desc = mexico.17.descesc
 	
 	picture = GFX_report_event_communists_cheer
 	
@@ -1267,7 +1267,7 @@ country_event = {
 country_event = {
 	id = mexico.18
 	title = mexico.18.title
-	desc = mexico.18.desc
+	desc = mexico.18.descesc
 	
 	picture = GFX_report_event_election_vote
 	
@@ -1351,7 +1351,7 @@ country_event = {
 country_event = {
 	id = mexico.19
 	title = mexico.19.title
-	desc = mexico.19.desc
+	desc = mexico.19.descesc
 	
 	picture = GFX_report_event_election_vote
 	
@@ -1472,7 +1472,7 @@ country_event = {
 	}
 	
 	#option = { # Far-right candidate: Juan Andreu
-	#	name = mexico.19.d
+	#	name = mexico.19.descesc
 	#	
 	#	trigger = {
 	#		NOT = {
@@ -1923,7 +1923,7 @@ country_event = {
 		create_country_leader = {
 			name = "Valentín Campa"
 			desc = "POLITICS_VALENTIN_CAMPA_DESC"
-			picture = "gfx/leaders/South America/Portrait_South_America_Generic_4.dds"
+			picture = "gfx/leaders/South America/Portrait_South_America_Generic_4.descds"
 			expire = "1965.1.1"
 			ideology = leninism
 			traits = {
@@ -1957,7 +1957,7 @@ country_event = {
 country_event = {
 	id = mexico.21
 	title = mexico.21.title
-	desc = mexico.21.desc
+	desc = mexico.21.descesc
 	
 	picture = GFX_report_event_stalin_propaganda
 	
@@ -1978,7 +1978,7 @@ country_event = {
 country_event = {
 	id = mexico.22
 	title = mexico.22.title
-	desc = mexico.22.desc
+	desc = mexico.22.descesc
 	
 	picture = GFX_report_event_soviet_purge_politicians
 	
@@ -2041,7 +2041,7 @@ country_event = {
 country_event = {
 	id = mexico.23
 	title = mexico.23.title
-	desc = mexico.23.desc
+	desc = mexico.23.descesc
 	
 	picture = GFX_report_event_merchant_ship_01
 	
@@ -2137,7 +2137,7 @@ country_event = {
 country_event = {
 	id = mexico.24
 	title = mexico.24.title
-	desc = mexico.24.desc
+	desc = mexico.24.descesc
 	
 	picture = GFX_report_event_merchant_ship_01
 	
@@ -2204,7 +2204,7 @@ country_event = {
 country_event = {
 	id = mexico.25
 	title = mexico.25.title
-	desc = mexico.25.desc
+	desc = mexico.25.descesc
 	
 	picture = GFX_report_event_merchant_ship_01
 	
@@ -2269,7 +2269,7 @@ country_event = {
 news_event = {
 	id = mexico.26
 	title = mexico.26.title
-	desc = mexico.26.desc
+	desc = mexico.26.descesc
 	
 	picture = GFX_news_event_020
 	
@@ -2322,7 +2322,7 @@ news_event = {
 country_event = {
 	id = mexico.27
 	title = mexico.27.title
-	desc = mexico.27.desc
+	desc = mexico.27.descesc
 	
 	picture = GFX_report_event_europe_funeral
 	
@@ -2402,7 +2402,7 @@ country_event = {
 country_event = {
 	id = mexico.28
 	title = mexico.28.title
-	desc = mexico.28.desc
+	desc = mexico.28.descesc
 	
 	picture = GFX_report_event_mex_civil_war
 	
@@ -2461,7 +2461,7 @@ country_event = {
 				}
 				create_corps_commander = { # Fictitious
 					name = "Alberto Gorostieta Vega"
-					portrait_path = "gfx/leaders/South America/Portrait_South_America_Generic_land_2.dds"
+					portrait_path = "gfx/leaders/South America/Portrait_South_America_Generic_land_2.descds"
 					traits = { war_hero }
 					skill = 3
 					attack_skill = 2
@@ -2471,7 +2471,7 @@ country_event = {
 				}
 				create_corps_commander = { # Fictitious
 					name = "Dionisio Navarro Anguiano"
-					portrait_path = "gfx/leaders/South America/Portrait_South_America_Generic_land_1.dds"
+					portrait_path = "gfx/leaders/South America/Portrait_South_America_Generic_land_1.descds"
 					traits = { infantry_officer }
 					skill = 3
 					attack_skill = 3
@@ -2568,7 +2568,7 @@ country_event = {
 news_event = {
 	id = mexico.29
 	title = mexico.29.title
-	desc = mexico.29.desc
+	desc = mexico.29.descesc
 	
 	picture = GFX_news_event_mex_civil_war
 	
@@ -2863,7 +2863,7 @@ country_event = {
 news_event = {
 	id = mexico.31
 	title = mexico.31.title
-	desc = mexico.31.desc
+	desc = mexico.31.descesc
 	
 	picture = GFX_news_event_mex_civil_war
 	
@@ -2908,7 +2908,7 @@ news_event = {
 country_event = {
 	id = mexico.32
 	title = mexico.32.title
-	desc = mexico.32.desc
+	desc = mexico.32.descesc
 	
 	picture = GFX_report_event_mex_civil_war
 	
@@ -2973,7 +2973,7 @@ country_event = {
 country_event = {
 	id = mexico.33
 	title = mexico.33.title
-	desc = mexico.33.desc
+	desc = mexico.33.descesc
 	
 	picture = GFX_report_event_mex_civil_war
 	
@@ -3047,7 +3047,7 @@ country_event = {
 country_event = {
 	id = mexico.34
 	title = mexico.34.title
-	desc = mexico.34.desc
+	desc = mexico.34.descesc
 	
 	picture = GFX_report_event_generic_panzer_attack
 	
@@ -3306,7 +3306,7 @@ country_event = {
 country_event = {
 	id = mexico.35
 	title = mexico.35.title
-	desc = mexico.35.desc
+	desc = mexico.35.descesc
 	
 	picture = GFX_report_event_generic_panzer_attack
 	
@@ -3476,7 +3476,7 @@ country_event = {
 country_event = {
 	id = mexico.36
 	title = mexico.36.title
-	desc = mexico.36.desc
+	desc = mexico.36.descesc
 	
 	picture = GFX_report_event_generic_panzer_attack
 	
@@ -3514,7 +3514,7 @@ country_event = {
 country_event = {
 	id = mexico.41
 	title = mexico.41.title
-	desc = mexico.41.desc
+	desc = mexico.41.descesc
 	
 	picture = GFX_report_event_soviet_soldiers_tank
 	
@@ -3603,7 +3603,7 @@ country_event = {
 country_event = {
 	id = mexico.42
 	title = mexico.42.title
-	desc = mexico.42.desc
+	desc = mexico.42.descesc
 	
 	picture = GFX_report_event_soviet_soldiers_tank
 	
@@ -3623,7 +3623,7 @@ country_event = {
 country_event = {
 	id = mexico.43
 	title = mexico.43.title
-	desc = mexico.43.desc
+	desc = mexico.43.descesc
 	
 	picture = GFX_report_event_usa_macarthur_speech
 	
@@ -3710,13 +3710,13 @@ news_event = {
 	title = mexico.44.title
 
 	desc = { # 
-		text = mexico.44.desc1
+		text = mexico.44.descesc1
 		trigger = {
 			has_global_flag = flag_america_plans_to_punish_mexico_for_canal_attack
 		}
 	}
 	desc = { # 
-		text = mexico.44.desc2
+		text = mexico.44.descesc2
 		trigger = {
 			has_global_flag = flag_america_ignores_mexican_attack_on_canal
 		}
@@ -3771,13 +3771,13 @@ news_event = {
 	title = mexico.45.title
 
 	desc = { # 
-		text = mexico.45.desc1
+		text = mexico.45.descesc1
 		trigger = {
 			has_global_flag = flag_america_plans_to_punish_mexico_for_canal_attack
 		}
 	}
 	desc = { # 
-		text = mexico.45.desc2
+		text = mexico.45.descesc2
 		trigger = {
 			has_global_flag = flag_america_ignores_mexican_attack_on_canal
 		}
@@ -3830,7 +3830,7 @@ news_event = {
 news_event = {
 	id = mexico.46
 	title = mexico.46.title
-	desc = mexico.46.desc
+	desc = mexico.46.descesc
 	
 	picture = GFX_news_event_053
 	
@@ -3875,7 +3875,7 @@ news_event = {
 news_event = {
 	id = mexico.47
 	title = mexico.47.title
-	desc = mexico.47.desc
+	desc = mexico.47.descesc
 	
 	picture = GFX_news_event_gathering_protest
 	
@@ -3942,7 +3942,7 @@ country_event = {
 country_event = {
 	id = mexico.51
 	title = mexico.51.title
-	desc = mexico.51.desc
+	desc = mexico.51.descesc
 	
 	picture = GFX_report_event_merchant_ship_01
 
@@ -3957,7 +3957,7 @@ country_event = {
 	id = mexico.52
 	title = mexico.52.title
 	desc = {
-		text = mexico.52.desc_not_trotsky
+		text = mexico.52.descesc_not_trotsky
 		trigger = {
 			NOT = {
 				MEX = {
@@ -3967,7 +3967,7 @@ country_event = {
 		}
 	}
 	desc = {
-		text = mexico.52.desc_trotsky
+		text = mexico.52.descesc_trotsky
 		trigger = {			
 			MEX = {
 				has_country_leader = { ruling_only = yes name = "Leon Trotsky" }
@@ -4006,7 +4006,7 @@ country_event = {
 country_event = {
 	id = mexico.53
 	title = mexico.53.title
-	desc = mexico.53.desc
+	desc = mexico.53.descesc
 	
 	picture = GFX_report_event_communists_cheer
 
@@ -4033,7 +4033,7 @@ country_event = {
 country_event = {
 	id = mexico.54
 	title = mexico.54.title
-	desc = mexico.54.desc
+	desc = mexico.54.descesc
 	picture = GFX_report_event_soviet_purge_politicians
 
 	is_triggered_only = yes
@@ -4292,7 +4292,7 @@ country_event = {
 country_event = {
 	id = mexico.55
 	title = mexico.55.title
-	desc = mexico.55.desc
+	desc = mexico.55.descesc
 	picture = GFX_report_event_soviet_purge_politicians
 
 	is_triggered_only = yes
@@ -4308,7 +4308,7 @@ country_event = {
 country_event = {
 	id = mexico.56
 	title = mexico.56.title
-	desc = mexico.56.desc
+	desc = mexico.56.descesc
 	picture = GFX_report_event_soviet_purge_politicians 
 
 	is_triggered_only = yes
@@ -4326,7 +4326,7 @@ country_event = {
 news_event = {
 	id = mexico.57
 	title = mexico.57.title
-	desc = mexico.57.desc
+	desc = mexico.57.descesc
 	
 	picture = GFX_news_event_023
 	

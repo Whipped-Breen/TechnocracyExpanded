@@ -12,13 +12,8 @@ scottia_category = {
 #		fire_only_once = yes
 #		
 #		visible = {
-#			date > 1940.1.1
 #			original_tag = USA
 #			has_government = neutrality
-#			OR = {
-#				has_completed_focus = TNA_IQ_based_elections
-#				has_completed_focus = TNA_social_technocracy
-#			}
 #		}
 #		available = {
 #			num_of_civilian_factories > 10
@@ -38,489 +33,566 @@ scottia_category = {
 #			factor = 1
 #		}
 #	}
-	build_tech_1 = {
-	
-		icon = generic_construction
-		
-		cost = 50
-		
-		fire_only_once = yes
-		
-		visible = {
-			original_tag = USA
-			has_government = neutrality
-			has_completed_focus = TNA_north_american_technate
-		}
-		
+	TNA_support_industry = {
+		icon = generic_factory
 		available = {
-			num_of_civilian_factories > 5
-			any_state = {
-				infrastructure < 6
-				infrastructure > 1
-				is_core_of = USA
+			check_variable = { continental_support < continental_total }
+			NOT = { has_country_flag = TNA_support_in_progress }
+		}
+		visible = { has_country_flag = TNA_north_american_technate_flag }
+		cost = 0
+		ai_will_do = {
+			factor = 1
+		}
+		days_remove = 90
+		modifier = { civilian_factory_use = 5 }
+		complete_effect = {
+			set_country_flag = TNA_support_in_progress
+		}
+		remove_effect = {
+			TNA_continental_support_macro_half = yes
+			clr_country_flag = TNA_support_in_progress
+		}
+	}
+	TNA_support_services = {
+		icon = generic_research
+		available = {
+			check_variable = { continental_support < continental_total }
+			NOT = { has_country_flag = TNA_support_in_progress }
+		}
+		visible = { has_country_flag = TNA_north_american_technate_flag }
+		cost = 0
+		ai_will_do = {
+			factor = 1
+		}
+		days_remove = 90
+		modifier = { consumer_goods_factor = 0.025 }
+		complete_effect = {
+			set_country_flag = TNA_support_in_progress
+		}
+		remove_effect = {
+			TNA_continental_support_macro_half = yes
+			clr_country_flag = TNA_support_in_progress
+		}
+	}
+}
+
+prospect_for_resources = {
+	develop_canadian_oil_deposits = {
+		
+		icon = oil
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			has_tech = excavation3
+			num_of_civilian_factories_available_for_projects > 2
+			controls_state = 470
+			controls_state = 471
+			controls_state = 472
+			controls_state = 683
+		}
+
+		visible = {
+			NOT = {
+				CAN = {
+					has_completed_focus = CAN_imperial_oil
+				}
+			}
+			owns_state = 470
+			owns_state = 471
+			owns_state = 472
+			owns_state = 683
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 160
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+		remove_effect = {
+			470 = {
+				add_resource = {
+					type = oil
+					amount = 2
+				}
+			}
+			471 = {
+				add_resource = {
+					type = oil
+					amount = 4
+				}
+			}
+			472 = {
+				add_resource = {
+					type = oil
+					amount = 4
+				}
+			}
+			683 = {
+				add_resource = {
+					type = oil
+					amount = 4
+				}
 			}
 		}
+	}
+	expand_mexican_steelmills = {
 		
-		complete_effect = {
-		
+		icon = steel
+
+		allowed = {
+			original_tag = USA
 		}
-		
+
+		available = {
+			has_tech = excavation3
+			num_of_civilian_factories_available_for_projects > 2
+			controls_state = 480
+			controls_state = 482
+		}
+
+		visible = {
+			NOT = {
+				MEX = {
+					has_completed_focus = MEX_focus_northern_steel_plants
+				}
+			}
+			owns_state = 480
+			owns_state = 482
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 160
+
 		modifier = {
-			civilian_factory_use = 5
+			civilian_factory_use = 3
 		}
-		
-		days_remove = 70
-		
+
+		ai_will_do = {
+			factor = 1
+		}
 		remove_effect = {
-			every_state = {
-				limit = {
-					infrastructure < 5
-					infrastructure > 3
-					is_core_of = USA
-					is_owned_and_controlled_by = USA
+			480 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
 				}
 				add_building_construction = {
 					type = infrastructure
 					level = 1
 					instant_build = yes
 				}
-			}
-			every_state = {
-				limit = {
-					infrastructure < 4
-					infrastructure > 2
-					is_core_of = USA
-					is_owned_and_controlled_by = USA
+				add_resource = {
+					type = steel
+					amount = 4
 				}
+			}
+			482 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_resource = {
+					type = steel
+					amount = 4
+				}
+			}
+		}
+	}
+	develop_greenland_steel_deposits = { #101
+		
+		icon = steel
+
+		allowed = {
+			original_tag = USA
+		}
+
+		highlight_state_targets = {
+			state = 101
+		}
+
+		available = {
+			has_tech = excavation4
+			num_of_civilian_factories_available_for_projects > 2
+			owns_state = 101
+			controls_state = 101
+		}
+
+		visible = {
+			owns_state = 101
+			controls_state = 101
+			has_completed_focus = TNA_prospect
+			101 = {
+				NOT = {
+					has_state_flag = greenland_steel_developed
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+		remove_effect = { 
+			101 = { set_state_flag = greenland_steel_developed } 
+			101 = {
+				add_resource = {
+					type = steel
+					amount = 12
+				}
+			}
+		}
+	}
+	develop_greenland_oil_deposits = { #101
+		
+		icon = oil
+
+		allowed = {
+			original_tag = USA
+		}
+
+		highlight_state_targets = {
+			state = 101
+		}
+
+		available = {
+			has_tech = excavation4
+			num_of_civilian_factories_available_for_projects > 2
+			owns_state = 101
+			controls_state = 101
+		}
+
+		visible = {
+			owns_state = 101
+			controls_state = 101
+			has_completed_focus = TNA_prospect
+			101 = {
+				NOT = {
+					has_state_flag = greenland_oil_developed
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+		remove_effect = { 
+			101 = { set_state_flag = greenland_oil_developed } 
+			101 = {
+				add_resource = {
+					type = oil
+					amount = 10
+				}
+			}
+		}
+	}
+}
+
+TNA_urbanates_category = {
+	TNA_urbanate_development = {
+		
+		icon = generic_construction
+
+		available = {
+			num_of_available_civilian_factories > 3
+			FROM = {
+				CONTROLLER = {
+					tag = ROOT
+					is_subject_of = ROOT
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		days_remove = 9
+
+		on_map_mode = map_and_decisions_view
+
+		state_target = yes
+
+		target_trigger = {
+			FROM = {
+				has_state_flag = tna_urbanate_development
+				NOT = { has_state_category = megalopolis }
+			}
+		}
+
+		modifier = {
+			civilian_factory_use = 4
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		remove_effect = { 
+			FROM = {
+				set_state_category = megalopolis
+			}
+		}
+	}
+}
+
+foreign_politics = {
+	TNA_force_canadian_compliance = {
+		icon = eng_puppet_usa
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			CAN = { is_subject_of = ENG }
+		}
+		visible = {
+			has_country_flag = technate
+			has_global_flag = {
+				flag = tech_ban_can
+			}
+		}
+		cost = 75
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		days_remove = 30
+
+		modifier = {
+			
+		}
+
+		remove_effect = {
+			CAN = {
+				add_timed_idea = { idea = TNA_reach_out_to_canada_forced days = 180 } 
+				hidden_effect = {
+					CAN = { country_event = { id = tna.22 hours = 2 } }
+				}
+			}
+		}
+	}
+	TNA_philippines_independence = {
+		icon = generic_nationalism
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			PHI = {
+				exists = yes
+				is_subject_of = USA
+				has_completed_focus = TNA_teknolohiya
+			}
+		}
+		visible = {
+			has_country_flag = technate
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		fire_only_once = yes
+		days_remove = 80
+		cost = 50
+		modifier = {
+			political_power_gain = 0.05
+			stability_weekly_factor = 0.01
+		}
+		remove_effect = {
+			set_autonomy = { target = PHI autonomy_state = autonomy_free }
+			add_manpower = 80000
+			if = {
+				limit = {
+					NOT = { PHI = { is_in_faction_with = USA } }
+				}
+				give_guarantee = PHI
+				diplomatic_relation = {
+					country = PHI
+					relation = non_aggression_pact
+					active = yes
+				}
+				give_military_access = PHI
+				PHI = { give_military_access = USA }
+			}
+			PHI = {
+				add_ai_strategy = {
+					type = support
+					id = USA
+					value = 1000
+				}
+				add_ai_strategy = {
+					type = befriend
+					id = USA
+					value = 1000
+				}
+			}
+			hidden_effect = {
+				PHI = {
+					drop_cosmetic_tag = yes
+					set_cosmetic_tag = TAS_philippines_neutrality
+				}
+			}
+		}
+	}
+	TNA_mexico_central_america = {
+		icon = generic_operation
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			MEX = {
+				is_subject_of = ROOT
+			}
+			controls_state = 313
+			controls_state = 314
+			controls_state = 312
+			controls_state = 317
+			controls_state = 316
+			controls_state = 304
+		}
+		visible = {
+			has_country_flag = technate
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+		
+		complete_effect = {
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 313
+						state = 314
+						state = 312
+						state = 317
+						state = 316
+						state = 304
+
+						if = { limit = { 311 = { is_controlled_by = USA } }
+							state = 311
+						}
+					}
+				}
+				MEX = {
+					add_state_core = PREV
+					transfer_state = PREV
+				}
+			}
+		}
+	}
+}
+TNA_functional_sequences_category = {
+	TNA_enginearing_greenland = {
+		icon = infiltrate_state
+		available = {
+			101 = { is_controlled_by = ROOT }
+		}
+		visible = {
+			101 = { is_controlled_by = ROOT }
+		}
+		cost = 50
+		days_remove = 90
+		ai_will_do = {
+			factor = 1
+		}
+
+		modifier = {
+			civilian_factory_use = 4
+		}
+		
+		remove_effect = {
+			101 = {
 				add_building_construction = {
 					type = infrastructure
 					level = 2
 					instant_build = yes
 				}
-			}
-			every_state = {
-				limit = {
-					infrastructure < 3
-					infrastructure > 1
-					is_core_of = USA
-					is_owned_and_controlled_by = USA
-				}
 				add_building_construction = {
-					type = infrastructure
-					level = 2
+					type = naval_base
+					province = 12512
+					level = 4
 					instant_build = yes
 				}
+				hidden_effect = {
+					set_victory_points = { province = 13058 value = 1 }
+					set_province_name = { id = 13058 name = "Arctic Testing Station" }
+				}
+				set_state_flag = TNA_enginearing_greenland
 			}
 		}
-
+	}
+	TNA_automate_industry = {
+		icon = generic_factory
+		available = {
+			has_tech = advanced_computing_machine
+			has_tech = assembly_line_production
+		}
+		visible = {
+			has_completed_focus = TNA_dynamic_command_economy
+		}
+		cost = 50
+		days_remove = -1
 		ai_will_do = {
 			factor = 1
+		}
+
+		modifier = {
+			production_factory_max_efficiency_factor = 0.1
+			stability_factor = 0.05
+		}
+		
+		remove_effect = {
+		
 		}
 	}
 }
-TNA_enforcement_category = {
-	TNA_enforcement_occupation = {
 
-		icon = oppression
-
-		allowed = {
-			original_tag = USA
-		}
-
-		available = {
-			any_owned_state = {
-				is_claimed_by = USA
-				is_controlled_by = USA
-			}
-		}
-		
-		visible = {
-			has_completed_focus = TNA_south
-		}
-		
-		fire_only_once = yes
-		
-		ai_will_do = {
-			factor = 1
-		}
-
-		cost = 25
-		days_remove = 45
-		days_re_enable = 180
-
-		modifier = {
-			civilian_factory_use = 2
-		}
-
-		complete_effect = {
-			every_state = {
-				limit = {
-					is_claimed_by = USA
-					is_controlled_by = USA
-				}
-				add_state_modifier = {
-					modifier = {
-						resistance_target = -0.30
-						resistance_damage_to_garrison = -0.30
-					}
-				}
-			}
-		}
-	}
-	TNA_enforcement_mexico = {
-
-		icon = generic_political_discourse
-
-		allowed = {
-			original_tag = USA
-		}
-
-		available = {
-			MEX = { is_subject_of = ROOT }
-		}
-		
-		fire_only_once = yes
-		
-		ai_will_do = {
-			factor = 1
-		}
-
-		visible = {
-			has_global_flag = mexico_refused
-		}
-
-		complete_effect = {
-			MEX = { country_event = { id = tna.21 days = 1 } }
-		}
-		
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	TNA_enforcement_uk = {
-
-		icon = generic_political_discourse
-
-		allowed = {
-			original_tag = USA
-		}
-
-		available = {
-			ENG = { is_subject_of = ROOT }
-		}
-		
-		fire_only_once = yes
-		
-		ai_will_do = {
-			factor = 1
-		}
-
-		visible = {
-			has_global_flag = mosley_refused
-		}
-
-		complete_effect = {
-			ENG = { country_event = { id = tna.12 days = 1 } }
-		}
-		
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	TNA_enforcement_africa = {
-
-		icon = generic_political_discourse
-
-		allowed = {
-			original_tag = USA
-		}
-
-		available = {
-			SAF = { is_subject_of = ROOT }
-		}
-		
-		fire_only_once = yes
-		
-		ai_will_do = {
-			factor = 1
-		}
-
-		visible = {
-			has_global_flag = africa_refused
-		}
-
-		complete_effect = {
-			SAF = { country_event = { id = tna.19 days = 1 } }
-		}
-		
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	TNA_enforcement_australia = {
-
-		icon = generic_political_discourse
-
-		allowed = {
-			original_tag = USA
-		}
-
-		available = {
-			AST = { is_subject_of = ROOT }
-		}
-		
-		fire_only_once = yes
-		
-		ai_will_do = {
-			factor = 1
-		}
-
-		visible = {
-			has_global_flag = australia_refused
-		}
-
-		complete_effect = {
-			AST = { country_event = { id = tna.15 days = 1 } }
-		}
-		
-		ai_will_do = {
-			factor = 1
-		}
-	}
-}
-#TNA_technate_war_machine_category = {
-#	technocratic_training = {
-#		icon = generic_army_support
-#		available = {
-#			has_war = yes
-#		}
-#		visible = {
-#			has_completed_focus = TNA_technate_war_machine
-#		}
-#		ai_will_do = {
-#			factor = 1
-#		}
-#		fire_only_once = yes
-#		days_remove = 25
-#		cost = 50
-#		
-#		complete_effect = {
-#			add_ideas = TNA_improved_training
-#		}
-#	}
-#	technocratic_movement = {
-#		icon = hol_draw_up_staff_plans
-#		available = {
-#			has_war = yes
-#			has_decision = technocratic_training
-#		}
-#		visible = {
-#			has_completed_focus = TNA_improved_training
-#		}
-#		ai_will_do = {
-#			factor = 1
-#		}
-#		fire_only_once = yes
-#		days_remove = 25
-#		cost = 50
-#		
-#		complete_effect = {
-#			swap_ideas = { remove_idea = TNA_improved_training add_idea = TNA_improved_training_1 }
-#		}
-#	}
-#	technocratic_war = {
-#		icon = ger_mefo_bills
-#		available = {
-#			has_war = yes
-#			has_decision = technocratic_movement
-#		}
-#		visible = {
-#			has_completed_focus = TNA_improved_training
-#		}
-#		ai_will_do = {
-#			factor = 1
-#		}
-#		fire_only_once = yes
-#		days_remove = 25
-#		cost = 50
-#		
-#		complete_effect = {
-#			swap_ideas = { remove_idea = TNA_improved_training_1 add_idea = TNA_improved_training_2 }
-#		}
-#	}
-#}
-TNA_europe_category = {
-	TNA_teu_FRA = {
-		icon = eng_propaganda_campaigns
-		available = {
-			FRA = { exists = yes }
-		}
-		visible = {
-			has_completed_focus = TNA_technate_of_europe
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		fire_only_once = yes
-		days_remove = 50
-		cost = 25
-		modifier = {
-			political_power_gain = -0.1
-		}
-		remove_effect = {
-			FRA = { add_ideas = TNA_teu }
-		}
-	}
-	TNA_teu_WGR = {
-		icon = eng_propaganda_campaigns
-		available = {
-			WGR = { exists = yes }
-		}
-		visible = {
-			has_completed_focus = TNA_technate_of_europe
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		fire_only_once = yes
-		days_remove = 50
-		cost = 25
-		modifier = {
-			political_power_gain = -0.1
-		}
-		remove_effect = {
-			WGR = { add_ideas = TNA_teu }
-		}
-	}
-	TNA_teu_BEL = {
-		icon = eng_propaganda_campaigns
-		available = {
-			BEL = { exists = yes }
-		}
-		visible = {
-			has_completed_focus = TNA_technate_of_europe
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		fire_only_once = yes
-		days_remove = 50
-		cost = 25
-		modifier = {
-			political_power_gain = -0.1
-		}
-		remove_effect = {
-			BEL = { add_ideas = TNA_teu }
-		}
-	}
-	TNA_teu_HOL = {
-		icon = eng_propaganda_campaigns
-		available = {
-			HOL = { exists = yes }
-		}
-		visible = {
-			has_completed_focus = TNA_technate_of_europe
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		fire_only_once = yes
-		days_remove = 50
-		cost = 25
-		modifier = {
-			political_power_gain = -0.1
-		}
-		remove_effect = {
-			HOL = { add_ideas = TNA_teu }
-		}
-	}
-	TNA_teu_LUX = {
-		icon = eng_propaganda_campaigns
-		available = {
-			LUX = { exists = yes }
-		}
-		visible = {
-			has_completed_focus = TNA_technate_of_europe
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		fire_only_once = yes
-		days_remove = 50
-		cost = 25
-		modifier = {
-			political_power_gain = -0.1
-		}
-		remove_effect = {
-			LUX = { add_ideas = TNA_teu }
-		}
-	}
-	TNA_teu_ITA = {
-		icon = eng_propaganda_campaigns
-		available = {
-			ITA = { exists = yes }
-		}
-		visible = {
-			has_completed_focus = TNA_technate_of_europe
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		fire_only_once = yes
-		days_remove = 50
-		cost = 25
-		modifier = {
-			political_power_gain = -0.1
-		}
-		remove_effect = {
-			ITA = { add_ideas = TNA_teu }
-		}
-	}
-	TNA_europe_a_nation = {
-		icon = eng_blackshirt_speech
-		available = {
-			FRA = { has_idea = TNA_teu }
-			HOL = { has_idea = TNA_teu }
-			BEL = { has_idea = TNA_teu }
-			LUX = { has_idea = TNA_teu }
-			WGR = { has_idea = TNA_teu }
-			ITA = { has_idea = TNA_teu }
-		}
-		visible = {
-			has_completed_focus = TNA_technate_of_europe
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		fire_only_once = yes
-		days_remove = 70
-		cost = 250
-		modifier = {
-			political_power_gain = -0.5
-			civilian_factory_use = 10
-		}
-		remove_effect = {
-			ENG = { country_event = { days = 1 id = teu.1 } }
-			every_country = {
-				limit = {
-					capital_scope = {
-						is_on_continent = europe
-					}
-					has_idea = TNA_teu
-					not = { original_tag = ENG }
-				}
-				country_event = { days = 1 id = teu.2 }
-			}
-		}
-	}
-}
-TNA_war_plans = {
-	TNA_execute_war_plan_green = {
+USA_war_plans = {
+	USA_execute_war_plan_green = {
 		icon = generic_operation
 		available = {
 			has_war_with = MEX
 		}
 		visible = {
+			has_completed_focus = USA_war_plan_green
 			has_completed_focus = TNA_war_plan_green
 		}
 		ai_will_do = {
@@ -537,12 +609,13 @@ TNA_war_plans = {
 			defense_bonus_against = 0.1
 		}
 	}
-	TNA_execute_war_plan_red = {
+	USA_execute_war_plan_red = {
 		icon = generic_operation
 		available = {
 			has_war_with = ENG
 		}
 		visible = {
+			has_completed_focus = USA_war_plan_red
 			has_completed_focus = TNA_war_plan_red
 		}
 		ai_will_do = {
@@ -559,12 +632,13 @@ TNA_war_plans = {
 			defense_bonus_against = 0.1
 		}
 	}
-	TNA_execute_war_plan_silver = {
+	USA_execute_war_plan_silver = {
 		icon = generic_operation
 		available = {
 			has_war_with = ITA
 		}
 		visible = {
+			has_completed_focus = USA_war_plan_silver
 			has_completed_focus = TNA_war_plan_silver
 		}
 		ai_will_do = {
@@ -578,12 +652,13 @@ TNA_war_plans = {
 			defense_bonus_against = 0.1
 		}
 	}
-	TNA_execute_war_plan_ruby = {
+	USA_execute_war_plan_ruby = {
 		icon = generic_operation
 		available = {
 			has_war_with = RAJ
 		}
 		visible = {
+			has_completed_focus = USA_war_plan_ruby
 			has_completed_focus = TNA_war_plan_ruby
 		}
 		ai_will_do = {
@@ -597,13 +672,14 @@ TNA_war_plans = {
 			defense_bonus_against = 0.1
 		}
 	}
-	TNA_execute_war_plan_scarlet_garnet = {
+	USA_execute_war_plan_scarlet_garnet = {
 		icon = generic_operation
 		available = {
 			has_war_with = AST
 			has_war_with = NZL
 		}
 		visible = {
+			has_completed_focus = USA_war_plan_scarlet_garnet
 			has_completed_focus = TNA_war_plan_scarlet_garnet
 		}
 		ai_will_do = {
@@ -622,13 +698,13 @@ TNA_war_plans = {
 			defense_bonus_against = 0.1
 		}
 	}
-	TNA_execute_war_plan_orange = {
+	USA_execute_war_plan_orange = {
 		icon = generic_operation
 		available = {
 			has_war_with = JAP
 		}
 		visible = {
-			has_completed_focus = TNA_war_plan_orange
+			has_completed_focus = USA_war_plan_orange
 		}
 		ai_will_do = {
 			factor = 1
@@ -655,7 +731,7 @@ TNA_war_plans = {
 			defense_bonus_against = 0.1
 		}
 	}
-	TNA_execute_war_plan_yellow = {
+	USA_execute_war_plan_yellow = {
 		icon = generic_operation
 		available = {
 			OR = {
@@ -670,7 +746,7 @@ TNA_war_plans = {
 			}
 		}
 		visible = {
-			has_completed_focus = TNA_war_plan_yellow
+			has_completed_focus = USA_war_plan_yellow
 		}
 		ai_will_do = {
 			factor = 1
@@ -713,12 +789,13 @@ TNA_war_plans = {
 			defense_bonus_against = 0.1
 		}
 	}
-	TNA_execute_war_plan_crimson = {
+	USA_execute_war_plan_crimson = {
 		icon = generic_operation
 		available = {
 			has_war_with = CAN
 		}
 		visible = {
+			has_completed_focus = USA_war_plan_crimson
 			has_completed_focus = TNA_war_plan_crimson
 		}
 		ai_will_do = {
@@ -735,7 +812,7 @@ TNA_war_plans = {
 			defense_bonus_against = 0.1
 		}
 	}
-	TNA_execute_war_plan_gray = {
+	USA_execute_war_plan_gray = {
 		icon = generic_operation
 		available = {
 			any_enemy_country = {
@@ -748,6 +825,7 @@ TNA_war_plans = {
 			}
 		}
 		visible = {
+			has_completed_focus = USA_war_plan_gray
 			has_completed_focus = TNA_war_plan_gray
 		}
 		ai_will_do = {
@@ -761,12 +839,13 @@ TNA_war_plans = {
 		}
 	
 	}
-	TNA_execute_war_plan_gold = {
+	USA_execute_war_plan_gold = {
 		icon = generic_operation
 		available = {
 			has_war_with = FRA
 		}
 		visible = {
+			has_completed_focus = USA_war_plan_gold
 			has_completed_focus = TNA_war_plan_gold
 		}
 		ai_will_do = {
@@ -780,12 +859,13 @@ TNA_war_plans = {
 			defense_bonus_against = 0.1
 		}
 	}
-	TNA_execute_war_plan_black = {
+	USA_execute_war_plan_black = {
 		icon = generic_operation
 		available = {
 			has_war_with = GER
 		}
 		visible = {
+			has_completed_focus = USA_war_plan_black
 			has_completed_focus = TNA_war_plan_black
 		}
 		ai_will_do = {
@@ -799,12 +879,13 @@ TNA_war_plans = {
 			defense_bonus_against = 0.1
 		}
 	}
-	TNA_execute_war_plan_white = {
+	USA_execute_war_plan_white = {
 		icon = generic_operation
 		available = {
 			has_war_with = SOV
 		}
 		visible = {
+			has_completed_focus = USA_war_plan_white
 			has_completed_focus = TNA_war_plan_white
 		}
 		ai_will_do = {
@@ -816,6 +897,286 @@ TNA_war_plans = {
 			tag = SOV
 			attack_bonus_against = 0.1
 			defense_bonus_against = 0.1
+		}
+	}
+}
+
+TNA_europe_category = {
+	TNA_teu_FRA = {
+		icon = eng_propaganda_campaigns
+		available = {
+			FRA = { exists = yes }
+		}
+		visible = {
+			has_completed_focus = TNA_technate_of_europe
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		fire_only_once = yes
+		days_remove = 50
+		cost = 50
+		modifier = {
+			political_power_gain = -0.1
+		}
+		remove_effect = {
+			FRA = { add_ideas = TNA_teu }
+		}
+	}
+	TNA_teu_WGR = {
+		icon = eng_propaganda_campaigns
+		available = {
+			WGR = { exists = yes }
+		}
+		visible = {
+			has_completed_focus = TNA_technate_of_europe
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		fire_only_once = yes
+		days_remove = 50
+		cost = 50
+		modifier = {
+			political_power_gain = -0.1
+		}
+		remove_effect = {
+			WGR = { add_ideas = TNA_teu }
+		}
+	}
+	TNA_teu_BEL = {
+		icon = eng_propaganda_campaigns
+		available = {
+			BEL = { exists = yes }
+		}
+		visible = {
+			has_completed_focus = TNA_technate_of_europe
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		fire_only_once = yes
+		days_remove = 50
+		cost = 50
+		modifier = {
+			political_power_gain = -0.1
+		}
+		remove_effect = {
+			BEL = { add_ideas = TNA_teu }
+		}
+	}
+	TNA_teu_HOL = {
+		icon = eng_propaganda_campaigns
+		available = {
+			HOL = { exists = yes }
+		}
+		visible = {
+			has_completed_focus = TNA_technate_of_europe
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		fire_only_once = yes
+		days_remove = 50
+		cost = 50
+		modifier = {
+			political_power_gain = -0.1
+		}
+		remove_effect = {
+			HOL = { add_ideas = TNA_teu }
+		}
+	}
+	TNA_teu_LUX = {
+		icon = eng_propaganda_campaigns
+		available = {
+			LUX = { exists = yes }
+		}
+		visible = {
+			has_completed_focus = TNA_technate_of_europe
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		fire_only_once = yes
+		days_remove = 50
+		cost = 50
+		modifier = {
+			political_power_gain = -0.1
+		}
+		remove_effect = {
+			LUX = { add_ideas = TNA_teu }
+		}
+	}
+	TNA_teu_ITA = {
+		icon = eng_propaganda_campaigns
+		available = {
+			ITA = { exists = yes }
+		}
+		visible = {
+			has_completed_focus = TNA_technate_of_europe
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		fire_only_once = yes
+		days_remove = 50
+		cost = 50
+		modifier = {
+			political_power_gain = -0.1
+		}
+		remove_effect = {
+			ITA = { add_ideas = TNA_teu }
+		}
+	}
+	TNA_teu_IRE = {
+		icon = eng_propaganda_campaigns
+		available = {
+			IRE = { exists = yes }
+		}
+		visible = {
+			has_completed_focus = TNA_technate_of_europe
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		fire_only_once = yes
+		days_remove = 50
+		cost = 50
+		modifier = {
+			political_power_gain = -0.1
+		}
+		complete_effect = {
+			IRE = {
+				transfer_state = 119
+			}
+		}
+		remove_effect = {
+			IRE = { add_ideas = TNA_teu }
+		}
+	}
+	TNA_teu_gen = {
+		icon = eng_propaganda_campaigns
+		available = {
+			any_country = {
+				exists = yes
+				capital_scope = { is_on_continent = europe }
+				is_subject_of = ROOT
+				not = {
+					original_tag = FRA
+					original_tag = HOL
+					original_tag = BEL
+					original_tag = LUX
+					original_tag = WGR
+					original_tag = ITA
+					original_tag = ENG
+				}
+			}
+		}
+		visible = {
+			has_completed_focus = TNA_technate_of_europe
+			ENG = {
+				NOT = { has_cosmetic_tag = TEU }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		fire_only_once = yes
+		days_remove = 50
+		cost = 25
+		modifier = {
+			political_power_gain = -0.1
+		}
+		remove_effect = {
+			every_country = {
+				limit = {
+					exists = yes
+					capital_scope = { is_on_continent = europe }
+					is_subject_of = ROOT
+					not = {
+						original_tag = FRA
+						original_tag = HOL
+						original_tag = BEL
+						original_tag = LUX
+						original_tag = WGR
+						original_tag = ITA
+					}
+				}
+				PREV = { add_ideas = TNA_teu }
+			}
+		}
+	}
+	TNA_teu_add = {
+		icon = eng_imperial_federation
+		available = {
+			FROM = {
+				OR = {
+					has_government = democratic
+					has_government = neutrality
+				}
+			}
+		}
+		visible = {
+			has_completed_focus = TNA_technate_of_europe
+			ENG = {
+				has_cosmetic_tag = TEU
+			}
+			capital_scope = { is_on_continent = europe }
+		}
+		target_array = faction_members
+		ai_will_do = {
+			factor = 1
+		}
+		fire_only_once = yes
+		days_remove = 180
+		cost = 50
+		modifier = {
+			political_power_gain = -0.1
+		}
+		complete_effect = {
+			FROM = {
+				add_ideas = TNA_teu
+			}
+		}
+		remove_effect = {
+			FROM = {
+				country_event = { id = teu.2 }
+			}
+		}
+	}
+	TNA_europe_a_nation = {
+		icon = eng_blackshirt_speech
+		available = {
+			FRA = { has_idea = TNA_teu }
+			HOL = { has_idea = TNA_teu }
+			BEL = { has_idea = TNA_teu }
+			LUX = { has_idea = TNA_teu }
+			WGR = { has_idea = TNA_teu }
+			ITA = { has_idea = TNA_teu }
+		}
+		visible = {
+			has_completed_focus = TNA_technate_of_europe
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		fire_only_once = yes
+		days_remove = 0
+		cost = 250
+		modifier = {
+			political_power_gain = -0.5
+			civilian_factory_use = 2
+		}
+		remove_effect = {
+			ENG = { country_event = teu.1 }
+			every_country = {
+				limit = {
+					capital_scope = { is_on_continent = europe }
+					has_idea = TNA_teu
+					NOT = { original_tag = ENG }
+				}
+				country_event = { id = teu.2 }
+			}
 		}
 	}
 }

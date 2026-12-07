@@ -1229,11 +1229,8 @@ ideas = {
 					NOT = { has_autonomy_state = autonomy_supervised_state }
 				}
 			}
-			
-			visible = { 
-				NOT = { has_completed_focus = TNA_scientific_revolution }
-			}
 
+			
 			traits = { communist_revolutionary }
 
 			do_effect = {
@@ -1277,10 +1274,7 @@ ideas = {
 				}
 				not = { has_idea = USA_henry_morgenthau }
 			}
-			visible = { 
-				has_dlc = "Man the Guns"
-				NOT = { has_completed_focus = TNA_scientific_revolution }
-			}
+			visible = { has_dlc = "Man the Guns" }
 			
 			traits = { financial_expert }
 			cost = 0
@@ -1309,10 +1303,7 @@ ideas = {
 					has_completed_focus = USA_reach_out_to_the_ware_group
 				}
 			}
-			visible = { 
-				has_dlc = "Man the Guns"
-				NOT = { has_completed_focus = TNA_scientific_revolution }
-			}
+			visible = { has_dlc = "Man the Guns" }
 			
 			traits = { economist }
 			cost = 0
@@ -1341,10 +1332,7 @@ ideas = {
 					has_completed_focus = USA_reach_out_to_the_ware_group
 				}
 			}
-			visible = { 
-				has_dlc = "Man the Guns"
-				NOT = { has_completed_focus = TNA_scientific_revolution }
-			}
+			visible = { has_dlc = "Man the Guns" }
 			
 			traits = { editor }
 			cost = 0
@@ -1373,10 +1361,7 @@ ideas = {
 					has_completed_focus = USA_america_first
 				}
 			}
-			visible = { 
-				has_dlc = "Man the Guns"
-				NOT = { has_completed_focus = TNA_scientific_revolution }
-			}
+			visible = { has_dlc = "Man the Guns" }
 
 			
 			traits = { editor }
@@ -1407,10 +1392,7 @@ ideas = {
 				}
 			}
 
-			visible = { 
-				has_dlc = "Man the Guns"
-				NOT = { has_completed_focus = TNA_scientific_revolution }
-			}
+			visible = { has_dlc = "Man the Guns" }
 			traits = { captain_of_industry }
 			cost = 50
 			do_effect = {
@@ -1433,10 +1415,6 @@ ideas = {
 					limit = { has_dlc = "Man the Guns" }	
 					NOT = { has_autonomy_state = autonomy_supervised_state }
 				}
-			}
-			
-			visible = { 
-				NOT = { has_completed_focus = TNA_scientific_revolution }
 			}
 			
 			traits = { democratic_reformer }
@@ -1472,11 +1450,8 @@ ideas = {
 					NOT = { has_autonomy_state = autonomy_supervised_state }
 				}
 			}
-			
-			visible = { 
-				NOT = { has_completed_focus = TNA_scientific_revolution }
-			}
 
+			
 			traits = { fascist_demagogue }
 	
 			do_effect = {
@@ -1521,10 +1496,6 @@ ideas = {
 			}
 			available = {
 				has_completed_focus = USA_empower_the_huac
-			}
-			
-			visible = { 
-				NOT = { has_completed_focus = TNA_scientific_revolution }
 			}
 			
 			traits = { anti_communist_crusader }
@@ -1666,9 +1637,12 @@ ideas = {
 				original_tag = USA
 			}
 			available = {
-				OR = {
-					has_completed_focus = USA_war_plans_division
-					has_completed_focus = TNA_war_plans_division
+				custom_trigger_tooltip = {
+					tooltip = war_plans_division_tt
+					OR = {
+						has_completed_focus = USA_war_plans_division
+						has_completed_focus = TNA_war_plans_division
+					}
 				}
 			}
 			
@@ -1745,7 +1719,6 @@ ideas = {
 
 			visible = {
 				has_dlc = "Man the Guns"
-				NOT = { has_completed_focus = TNA_scientific_revolution }
 			}
 
 			cost = 50
@@ -2026,9 +1999,12 @@ ideas = {
 				original_tag = USA
 			}
 			available = {
-				OR = {
-					has_completed_focus = USA_main_battle_tanks
-					has_completed_focus = TNA_main_battle_tanks
+				custom_trigger_tooltip = {
+					tooltip = main_battle_tanks_tt
+					OR = {
+						has_completed_focus = USA_main_battle_tanks
+						has_completed_focus = TNA_main_battle_tanks
+					}
 				}
 			}
 
@@ -2059,9 +2035,12 @@ ideas = {
 				original_tag = USA
 			}
 			available = {
-				OR = {
-					has_completed_focus = USA_main_battle_tanks
-					has_completed_focus = TNA_main_battle_tanks
+				custom_trigger_tooltip = {
+					tooltip = tank_destroyer_doctrine_tt
+					OR = {
+						has_completed_focus = USA_tank_destroyer_doctrine
+						has_completed_focus = TNA_tank_destroyer_doctrine
+					}
 				}
 			}
 
@@ -2439,7 +2418,6 @@ ideas = {
 			traits = { electronics_concern }
 			
 			modifier = {
-
 			}
 		}
 		USA_general_motors = {
@@ -2449,10 +2427,7 @@ ideas = {
 				original_tag = USA
 			}
 			available = {
-				OR = {
-					has_completed_focus = USA_wartime_industry
-					has_completed_focus = TNA_energy_accounting
-				}
+				has_completed_focus = TNA_total_conscription
 			}
 			
 
