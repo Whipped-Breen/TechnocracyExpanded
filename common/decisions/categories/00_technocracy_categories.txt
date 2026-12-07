@@ -1,10 +1,13 @@
 scottia_category = {
-	icon = generic_industry
+	icon = GFX_decision_tna_scottia_category
 	picture = GFX_decision_category_scottia
+}
+TNA_administration_category = {
+	icon = GFX_decision_tna_scottia_category
 	scripted_gui = tna_administration_decision_ui
 	
 	visible = {
-		has_completed_focus = TNA_north_american_technate
+		has_country_flag = delete_congress
 	}
 
 	allowed = {
@@ -18,7 +21,7 @@ TNA_foreign_relations = {
 	picture = GFX_decision_category_foreign_relations
 
 	visible = {
-		has_completed_focus = TNA_foreign_relations
+		has_completed_focus = TNA_scott_doctrine
 	}
 
 	allowed = {
@@ -58,4 +61,18 @@ TNA_europe_category = {
 	allowed = {
 		original_tag = USA
 	}
+}
+TNA_technocracy_in_canada = {
+	icon = generic_crisis
+	allowed = {
+		original_tag = USA
+	}
+	visible = {
+		OR = {
+			CAN = { has_dynamic_modifier = { modifier = TNA_technocracy_in_canada } }
+			CAN = { has_idea = TNA_technocracy_in_canada }
+		}
+	}
+
+	priority = 80
 }

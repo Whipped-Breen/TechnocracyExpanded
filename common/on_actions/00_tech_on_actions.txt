@@ -80,7 +80,7 @@ on_actions = {
 					has_government = fascism
 					USA = { has_completed_focus = TNA_mosley_coup }
 				}
-				set_capital = 126
+				set_capital = { state = 126 }
 				set_autonomy = { target = SAF autonomous_state = autonomy_satellite }
 				set_autonomy = { target = AST autonomous_state = autonomy_satellite }
 				set_autonomy = { target = NZL autonomous_state = autonomy_satellite }

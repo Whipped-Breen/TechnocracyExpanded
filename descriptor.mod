@@ -1,4 +1,4 @@
-version="1.10.8"
+version="1.12.2"
 picture={
 	"thumbnail.png"
 }
@@ -8,5 +8,5 @@ tags={
 	"Ideologies"
 }
 name="Uncle Sam In Gray: Technocracy Expanded"
-supported_version="1.10.8"
+supported_version="1.12.*"
 remote_file_id="2113910787"

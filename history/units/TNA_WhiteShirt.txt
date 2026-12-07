@@ -3,42 +3,63 @@
 units = {
 	division = {			
 		name = "Whiteshirt Division"
-		location = 9773
+		location = 7588
 		division_template = "Whiteshirt"
 		start_experience_factor = 0.75
 		start_equipment_factor = 1	
 	}
 	division = {			
 		name = "Whiteshirt Division"
-		location = 9773
+		location = 7588
 		division_template = "Whiteshirt"
 		start_experience_factor = 0.75
 		start_equipment_factor = 1	
 	}
 	division = {			
 		name = "Whiteshirt Division"
-		location = 9773
+		location = 7588
 		division_template = "Whiteshirt"
 		start_experience_factor = 0.75
 		start_equipment_factor = 1	
 	}
 	division = {			
 		name = "Whiteshirt Division"
-		location = 9773
+		location = 7588
 		division_template = "Whiteshirt"
 		start_experience_factor = 0.75
 		start_equipment_factor = 1	
 	}
 	division = {			
 		name = "Whiteshirt Division"
-		location = 9773
+		location = 7588
 		division_template = "Whiteshirt"
 		start_experience_factor = 0.75
 		start_equipment_factor = 1	
 	}
 	division = {			
 		name = "Whiteshirt Division"
-		location = 9773
+		location = 7588
+		division_template = "Whiteshirt"
+		start_experience_factor = 0.75
+		start_equipment_factor = 1	
+	}
+	division = {			
+		name = "Whiteshirt Division"
+		location = 7588
+		division_template = "Whiteshirt"
+		start_experience_factor = 0.75
+		start_equipment_factor = 1	
+	}
+	division = {			
+		name = "Whiteshirt Division"
+		location = 7588
+		division_template = "Whiteshirt"
+		start_experience_factor = 0.75
+		start_equipment_factor = 1	
+	}
+	division = {			
+		name = "Whiteshirt Division"
+		location = 7588
 		division_template = "Whiteshirt"
 		start_experience_factor = 0.75
 		start_equipment_factor = 1	

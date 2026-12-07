@@ -4,6 +4,14 @@
 
 add_namespace = tna
 
+add_namespace = tna_continental_control
+
+add_namespace = tna_civil_war
+
+add_namespace = teu
+
+add_namespace = tna_cleanup
+
 add_namespace = tech_news
 
 country_event = {
@@ -17,7 +25,9 @@ country_event = {
 	trigger = {
 		original_tag = USA
 		date > 1936.1.1
-		has_civil_war = no
+		not = {
+			has_government = neutrality
+		}
 	}
 	
 	mean_time_to_happen = { days = 100 }
@@ -32,7 +42,7 @@ country_event = {
 	id = tna.2
 	title = tna.2.t
 	desc = tna.2.desc
-	picture = GFX_report_event_france_parade
+	picture = GFX_report_event_usa_heavy_cruiser
 	
 	is_triggered_only = yes
 	
@@ -41,42 +51,54 @@ country_event = {
 		ai_chance = {
 			base = 1
 		}
-		every_controlled_state = {
-			limit = {
-				is_tna_state = yes
+		effect_tooltip = {
+			every_owned_state = {
+				limit = {
+					is_tna_state = yes
+				}
+				USA = { transfer_state = PREV }
 			}
-			USA = { transfer_state = PREV }
-			ROOT = { remove_state_core = PREV }
 		}
+		USA = { country_event = tna.3 }
 	}
-
 	option = {
 		name = tna.2.b
 		ai_chance = {
 			base = 0
 		}
-		USA = { country_event = { id = tna.190 hours = 20 } }
+		if = {
+			limit = {
+				capital_scope = {
+					OR = {
+						is_on_continent = south_america
+						is_on_continent = north_america
+					}
+				}
+			}
+			USA = { country_event = tna.702 }
+		}
+		else = {
+			USA = { country_event = tna.4 }
+		}
 	}
 }
 country_event = {
 	id = tna.3
 	title = tna.3.t
 	desc = tna.3.desc
-	picture = GFX_report_event_spain_civil_war_volunteers_01
+	picture = GFX_report_event_czech_soldiers_01
 	
 	is_triggered_only = yes
 	
 	option = {
 		name = tna.3.a
-		load_oob = TNA_WhiteShirt
 		every_state = {
 			limit = {
 				is_tna_state = yes
-				is_controlled_by = FROM
+				is_owned_by = FROM
 			}
 			USA = { transfer_state = PREV }
 		}
-		FROM = { add_opinion_modifier = { target = USA modifier = seized_land_during_war } }
 	}
 }
 country_event = {
@@ -89,8 +111,14 @@ country_event = {
 	
 	option = {
 		name = tna.4.a
-
-		
+		every_state = {
+			limit = {
+				is_owned_by = FROM
+				is_tna_state = yes
+			}
+			ROOT = { transfer_state = PREV }
+		}
+		FROM = { add_opinion_modifier = { target = USA modifier = seized_land_during_war } }
 	}
 }
 country_event = {
@@ -98,45 +126,31 @@ country_event = {
 	title = tna.5.t
 	desc = tna.5.desc
 	picture = GFX_report_event_generic_usa_treaty
-
+	
 	is_triggered_only = yes
 	
 	option = {
 		name = tna.5.a
 		set_cosmetic_tag = TAS_philippines
-		set_country_flag = technate
 		add_stability = -0.1
-		OVERLORD = { set_autonomy = { target = ROOT autonomy_state = autonomy_tech_puppet freedom_level = 0.3 } }
-		set_politics = { ruling_party = neutrality elections_allowed = no }
-		set_party_name = { ideology = neutrality long_name = PHI_technocrat_party name = PHI_technocrat_party }
+		add_popularity = { ideology = neutrality popularity = 0.5 }
+		set_politics = {
+			ruling_party = neutrality
+			election_frequency = 48
+			elections_allowed = yes
+		}
 		create_country_leader = {
-			name = "The Archipelago Director"
-			desc = "POLITICS_THE_CONTINENTAL_DIRECTOR_DESC"
-			picture = "gfx/leaders/USA/Portrait_TNA_Technate_Council.tga"
+			name = "The Archipelago Board"
+			desc = "POLITICS_THE_CONTINENTAL_BOARD_DESC"
+			picture = GFX_portrait_technate_council
 			expire = "1965.1.1"
 			ideology = technocracy
 			traits = {
 				continental_board
 			}
 		}
-		every_state = {
-			limit = {
-				OR = {
-					is_core_of = GUM
-					state = 647
-				}
-			}
-			add_core_of = PHI
-		}
-		hidden_effect = {
-			every_state = {
-				limit = {
-					is_core_of = PHI
-					is_owned_and_controlled_by = USA
-				}
-				PHI = { transfer_state = PREV }
-			}
-		}
+		USA = { set_autonomy = { target = ROOT autonomy_state = autonomy_tech_puppet freedom_level = 0.5 } }
+		set_party_name = { ideology = neutrality long_name = PHI_technocrat_party name = PHI_technocrat_party }
 	}
 }
 ###OPPRESS LATIN AMERICAN COUNTRY###
@@ -157,17 +171,18 @@ country_event = {
 				has_government = democratic
 			}
 			modifier = {
-				add = 0.5
+				add = 0.7
 				has_government = communism
 			}
 			modifier = {
-				add = 0.5
+				add = 0.6
 				has_government = neutrality
 			}
 		}
 		custom_effect_tooltip = GAME_OVER_TT
+		FROM = { country_event = tna.701 }
 		hidden_effect = {
-			USA = { annex_country = { target = ROOT  transfer_troops = yes } }
+			FROM = { annex_country = { target = ROOT transfer_troops = yes } }
 			add_threat = 2
 		}
 	}
@@ -176,7 +191,7 @@ country_event = {
 		ai_chance = {
 			base = 0
 			modifier = {
-				add = 0.5
+				add = 0.3
 				has_government = communism
 			}
 			modifier = {
@@ -184,76 +199,11 @@ country_event = {
 				has_government = fascism
 			}
 			modifier = {
-				add = 0.5
+				add = 0.4
 				has_government = neutrality
 			}
 		}
-		USA = { country_event = { id = tna.7 days = 1 } }
-	}
-}
-country_event = {
-	id = tna.11
-	title = tna.11.t
-	desc = tna.11.desc
-	picture = GFX_report_event_tanks_mexico_city
-	
-	is_triggered_only = yes
-	
-	option = {
-		name = tna.11.a
-		ai_chance = {
-			base = 0
-			modifier = {
-				add = 1
-				OR = {
-					has_government = neutrality
-					has_government = democratic
-					has_country_leader = { ruling_only = yes name = "Lázaro Cárdenas" }
-				}
-			}
-			modifier = {
-				add = 0.5
-				has_government = communism
-			}
-		}
-		set_party_name = { ideology = neutrality long_name = MEX_technocrat_party name = MEX_technocrat_party }
-		set_cosmetic_tag = TNA_mexico
-		set_country_flag = technate
-		hidden_effect = {
-			create_country_leader = {
-				name = "Lázaro Cárdenas"
-				desc = "POLITICS_LAZARO_CARDENAS_DESC"
-				picture = "Portrait_Mexico_Lazaro_Cardenas.dds"
-				expire = "1965.1.1"
-				ideology = technocracy
-				traits = {
-				
-				}
-			}
-			USA = { set_autonomy = { target = ROOT autonomy_state = autonomy_tech_puppet freedom_level = 0.3 } }
-			give_resource_rights = { receiver = USA state = 479 }
-			give_resource_rights = { receiver = USA state = 480 }
-			add_threat = -1
-		}
-	}
-	option = {
-		name = tna.11.b
-		trigger = {
-			ROOT = { NOT = { is_subject_of = USA } }
-		}
-		ai_chance = {
-			base = 0
-			modifier = {
-				add = 0.5
-				has_government = communism
-			}
-			modifier = {
-				add = 1
-				has_government = fascism
-			}
-		}
-		set_global_flag = mexico_refused
-		USA = { country_event = { id = tna.7 days = 1 } }
+		FROM = { country_event = tna.702 }
 	}
 }
 country_event = {
@@ -266,6 +216,95 @@ country_event = {
 	
 	option = {
 		name = tna.7.a
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 1
+				OR = {
+					has_government = democratic
+					has_country_leader = { ruling_only = yes name = "Lázaro Cárdenas" }
+				}
+			}
+			modifier = {
+				add = 0.7
+				has_government = communism
+			}
+			modifier = {
+				add = 0.6
+				has_government = neutrality
+			}
+		}
+		set_party_name = { ideology = neutrality long_name = MEX_technocrat_party name = MEX_technocrat_party }
+		FROM = { set_autonomy = { target = ROOT autonomy_state = autonomy_tech_puppet freedom_level = 0.5 } }
+		set_country_flag = technate
+		set_cosmetic_tag = TNA_mexico
+		FROM = { country_event = tna.701 }
+		hidden_effect = {
+			add_country_leader_role = {
+				character = MEX_lazaro_cardenas
+				country_leader = {
+					expire = "1965.1.1"
+					ideology = technocracy
+				}
+				promote_leader = yes
+			}
+			set_politics = {
+				ruling_party = neutrality
+				elections_allowed = no
+			}
+			MEX = { country_event = { id = tna_cleanup.2 days = 1 } }
+			transfer_navy = { target = FROM }
+			remove_ideas = MEX_womens_suffrage 
+			remove_ideas = MEX_ejido_worker_militias
+		}
+	}
+	option = {
+		name = tna.7.b
+		trigger = {
+			ROOT = { NOT = { is_subject_of = FROM } }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 0.3
+				has_government = communism
+			}
+			modifier = {
+				add = 1
+				has_government = fascism
+			}
+			modifier = {
+				add = 0.4
+				has_government = neutrality
+			}
+		}
+		set_global_flag = mexico_refused
+		FROM = { country_event = tna.702 }
+	}
+}
+country_event = {
+	id = tna.701
+	title = tna.701.t
+	desc = tna.701.desc
+	picture = GFX_report_event_generic_sign_treaty3
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tna.701.a
+
+	}
+}
+country_event = {
+	id = tna.702
+	title = tna.702.t
+	desc = tna.702.desc
+	picture = GFX_report_event_tanks_mexico_city
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tna.702.a
 		create_wargoal = {
 			type = annex_everything
 			target = FROM
@@ -277,69 +316,47 @@ country_event = {
 	id = tna.8
 	title = tna.8.t
 	desc = tna.8.desc
-	picture = GFX_report_event_canada_army
+	picture = GFX_report_event_canada_patriation
 	
 	is_triggered_only = yes
 	
 	option = {
 		name = tna.8.a
-		ai_chance = {
-			base = 0
-			modifier = {
-				add = 1
-				CAN = { NOT = { has_war = yes } }
-			}
-		}
 		CAN = {
-			add_popularity = { ideology = neutrality popularity = 0.35 }
-			add_timed_idea = { idea = TNA_reach_out_to_canada days = 180 } 
-			USA = { country_event = { id = tna.19 days = 1 } }
-		}
-	}
-	option = {
-		name = tna.8.b
-		ai_chance = {
-			base = 0
-			modifier = {
-				add = 1
-				has_government = fascism
-			}
-			modifier = {
-				add = 1
-				has_war = yes
+			set_variable = { TNA_tpc_autonomy_gain = 1 }
+			set_variable = { TNA_tpc_democratic_drift = -0.1 }
+			set_variable = { TNA_tpc_neutrality_drift = 0.1 }
+			set_variable = { TNA_tpc_neutrality_acceptance = 55 }
+			add_dynamic_modifier = { modifier = TNA_technocracy_in_canada }
+			add_popularity = { ideology = neutrality popularity = 0.05 }
+			set_party_name = { ideology = neutrality long_name = CAN_technocrat_party name = CAN_technocrat_party }
+			create_country_leader = {
+				name = "Joshua Haldeman"
+				desc = "POLITICS_JOSHUA_HALDEMAN_DESC"
+				picture = GFX_portrait_joshua_haldeman
+				expire = "1965.1.1"
+				ideology = technocracy
+				traits = { }
 			}
 		}
-		USA = { country_event = { id = tna.20 days = 1 } }
 	}
 }
 country_event = {
 	id = tna.9
 	title = tna.9.t
 	desc = tna.9.desc
-	picture = GFX_report_event_canada_army
+	picture = GFX_report_event_gre_allied_diplomacy
 	
 	is_triggered_only = yes
 	
 	option = {
 		name = tna.9.a
 		USA = {
-			USA = { set_autonomy = { target = CAN autonomy_state = autonomy_tech_puppet } }
+			set_autonomy = { target = CAN autonomy_state = autonomy_tech_puppet freedom_level = 0.5 }
 		}
 		CAN = {
-			set_country_flag = TNA_canada_neutrality_flag
-			set_cosmetic_tag = TNA_canada
-			remove_ideas = TNA_reach_out_to_canada
-			remove_ideas = TNA_reach_out_to_canada_forced
-			transfer_state = 332
-			transfer_state = 331
 			set_country_flag = technate
-			USA = {
-				set_autonomy = {
-					target = CAN
-					autonomy_state = autonomy_tech_puppet
-					freedom_level = 0.3
-				}
-			}
+			set_cosmetic_tag = TNA_canada
 		}
 		if = {
 			limit = { not = { has_dlc = "Man the Guns" } }
@@ -358,6 +375,7 @@ country_event = {
 				OR = {
 					has_government = fascism
 					has_government = communism
+					has_government = neutrality
 				}
 			}
 			modifier = {
@@ -379,74 +397,59 @@ country_event = {
 				}
 			}
 		}
-		USA = { country_event = { id = tna.7 days = 1 } }
+		USA = { country_event = { id = tna.11 days = 1 } }
 	}
 }
 country_event = {
 	id = tna.10
 	title = tna.10.t
 	desc = tna.10.desc
-	picture = GFX_report_event_canada_army
+	picture = GFX_report_event_usa_british_sailors_destroyers
 	
 	is_triggered_only = yes
 	
 	option = {
 		name = tna.10.a
-		USA = {
-			if = {
-				limit = { not = { has_dlc = "Man the Guns" } }
-				ENG = {	load_oob = "ENG_destroyers_for_bases" }
-			}
-			else = {
-				ENG = {	load_oob = "ENG_destroyers_for_bases_mtg" }
-			}
-			if = { limit = { 311 = { is_controlled_by = ENG } }
-				transfer_state = 311
-			}
-			if = { limit = { 689 = { is_controlled_by = ENG } }
-				transfer_state = 689
-			}
-			if = { limit = { 690 = { is_controlled_by = ENG } }
-				transfer_state = 690
-			}
-			if = { limit = { 690 = { is_controlled_by = ENG } }
-				transfer_state = 690
-			}
-			if = { limit = { 693 = { is_controlled_by = ENG } }
-				transfer_state = 693
-			}
-			if = { limit = { 696 = { is_controlled_by = ENG } }
-				transfer_state = 696
-			}
-			if = { limit = { 308 = { is_controlled_by = ENG } }
-				transfer_state = 308
-			}
-			if = { limit = { 691 = { is_controlled_by = ENG } }
-				transfer_state = 691
-			}
-			if = { limit = { 692 = { is_controlled_by = ENG } }
-				transfer_state = 692
-			}
-			if = { limit = { 687 = { is_controlled_by = ENG } }
-				transfer_state = 687
-			}
-			if = {
-				limit = {
-					MEX = { owns_state = 313 }
+		ENG = {
+			custom_effect_tooltip = usa.4.a.tt
+			hidden_effect = {
+				if = {
+					limit = { not = { has_dlc = "Man the Guns" } }
+					ENG = {	load_oob = "ENG_destroyers_for_bases" }
 				}
-				MEX = {
-					add_state_core = 311
-					transfer_state = 311
+				else = {
+					ENG = {	load_oob = "ENG_destroyers_for_bases_mtg" }
 				}
-			}
-			add_opinion_modifier = {
-				target = ROOT
-				modifier = destroyers_for_bases_opinion
 			}
 		}
-		hidden_effect = {
-			hidden_effect = { add_opinion_modifier = { target = USA modifier = seized_land_during_war } }
-			add_threat = 3
+		USA = {
+			if = { limit = { 311 = { is_owned_by = ENG } }
+				transfer_state = 311
+			}
+			if = { limit = { 689 = { is_owned_by = ENG } }
+				transfer_state = 689
+			}
+			if = { limit = { 690 = { is_owned_by = ENG } }
+				transfer_state = 690
+			}
+			if = { limit = { 693 = { is_owned_by = ENG } }
+				transfer_state = 693
+			}
+			if = { limit = { 696 = { is_owned_by = ENG } }
+				transfer_state = 696
+			}
+			if = { limit = { 308 = { is_owned_by = ENG } }
+				transfer_state = 308
+			}
+			if = { limit = { 691 = { is_owned_by = ENG } }
+				transfer_state = 691
+			}
+			if = { limit = { 692 = { is_owned_by = ENG } }
+				transfer_state = 692
+			}
+			if = { limit = { 687 = { is_owned_by = ENG } }
+				transfer_state = 687
+			}
 		}
 	}
 	option = {
@@ -476,7 +479,36 @@ country_event = {
 				}
 			}
 		}
-		USA = { country_event = { id = tna.7 days = 1 } }
+		USA = { country_event = { id = tna.11 days = 1 } }
+	}
+}
+country_event = {
+	id = tna.1001
+	title = tna.1001.t
+	desc = tna.1001.desc
+	picture = GFX_report_event_usa_destroyers
+
+	is_triggered_only = yes
+	
+	option = { 
+		name = tna.1001.a
+	}
+}
+country_event = {
+	id = tna.11
+	title = tna.11.t
+	desc = tna.11.desc
+	picture = GFX_report_event_canada_army
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tna.11.a
+		set_global_flag = mosley_refused
+		create_wargoal = {
+			type = annex_everything
+			target = ENG
+		}
 	}
 }
 ###OPPRESS MOSLEY###
@@ -493,10 +525,14 @@ country_event = {
 		ai_chance = {
 			base = 1
 		}
-		set_capital = 128
 		hidden_effect = {
-			remove_ideas = TNA_mosley_plot_idea	
-			set_politics = { ruling_party = neutrality }
+			remove_ideas = TNA_mosley_plot_idea
+			
+			set_politics = {
+				ruling_party = neutrality
+				election_frequency = 48
+				elections_allowed = yes
+			}
 			add_popularity = { ideology = neutrality popularity = 0.5 }
 			
 			create_country_leader = {
@@ -511,8 +547,8 @@ country_event = {
 				}
 			}
 			set_party_name = { ideology = neutrality long_name = ENG_technocrat_party name = ENG_technocrat_party }
-			set_country_flag = technate
 			USA = {
+				#set_autonomy = { target = ROOT autonomy_state = autonomy_tech_partner }
 				create_faction = Technosphere
 				add_to_faction = ENG
 				if = {
@@ -524,8 +560,6 @@ country_event = {
 			}
 		}
 		set_cosmetic_tag = TEU_britain
-		SAF = { country_event = { id = tna.19 days = 1 } }
-		USA = { set_autonomy = { target = ROOT autonomy_state = autonomy_tech_partner } }
 	}
 	option = {
 		name = tna.12.b
@@ -535,15 +569,15 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		set_global_flag = mosley_refused
-		USA = { country_event = { id = tna.7 days = 1 } }
+		USA = { country_event = { id = tna.11 days = 1 } }
 	}
 }
+###OPPRESS IREAND###
 country_event = {
 	id = tna.13
 	title = tna.13.t
 	desc = tna.13.desc
-	picture = GFX_report_event_saf_soldiers_2
+	picture = GFX_report_event_generic_usa_treaty
 	
 	is_triggered_only = yes
 	
@@ -552,31 +586,33 @@ country_event = {
 		ai_chance = {
 			base = 1
 		}
-		hidden_effect = {
-			set_politics = { ruling_party = neutrality elections_allowed = no }
-			add_popularity = { ideology = neutrality popularity = 0.50 }
-			create_country_leader = {
-				name = "The Continental Director"
-				desc = "POLITICS_THE_CONTINENTAL_DIRECTOR_DESC"
-				picture = "gfx/leaders/USA/Portrait_TNA_Technate_Council.tga"
-				expire = "1965.1.1"
-				ideology = technocracy
-				traits = {
-					continental_board
-				}
+		every_state = {
+			limit = {
+				is_core_of = IRE
 			}
-			set_party_name = { ideology = neutrality long_name = SAF_technocrat_party name = SAF_technocrat_party }
-			
-			542 = { add_core_of = ROOT }
-			545 = { add_core_of = ROOT }
-			
+			add_core_of = ENG
 		}
-		set_cosmetic_tag = TSA_territories
-		
-		transfer_state = 542
-		transfer_state = 545
-		
-		USA = { add_to_faction = ROOT }
+		ENG = {
+			annex_country = {
+				target = IRE
+				transfer_troops = yes
+			}
+		}
+		IRE = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+	}
+	option = {
+		name = tna.13.b
+		ai_chance = {
+			base = 0
+		}
+
+		hidden_effect = {
+			add_threat = 2
+		}
 	}
 }
 
@@ -591,14 +627,12 @@ country_event = {
 	
 	option = {
 		name = tna.14.a
-		add_stability = -0.1
-		set_country_flag = technate
-		set_politics = { ruling_party = neutrality elections_allowed = no }
+		set_politics = { ruling_party = neutrality }
 		set_party_name = { ideology = neutrality long_name = JAP_technocrat_party name = JAP_technocrat_party }
 		create_country_leader = {
-			name = "The Archipelago Director"
-			desc = "POLITICS_THE_CONTINENTAL_DIRECTOR_DESC"
-			picture = "gfx/leaders/USA/Portrait_TNA_Technate_Council.tga"
+			name = "The Archipelago Board"
+			desc = "POLITICS_THE_CONTINENTAL_BOARD_DESC"
+			picture = GFX_portrait_technate_council
 			expire = "1965.1.1"
 			ideology = technocracy
 			traits = {
@@ -610,12 +644,13 @@ country_event = {
 		USA = { set_autonomy = { target = ROOT autonomy_state = autonomy_tech_partner } }
 	}
 }
-###OPPRESS THE DOMINIONS###
+
+###OPPRESS AUSTRALASIA###
 country_event = {
 	id = tna.15
 	title = tna.15.t
 	desc = tna.15.desc
-	picture = GFX_report_event_ast_planning
+	picture = GFX_report_event_generic_usa_treaty
 	
 	is_triggered_only = yes
 	
@@ -624,232 +659,127 @@ country_event = {
 		ai_chance = {
 			base = 1
 		}
-		set_country_flag = technate
-		set_politics = { ruling_party = neutrality elections_allowed = no }
-		set_party_name = { ideology = neutrality long_name = AST_technocrat_party name = AST_technocrat_party }
-		set_cosmetic_tag = TOC
-		create_country_leader = {
-			name = "The Continental Director"
-			desc = "POLITICS_THE_CONTINENTAL_DIRECTOR_DESC"
-			picture = "gfx/leaders/USA/Portrait_TNA_Technate_Council.tga"
-			expire = "1965.1.1"
-			ideology = technocracy
-			traits = {
-				continental_board
-			}
-		}
-		every_state = {
-			limit = {
-				OR = {
-					is_on_continent = australia
-					is_core_of = SAM
-					is_core_of = FIJ
-					state = 738
-				}
-			}
-			add_core_of = ROOT
-		}
-		USA = { set_autonomy = { target = ROOT autonomy_state = autonomy_tech_partner } }
+		add_ideas = TNA_pacific_technate_idea
 	}
 	option = {
 		name = tna.15.b
-		trigger = {
-			ROOT = { NOT = { is_subject_of = USA } }
-		}
 		ai_chance = {
 			base = 0
 		}
-		USA = { country_event = { id = tna.17 days = 1 } }
-		set_global_flag = australia_refused
+		trigger = {
+			ROOT = { NOT = { is_subject_of = FROM } }
+		}
+		if = {
+			limit = {
+				original_tag = AST
+			}
+			set_global_flag = australia_refused
+		}
+		FROM = { country_event = tna.17 }
 	}
 }
 country_event = {
 	id = tna.16
 	title = tna.16.t
 	desc = tna.16.desc
-	picture = GFX_report_event_ast_army
+	picture = GFX_report_event_generic_usa_treaty
 	
 	is_triggered_only = yes
 	
 	option = {
-		name = tna.16.a
+		name = tna.15.a
 		ai_chance = {
 			base = 1
 		}
-		AST = { annex_country = { target = ROOT transfer_troops = yes } }
-		
-		ROOT = {
-			every_unit_leader = {
-				set_nationality = AST
-			}
-		}
-
-		every_state = {
+		every_owned_state = {
 			limit = {
-				is_core_of = ROOT
+				is_on_continent = australia
+				NOT = { is_core_of = PNG }
 			}
-			add_core_of = AST
+			USA = { transfer_state = PREV }
 		}
 	}
 	option = {
-		name = tna.16.b
-		trigger = {
-			ROOT = { NOT = { is_subject_of = USA } }
-		}
+		name = tna.15.b
 		ai_chance = {
 			base = 0
 		}
-		USA = { country_event = { id = tna.17 days = 1 } }
-		AST = { country_event = { id = tna.17 days = 1 } }
+		trigger = {
+			ROOT = { NOT = { is_subject_of = FROM } }
+		}
+		country_event = tna.17
 	}
 }
 country_event = {
 	id = tna.17
 	title = tna.17.t
-	desc = tna.17.desc
-	picture = GFX_report_event_canada_army
+	desc = tna.17.d
+	picture = GFX_report_event_ast_navy
 	
 	is_triggered_only = yes
 	
 	option = {
 		name = tna.17.a
-		set_global_flag = australia_refused
-		create_wargoal = {
-			type = annex_everything
-			target = FROM
+		FROM = {
+			set_country_flag = FROM_refused
 		}
 	}
 }
 country_event = {
 	id = tna.18
 	title = tna.18.t
-	desc = tna.18.desc
-	picture = GFX_report_event_ast_army
+	desc = tna.18.d
+	picture = GFX_report_event_gre_political_upheaval
 	
-	is_triggered_only = yes
+	trigger = {
+		tag = AST
+		all_country = {
+			OR = {
+				NOT = {
+					capital_scope = {
+						is_on_continent = australia
+					}
+					tag = PNG
+				}
+				has_idea = TNA_pacific_technate_idea
+			}
+		}
+	}
 	
 	option = {
 		name = tna.18.a
-		ai_chance = {
-			base = 1
+		set_politics = { ruling_party = neutrality }
+		set_party_name = { ideology = neutrality long_name = AST_technocrat_party_long name = AST_technocrat_party }
+		create_country_leader = {
+			name = "The Continental Board"
+			desc = "POLITICS_THE_CONTINENTAL_BOARD_DESC"
+			picture = GFX_portrait_technate_council
+			expire = "1965.1.1"
+			ideology = technocracy
+			traits = {
+				continental_board
+			}
 		}
-		every_state = {
+		every_other_country = {
 			limit = {
-				OR = {
-					is_core_of = AST
-					is_claimed_by = AST
+				capital_scope = {
+					is_on_continent = australia
 				}
 			}
-			AST = {
-				transfer_state = PREV
-			}
-		}
-	}
-	option = {
-		name = tna.18.b
-		trigger = {
-			ROOT = { NOT = { is_subject_of = USA } }
-		}
-		ai_chance = {
-			base = 0
-		}
-		USA = { country_event = { id = tna.17 days = 1 } }
-		AST = { country_event = { id = tna.17 days = 1 } }
-	}
-}
-country_event = {
-	id = tna.19
-	title = tna.19.t
-	desc = tna.19.desc
-	picture = GFX_report_event_worker_protests
-	
-	is_triggered_only = yes
-	
-	option = {
-		name = tna.19.a
-		ai_chance = {
-			base = 1
-		}
-	}
-}
-country_event = {
-	id = tna.20
-	title = tna.20.t
-	desc = tna.20.desc
-	picture = GFX_report_event_canadian_soldiers
-	
-	is_triggered_only = yes
-	
-	option = {
-		name = tna.20.a
-		ai_chance = {
-			base = 1
-		}
-		set_global_flag = tech_ban_can
-		unlock_decision_tooltip = { decision = TNA_force_canadian_compliance show_effect_tooltip = yes }
-	}
-}
-country_event = {
-	id = tna.21
-	title = tna.21.t
-	desc = tna.21.desc
-	picture = GFX_news_event_usa_japan_at_war
-	
-	is_triggered_only = yes
-	
-	option = {
-		name = tna.21.a
-		ai_chance = {
-			base = 1
-		}
-		USA = {
-			diplomatic_relation = {
-				country = ROOT
-				relation = non_aggression_pact
-				active = yes
-			}
-			add_opinion_modifier = {
-				target = ROOT
-				modifier = pan_america
-			}
-		}
-	}
-}
-country_event = {
-	id = tna.22
-	title = tna.22.t
-	desc = tna.22.desc
-	picture = GFX_report_event_tanks_vietnam
-	
-	is_triggered_only = yes
-	
-	option = {
-		name = tna.22.a
-		ai_chance = {
-			base = 1
-		}
-		set_cosmetic_tag = TAS_central_control
-		every_state = {
-			limit = {
-				is_core_of = FSM
-			}
-			add_core_of = PHI
+			ROOT = { annex_country = { target = PREV  transfer_troops = yes } }
 		}
 		every_state = {
 			limit = {
-				is_core_of = PHI
-				NOT = {
-					is_owned_by = PHI
-				}
+				is_on_continent = australia
 			}
-			PHI = {
-				transfer_state = PREV
-			}
+			add_core_of = ROOT
+			ROOT = { transfer_state = PREV }
 		}
+		set_country_flag = technate
+		set_cosmetic_tag = TOC_australia_technate
+		USA = { set_autonomy = { target = ROOT autonomy_state = autonomy_tech_partner } }
 	}
 }
-
-add_namespace = tna_continental_control
 
 # dispatcher event - Continental Control
 country_event = {
@@ -858,7 +788,7 @@ country_event = {
 	is_triggered_only = yes
 	trigger = {
 		tag = USA
-		has_country_flag = TNA_north_american_technate_flag
+		has_country_flag = delete_congress
 	}
 
 	immediate = {
@@ -875,7 +805,7 @@ country_event = {
 					check_variable = { var = senators_support value = quorum_high compare = greater_than_or_equals }
 					factor = 3
 				}
-				country_event = { id = usa.tna_continental_control.3 days = 20 random_days = 6 } #small opposition 
+				country_event = { id = tna_continental_control.3 days = 20 random_days = 6 } #small opposition 
 			} 
 			15 = { 
 				modifier = {
@@ -891,23 +821,23 @@ country_event = {
 				}
 				country_event = { id = tna_continental_control.5 days = 20 random_days = 10 }  #medium opposition
 			}
-			30 = { #investment opportunity
-				modifier = {
-					has_country_flag = USA_congress_investment
-					factor = 0
-				}
-				modifier = {
-					has_completed_focus = TNA_continental_railway
-					factor = 1.5
-				} 
-				country_event = { id = tna_continental_control.6 days = 10 random_days = 15 } 
-			} 
+		#	30 = { #investment opportunity
+		#		modifier = {
+		#			has_country_flag = USA_congress_investment
+		#			factor = 0
+		#		}
+		#		modifier = {
+		#			has_completed_focus = TNA_continental_design
+		#			factor = 1.5
+		#		} 
+		#		country_event = { id = tna_continental_control.6 days = 10 random_days = 15 } 
+		#	} 
 		}
 	}
 }
 country_event = {
 	id = tna_continental_control.2
-	title = tna_continental_control.2.t
+	title = tna_continental_control.2.t		# Continental controller votes for Government Proposal
 	desc = tna_continental_control.2.desc
 	picture = GFX_report_event_tna_speech
 
@@ -927,7 +857,7 @@ country_event = {
 }
 country_event = {
 	id = tna_continental_control.3
-	title = tna_continental_control.3.t
+	title = tna_continental_control.3.t		# Continental controller speaks out against Government Policy
 	desc = tna_continental_control.3.desc
 	picture = GFX_report_event_tna_speech
 
@@ -946,7 +876,7 @@ country_event = {
 	}
 }
 country_event = {
-	id = tna_continental_control.4
+	id = tna_continental_control.4		# Opposition suffers defeat in the Continental Control
 	title = tna_continental_control.4.t
 	desc = tna_continental_control.4.desc
 	picture = GFX_report_event_tna_speech
@@ -966,7 +896,7 @@ country_event = {
 	}
 }
 country_event = {
-	id = tna_continental_control.5
+	id = tna_continental_control.5		# Continental controller retires
 	title = tna_continental_control.5.t
 	desc = tna_continental_control.5.desc
 	picture = GFX_report_event_tna_speech
@@ -985,29 +915,47 @@ country_event = {
 		}
 	}
 }
+#country_event = {
+#	id = tna_continental_control.6
+#	title = tna_continental_control.6.t
+#	desc = tna_continental_control.6.desc
+#	picture = GFX_report_event_tna_speech
+#
+#	is_triggered_only = yes
+#	trigger = {
+#		tag = USA
+#		has_country_flag = TNA_north_american_technate_flag
+#	}
+#
+#	option = {
+#		name = tna_continental_control.6.a
+#		TNA_continental_support_micro = yes
+#		hidden_effect = {
+#			country_event = { id = tna_continental_control.1 days = 70 random_days = 20 }
+#		}
+#	}
+#}
+
+###Civil War###
 country_event = {
-	id = tna_continental_control.6
-	title = tna_continental_control.6.t
-	desc = tna_continental_control.6.desc
-	picture = GFX_report_event_tna_speech
-
+	id = tna_civil_war.1
+	title = tna_civil_war.1.t
+	desc = tna_civil_war.1.desc
+	picture = GFX_report_event_spain_civil_war_volunteers_01
+	
+	fire_only_once = yes
 	is_triggered_only = yes
-	trigger = {
-		tag = USA
-		has_country_flag = TNA_north_american_technate_flag
-	}
-
+	
 	option = {
-		name = tna_continental_control.6.a
-		USA_senate_medium_support = yes
-		hidden_effect = {
-			country_event = { id = tna_continental_control.1 days = 70 random_days = 20 }
+		name = tna.3.a
+		load_oob = TNA_WhiteShirt
+		add_equipment_to_stockpile = {
+			type = motorized_equipment
+			amount = 500
+			producer = USA
 		}
 	}
 }
-
-add_namespace = tna_civil_war
-
 country_event = {
 	id = tna_civil_war.2
 	title = tna_civil_war.2.t
@@ -1023,6 +971,7 @@ country_event = {
 		hidden_effect = {
 			country_event = { id = tna_civil_war.20 days = 120 }
 			country_event = { id = tna_civil_war.3 days = 15 }
+		#	country_event = { id = tna_civil_war.4 days = 15 }
 		}
 	}
 }
@@ -1040,11 +989,6 @@ country_event = {
 		random_list = {
 			25 = { country_event = { id = tna_civil_war.10 days = 5 random_days = 6 } } #armory raided
 			10 = { country_event = { id = tna_civil_war.11 days = 5 random_days = 6 } } #state refuses to transfer funds
-			#10 = { #general resigns
-			#	random_unit_leader = {
-			#		unit_leader_event = { id = tna_civil_war.12 } #days = 5 random_days = 6 } 
-			#	}
-			#} 
 			35 = { country_event = { id = tna_civil_war.13 days = 5 random_days = 6 } } #governor mobilizes national guard
 			20 = { country_event = { id = tna_civil_war.14 days = 5 random_days = 6 } } #soldiers desert
 		}
@@ -1285,7 +1229,7 @@ country_event = {
 		name = tna_civil_war.16.a
 		random_owned_state = {
 			limit = {
-				not = { OR = { is_rebellion_tna_state = yes is_rebellion_tna_state_2 = yes } }
+				is_rebellion_tna_state = no
 				industrial_complex > 0
 			}
 			remove_building = {
@@ -1295,7 +1239,7 @@ country_event = {
 		}
 		random_owned_state = {
 			limit = {
-				OR = { is_rebellion_tna_state = yes is_rebellion_tna_state_2 = yes }
+				is_rebellion_tna_state = yes
 				free_building_slots = {
 					building = industrial_complex
 					size > 0
@@ -1326,56 +1270,87 @@ country_event = {
 	picture = GFX_report_event_ger_civil_war
 	immediate = {
 		hidden_effect = {
+			USA_set_president_effect = yes
+			set_temp_variable = { fascism_support = party_popularity@fascism }
+			multiply_temp_variable = { fascism_support = 100 }
+			set_temp_variable = { neutrality_support = 100 }
+			subtract_from_temp_variable = { neutrality_support = fascism_support }
 			start_civil_war = {
 				ideology = democratic
-				capital = 375
-				states = { 372 375 371 370 367 }
+			#	size = 0.7
+				capital = 367
+				states = { 371 372 370 367 365 366 364 }
+				keep_unit_leaders = { 57 }
 			}
-			load_oob = TNA
+			
+			set_global_flag = TNA_civil_war_fired
+
+			country_event = {
+				id = tna_civil_war.1
+				days = 10
+				random_days = 5
+			}
+
 			random_other_country = {
 				limit = {
 					original_tag = USA
 					has_government = democratic
 				}
-				save_event_target_as = usa_democratic
-				load_focus_tree = usa_focus
-				remove_ideas = { TNA_technocrat_campaign }
-				add_political_power = 600
-				civil_war_anti_exploiter_punitive_action = yes
-				load_focus_tree = { tree = usa_focus keep_completed = yes }
-				unlock_national_focus = USA_continue_the_new_deal
-				unlock_national_focus = USA_neutrality_act
-				add_equipment_to_stockpile = {
-					type = infantry_equipment
-					amount = USA.usa_democrat_arms_stockpile
+				save_global_event_target_as = TNA_civil_war_democrats
+				hidden_effect = {
+					set_cosmetic_tag = USA_CSA
+					retire_country_leader = yes
+					civil_war_anti_exploiter_punitive_action = yes
+					load_focus_tree = { tree = usa_focus keep_completed = no }
+					set_variable = { var = senators_support value = 96 }
+					set_variable = { var = senators_total value = 96 }
+					set_variable = { var = representatives_support value = 288 }
+					set_variable = { var = representatives_total value = 435 }
+					set_variable = { var = quorum_low value = 39 }
+					set_variable = { var = quorum_medium value = 49 }
+					set_variable = { var = quorum_high value = 58 }
 				}
-				add_ideas = { 
-					home_of_the_free
-					partial_economic_mobilisation
-				}
-				TNA_civil_war_create_divisions = yes
-
-				set_province_controller = 10352
-				set_province_controller = 10380
-
-				add_manpower = USA.usa_democrat_recruits
-				set_variable = { var = senators_support value = 96 }
-				set_variable = { var = senators_total value = 96 }
-				set_variable = { var = representatives_support value = 218 }
-				set_variable = { var = representatives_total value = 435 }
-				set_variable = { var = quorum_low value = 39 }
-				set_variable = { var = quorum_medium value = 49 }
-				set_variable = { var = quorum_high value = 58 }
 			}
-			news_event = { id = tech_news.006 days = 1 }
-			set_global_flag = USA_civil_war_fired_tna
-			
-			country_event = { id = tna.3 days = 3 }
-			country_event = { id = tna_civil_war.21 days = 15 }
+			every_other_country = {
+				limit = {
+					has_government = communism
+				}
+				add_ai_strategy = {
+					type = support
+					id = USA
+					value = 200
+				}
+				add_ai_strategy = {
+					type = send_volunteers_desire
+					id = USA
+					value = 200
+				}
+			}
+			every_other_country = {
+				limit = {
+					has_government = democratic
+				}
+				add_ai_strategy = {
+					type = support
+					id = USA
+					value = 200
+				}
+				add_ai_strategy = {
+					type = send_volunteers_desire
+					id = USA
+					value = 200
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = smuggled_weapons
+			}
 		}
 	}
+
 	is_triggered_only = yes
 	fire_only_once = yes
+	
 	option = {
 		name = tna_civil_war.20.a
 		
@@ -1417,7 +1392,6 @@ country_event = {
 			save_event_target_as = usa_democratic
 		}
 		USA = {
-			TNA_civil_war_create_divisions = yes
 			every_controlled_state = {
 				limit = {
 					is_rebellion_tna_state_2 = yes
@@ -1429,33 +1403,6 @@ country_event = {
 		}
 	}
 }
-
-country_event = {
-	id = tna_civil_war.22
-	title = tna_civil_war.22.t
-	desc = tna_civil_war.22.desc
-	picture = GFX_report_event_spain_civil_war_volunteers_01
-
-	is_triggered_only = yes
-	
-	option = {
-		name = tna_civil_war.22.a
-		ai_chance = {
-			factor = 0
-		}
-		load_oob = TNA_WhiteShirt
-		hidden_effect = {
-			add_equipment_to_stockpile = {
-				type = motorized_equipment
-				amount = 500
-				producer = USA
-			}
-		}
-	}
-}
-
-
-add_namespace = teu
 
 country_event = {
 	id = teu.1
@@ -1470,8 +1417,9 @@ country_event = {
 		ai_chance = {
 			base = 1
 		}
-		set_cosmetic_tag = TEU
+		set_cosmetic_tag = TEU_european_technate
 		set_country_flag = TEU_european_technate
+		set_country_flag = technate
 		
 		every_state = {
 			limit = {
@@ -1489,11 +1437,11 @@ country_event = {
 			}
 			add_core_of = ROOT
 		}
+		set_capital = { state = 6 }
 		set_victory_points = {
 			province = 6598
 			value = 100
 		}
-		set_capital = 6
 		remove_ideas = ENG_george_vi
 		remove_ideas = stiff_upper_lip
 	}
@@ -1521,11 +1469,174 @@ country_event = {
 	}
 }
 
+country_event = {
+	id = tna_cleanup.1
+
+	hidden = yes
+	is_triggered_only = yes
+	
+	immediate = {
+		TNA_mexican_rubber = yes
+	}
+}
+country_event = {
+	id = tna_cleanup.2
+	
+	hidden = yes
+	is_triggered_only = yes
+	
+	immediate = {
+		MEX = {
+			give_resource_rights = { receiver = CAN state = 476 }
+			give_resource_rights = { receiver = CAN state = 477 }
+			give_resource_rights = { receiver = USA state = 479 }
+			give_resource_rights = { receiver = USA state = 480 }
+		}
+	}
+}
+
+add_namespace = usa
+# Election of 1936: Roosevelt vs Alf Landon vs Howard Scott
+country_event = {
+	id = usa.6
+	title = usa.6.t
+	desc = usa.6.t_d
+	picture = GFX_report_event_usa_election_generic
+
+	is_triggered_only = yes
+
+	trigger = {
+		tag = USA
+		democratic > 0.5
+		date > 1936.1.1
+		date < 1937.1.1
+	}
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					OR = {
+						has_completed_focus = USA_voter_registration_act
+						has_completed_focus = USA_union_representation_act
+				has_country_flag = delete_congress
+					}
+				}
+				country_event = { id = usa.32 days = 730 } # midterms
+			}
+			else = {
+				country_event = { id = usa.35 days = 730 } # midterms
+			}
+		}
+	}
+
+	option = { 	
+		name = usa.6.a
+		ai_chance = {
+			factor = 0
+		}		
+		add_ideas = new_deal
+		if = {
+			limit = {
+				OR = {
+					has_completed_focus = USA_voter_registration_act
+					has_completed_focus = USA_union_representation_act
+					has_country_flag = delete_congress
+				}
+			}
+			country_event = usa.32
+		}
+		else = {
+			remove_ideas = TNA_technocrat_campaign
+			set_variable = { election_factor = random }
+			add_to_variable = { election_factor = -0.5 }
+			USA_election_senate = yes
+			USA_election_house = yes
+			custom_effect_tooltip = usa_congress_elections_tt_bad
+			country_event = usa.30
+		}
+	}
+
+	option = { 
+		name = usa.6.b
+		ai_chance = {
+			factor = 0
+		}
+		remove_ideas = TNA_technocrat_campaign		
+		set_party_name = { ideology = democratic long_name = USA_republican_party name = USA_republican_party }
+		set_variable = { election_factor = random }
+		add_to_variable = { election_factor = -0.6 }
+		USA_election_senate = yes
+		USA_election_house = yes
+		USA_flip_support = yes
+		custom_effect_tooltip = usa_congress_elections_tt_good
+		add_political_power = 120
+		if = {
+			limit = {
+				has_idea = standard_oil_california
+			}
+			add_political_power = 150
+		}
+		if = {
+			limit = {
+				NOT = { has_idea = standard_oil_california }
+			}
+			add_ideas = standard_oil_california
+		}
+		create_country_leader = {
+			name = "Alf Landon"
+			desc = "POLITICS_ALF_LANDON_DESC"
+			picture = "portrait_USA_alf_landon.dds"
+			expire = "1965.1.1"
+			ideology = conservatism
+			traits = {
+				staunch_constitutionalist
+			}
+		}
+		country_event = usa.31
+	}
+	option = { 
+		name = usa.6.c
+		ai_chance = {
+			factor = 100
+		}
+		remove_ideas = TNA_technocrat_campaign
+		set_party_name = { ideology = neutrality long_name = USA_technocrat_party name = USA_technocrat_party }
+		set_politics = { ruling_party = neutrality elections_allowed = yes }
+		set_variable = { election_factor = random }
+		add_to_variable = { election_factor = -0.6 }
+		USA_election_senate = yes
+		USA_election_house = yes
+		USA_flip_support = yes
+		custom_effect_tooltip = usa_congress_elections_tt_good
+		add_political_power = 60
+	
+		TNA_save_same_focuses = yes
+		load_focus_tree = tna_focus
+		TNA_complete_same_focuses = yes
+		recruit_character = TNA_marion_king_hubbert
+		create_country_leader = {
+			name = "Howard Scott"
+			desc = "POLITICS_HOWARD_SCOTT_DESC"
+			picture = "Portrait_TNA_Howard_Scott.dds"
+			expire = "1965.1.1"
+			ideology = technocracy
+			traits = {
+				engineer_president
+			}
+		}
+		country_event = usa.31
+		hidden_effect = {
+			news_event = { id = tech_news.001 hours = 6 }
+			set_country_flag = technate
+			set_cosmetic_tag = TNA_president_scott
+		}
+	}
+}
+
 ###########################
 # News Events
 ###########################
-
-add_namespace = tech_news
 
 news_event = {
 	id = tech_news.001

@@ -1,6 +1,6 @@
 administration_support_trigger = {
 	custom_trigger_tooltip = {
-		tooltip = two_thirds_tt
+		tooltip = continental_quorum_tt
 		check_variable = { var = continental_support value = continental_quorum compare = greater_than_or_equals }
 	}
 }
@@ -48,9 +48,11 @@ is_tna_state = {
 		state = 359
 		state = 361
 		state = 362
+		state = 816
 		state = 363
 		state = 364
 		state = 357
+		state = 261
 		state = 730
 		state = 331
 		state = 332
@@ -117,9 +119,18 @@ is_tna_state = {
 		state = 629
 		state = 650
 		state = 631
-		state = 630
+#		state = 630
 		state = 727
-		state = 642
+#		state = 642
+		state = 860
+		state = 861
+		state = 862
+		state = 863
+		state = 866
+		state = 867
+		state = 865
+		state = 864
+		state = 649
 	}
 }
 
@@ -159,5 +170,8 @@ is_rebellion_tna_state_2 = {
 		state = 365
 		state = 366
 		state = 376
+		state = 389
+		state = 388
+		state = 387
 	}
 }

@@ -30,4 +30,9 @@ spriteTypes = {
 		name = "GFX_FOCUS_FILTER_TNA_TECHNATE"
 		textureFile = "gfx/interface/focusview/filter/technate_icon.dds"
 	}
+
+	spriteType = {
+		name = "GFX_FOCUS_FILTER_TNA_PRODUCTION_CONSUMPTION"
+		textureFile = "gfx/interface/focusview/filter/production_consumption.dds"
+	}
 }
