@@ -195,7 +195,7 @@ country_event = {
 country_event = {
 	id = usa.6
 	title = usa.6.t
-	desc = usa.6A.d
+	desc = usa.6.t_d
 	picture = GFX_report_event_usa_election_generic
 
 	is_triggered_only = yes
@@ -251,6 +251,7 @@ country_event = {
 			country_event = usa.32
 		}
 		else = {
+			remove_ideas = TNA_technocrat_campaign
 			set_variable = { election_factor = random }
 			add_to_variable = { election_factor = -0.5 }
 			USA_election_senate = yes
@@ -272,7 +273,8 @@ country_event = {
 					option = DEFAULT
 				}
 			}
-		}		
+		}
+		remove_ideas = TNA_technocrat_campaign		
 		set_party_name = { ideology = democratic long_name = USA_republican_party name = USA_republican_party }
 		set_variable = { election_factor = random }
 		add_to_variable = { election_factor = -0.6 }
@@ -316,7 +318,7 @@ country_event = {
 			USA_election_senate = yes
 			USA_election_house = yes
 			USA_flip_support = yes
-			set_country_flag = TNA_president_scott_flag
+			set_country_flag = TNA_president_scott_neutrality
 			set_cosmetic_tag = TNA_president_scott
 			news_event = { id = tnews.001 days = 1 }
 		}

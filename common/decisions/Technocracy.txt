@@ -12,13 +12,15 @@ scottia_category = {
 		fire_only_once = yes
 		
 		visible = {
-			#date > 1940.1.1
+			date > 1940.1.1
 			original_tag = USA
 			has_government = neutrality
-			has_completed_focus = TNA_IQ_based_elections
+			OR = {
+				has_completed_focus = TNA_IQ_based_elections
+				has_completed_focus = TNA_social_technocracy
+			}
 		}
 		available = {
-			has_war = no
 			num_of_civilian_factories > 10
 		}
 		icon = generic_infiltrate_state
@@ -34,6 +36,643 @@ scottia_category = {
 
 		ai_will_do = {
 			factor = 1
+		}
+	}
+}
+enforcement_category = {
+	enforcement_mexico = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			MEX = { is_subject_of = ROOT }
+		}
+		
+		fire_only_once = yes
+		
+		ai_will_do = {
+			factor = 1
+		}
+
+		visible = {
+			has_global_flag = mexico_refused
+			MEX = { is_subject_of = ROOT }
+		}
+
+		complete_effect = {
+			MEX = {
+				set_party_name = { ideology = neutrality long_name = MEX_technocrat_party name = MEX_technocrat_party }
+				load_focus_tree = tec_focus
+				set_cosmetic_tag = TNAM
+				hidden_effect = {
+					remove_ideas = { MEX_womens_suffrage }
+					remove_ideas = { MEX_ejido_worker_militias }
+				}
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	enforcement_uk = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			ENG = { is_subject_of = ROOT }
+		}
+		
+		fire_only_once = yes
+		
+		ai_will_do = {
+			factor = 1
+		}
+
+		visible = {
+			has_global_flag = mosley_refused
+			ENG = { is_subject_of = ROOT }
+		}
+
+		complete_effect = {
+			ENG = {
+				load_focus_tree = tec_focus
+				set_capital = 128
+				hidden_effect = {
+					remove_ideas = TNA_mosley_plot_idea
+					last_election = "1888.15.6"
+					election_frequency = 12
+					elections_allowed = yes
+					set_politics = { ruling_party = neutrality elections_allowed = yes }
+					add_popularity = { ideology = neutrality popularity = 0.5 }
+					create_country_leader = {
+						name = "Oswald Mosley"
+						desc = "POLITICS_OSWALD_MOSLEY_DESC"
+						picture = "Portrait_Britain_Oswald_Mosley.dds"
+						expire = "1965.1.1"
+						ideology = centrism
+						traits = {
+							champion_of_peace_1
+							economic_reformer
+						}
+					}
+				}
+				set_party_name = { ideology = neutrality long_name = ENG_technocrat_party name = ENG_technocrat_party }
+				USA = {
+					create_faction = Technosphere
+					add_to_faction = ENG
+					if = {
+						limit = {
+							PHI = { is_puppet_of = USA }
+						}
+					add_to_faction = PHI
+					}
+				}
+				set_cosmetic_tag = EUR_britain
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	enforcement_australia = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			AST = { is_subject_of = ROOT }
+		}
+		
+		fire_only_once = yes
+		
+		ai_will_do = {
+			factor = 1
+		}
+
+		visible = {
+			has_global_flag = australia_refused
+			AST = { is_subject_of = ROOT }
+		}
+
+		complete_effect = {
+			AST = {
+				load_focus_tree = tec_focus
+				hidden_effect = {
+					set_politics = { ruling_party = neutrality elections_allowed = yes }
+					add_popularity = { ideology = neutrality popularity = 0.50 }
+					create_country_leader = {
+						name = "Justin Marconi"
+						desc = "POLITICS_JUSTIN_MARCONI_DESC"
+						picture = "gfx/leaders/Europe/portrait_europe_generic_land_19.dds"
+						expire = "1965.1.1"
+						ideology = centrism
+						traits = { }
+					}
+				set_party_name = { ideology = neutrality long_name = AST_technocrat_party name = AST_technocrat_party }
+				}
+				drop_cosmetic_tag = yes
+				set_cosmetic_tag = OCE
+				transfer_state = 636
+				transfer_state = 643
+				transfer_state = 639
+				transfer_state = 725
+				transfer_state = 270
+				transfer_state = 642
+				transfer_state = 727
+				transfer_state = 630
+				transfer_state = 631
+				transfer_state = 629
+				transfer_state = 711
+				transfer_state = 712
+				transfer_state = 523
+				transfer_state = 737
+				transfer_state = 634
+		
+				every_state = {
+					limit = {
+						is_core_of = NZL
+					}
+				add_core_of = AST
+				}
+		
+				523 = { add_core_of = AST }
+				737 = { add_core_of = AST }
+				634 = { add_core_of = AST }
+		
+				OVERLORD = { set_autonomy = { target = AST autonomy_state = autonomy_free } }
+				USA = { add_to_faction = AST }
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	enforcement_india = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			RAJ = { is_subject_of = ROOT }
+		}
+		
+		fire_only_once = yes
+		
+		ai_will_do = {
+			factor = 1
+		}
+
+		visible = {
+			has_global_flag = india_refused
+			RAJ = { is_subject_of = ROOT }
+		}
+
+		complete_effect = {
+			RAJ = {
+				load_focus_tree = tec_focus
+				hidden_effect = {
+					PAK = {
+						limit = {
+							exists = yes
+						}
+						RAJ = { annex_country = { target = PAK  transfer_troops = no }}
+						every_state = {
+							limit = {
+							is_core_of = PAK
+							}
+							add_core_of = RAJ
+						}
+					}
+					BAN = {
+						limit = {
+							exists = yes
+						}
+					RAJ = { annex_country = { target = BAN  transfer_troops = no } }
+					}
+					BRM = {
+						limit = {
+							exists = yes
+						}
+						RAJ = { annex_country = { target = BRM  transfer_troops = no } }
+						every_state = {
+						limit = {
+								is_core_of = BRM
+							}
+							add_core_of = RAJ
+						}
+					}
+					set_politics = { ruling_party = neutrality elections_allowed = no }
+					add_popularity = { ideology = neutrality popularity = 0.50 }
+					create_country_leader = {
+						name = "H.I. Skot"
+						desc = "POLITICS_H.I._SKOT_DESC"
+						picture = "gfx/leaders/Asia/Portrait_Asia_Generic_land_5.dds"
+						expire = "1965.1.1"
+						ideology = centrism
+						traits = { }
+					}
+					set_party_name = { ideology = neutrality long_name = RAJ_technocrat_party name = RAJ_technocrat_party } 
+				}
+				drop_cosmetic_tag = yes
+				set_cosmetic_tag = SOU
+				transfer_state = 709
+				transfer_state = 710
+				transfer_state = 281
+				transfer_state = 422
+				transfer_state = 733
+		
+				OVERLORD = { set_autonomy = { target = RAJ autonomy_state = autonomy_free } }
+				USA = { add_to_faction = RAJ }
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	enforcement_africa = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			SAF = { is_subject_of = ROOT }
+		}
+		
+		fire_only_once = yes
+		
+		ai_will_do = {
+			factor = 1
+		}
+
+		visible = {
+			has_global_flag = africa_refused
+			SAF = { is_subject_of = ROOT }
+		}
+
+		complete_effect = {
+			SAF = {
+				load_focus_tree = tec_focus
+				hidden_effect = {
+					set_politics = { ruling_party = neutrality elections_allowed = yes }
+					add_popularity = { ideology = neutrality popularity = 0.50 }
+					create_country_leader = {
+						name = "Bartholemy Griffin"
+						desc = "POLITICS_BARTHOLEMY_GRIFFIN_DESC"
+						picture = "gfx/leaders/Europe/portrait_europe_generic_5.dds"
+						expire = "1965.1.1"
+						ideology = centrism
+						traits = {
+							silent_workhorse
+						}
+					}	
+				set_party_name = { ideology = neutrality long_name = SAF_technocrat_party name = SAF_technocrat_party }
+				}
+				drop_cosmetic_tag = yes
+				set_cosmetic_tag = AFR
+		
+				transfer_state = 542
+				transfer_state = 545
+				transfer_state = 546
+				transfer_state = 771
+				transfer_state = 770
+				transfer_state = 707
+		
+				542 = { add_core_of = SAF }
+				545 = { add_core_of = SAF }
+		
+				OVERLORD = { set_autonomy = { target = SAF autonomy_state = autonomy_free } }
+				USA = { add_to_faction = SAF }
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}
+USA_war_plans = {
+	USA_execute_war_plan_green = {
+		icon = generic_operation
+		available = {
+			has_war_with = MEX
+		}
+		visible = {
+			has_completed_focus = TNA_war_plan_green
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		fire_only_once = yes
+		days_remove = 180
+		modifier = {
+			production_speed_infrastructure_factor = 0.1
+		}
+		targeted_modifier = {
+			tag = MEX
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.1
+		}
+	}
+	USA_execute_war_plan_red = {
+		icon = generic_operation
+		available = {
+			has_war_with = ENG
+		}
+		visible = {
+			has_completed_focus = TNA_war_plan_red
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		fire_only_once = yes
+		days_remove = 180
+		modifier = {
+			spotting_chance = 0.1
+		}
+		targeted_modifier = {
+			tag = ENG
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.1
+		}
+	}
+	USA_execute_war_plan_silver = {
+		icon = generic_operation
+		available = {
+			has_war_with = ITA
+		}
+		visible = {
+			has_completed_focus = TNA_war_plan_silver
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		fire_only_once = yes
+		days_remove = 180
+		targeted_modifier = {
+			tag = ITA
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.1
+		}
+	}
+	USA_execute_war_plan_ruby = {
+		icon = generic_operation
+		available = {
+			has_war_with = RAJ
+		}
+		visible = {
+			has_completed_focus = TNA_war_plan_ruby
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		fire_only_once = yes
+		days_remove = 180
+		targeted_modifier = {
+			tag = RAJ
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.1
+		}
+	}
+	USA_execute_war_plan_scarlet_garnet = {
+		icon = generic_operation
+		available = {
+			has_war_with = AST
+			has_war_with = NZL
+		}
+		visible = {
+			has_completed_focus = TNA_war_plan_scarlet_garnet
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		fire_only_once = yes
+		days_remove = 180
+		targeted_modifier = {
+			tag = AST
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.1
+		}
+		targeted_modifier = {
+			tag = NZL
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.1
+		}
+	}
+	USA_execute_war_plan_orange = {
+		icon = generic_operation
+		available = {
+			has_war_with = JAP
+		}
+		visible = {
+			has_completed_focus = TNA_war_plan_orange
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		fire_only_once = yes
+		days_remove = 180
+		modifier = {
+			amphibious_invasion = 0.1
+			invasion_preparation = -0.25
+		}
+		targeted_modifier = {
+			tag = JAP
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.1
+		}
+		targeted_modifier = {
+			tag = MAN
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.1
+		}
+		targeted_modifier = {
+			tag = MEN
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.1
+		}
+	}
+	USA_execute_war_plan_yellow = {
+		icon = generic_operation
+		available = {
+			OR = {
+				has_war_with = CHI
+				has_war_with = PRC
+				has_war_with = SHX
+				has_war_with = YUN
+				has_war_with = GXC
+				has_war_with = XSM
+				has_war_with = SIK
+
+			}
+		}
+		visible = {
+			has_completed_focus = TNA_war_plan_yellow
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		fire_only_once = yes
+		days_remove = 180
+		targeted_modifier = {
+			tag = CHI
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.1
+		}
+		targeted_modifier = {
+			tag = PRC
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.1
+		}
+		targeted_modifier = {
+			tag = SHX
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.1
+		}
+		targeted_modifier = {
+			tag = YUN
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.1
+		}
+		targeted_modifier = {
+			tag = XSM
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.1
+		}
+		targeted_modifier = {
+			tag = GXC
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.1
+		}
+		targeted_modifier = {
+			tag = SIK
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.1
+		}
+	}
+	USA_execute_war_plan_crimson = {
+		icon = generic_operation
+		available = {
+			has_war_with = CAN
+		}
+		visible = {
+			has_completed_focus = TNA_war_plan_crimson
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		fire_only_once = yes
+		days_remove = 180
+		modifier = {
+			production_speed_bunker_factor = 0.1
+		}
+		targeted_modifier = {
+			tag = CAN
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.1
+		}
+	}
+	USA_execute_war_plan_gray = {
+		icon = generic_operation
+		available = {
+			any_enemy_country = {
+				capital_scope = {
+					OR = {
+						is_on_continent = south_america
+						is_on_continent = north_america
+					}
+				}
+			}
+		}
+		visible = {
+			has_completed_focus = TNA_war_plan_gray
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		fire_only_once = yes
+		days_remove = 180
+		modifier = {
+			amphibious_invasion = 0.1
+			invasion_preparation = -0.5
+		}
+	
+	}
+	USA_execute_war_plan_gold = {
+		icon = generic_operation
+		available = {
+			has_war_with = FRA
+		}
+		visible = {
+			has_completed_focus = TNA_war_plan_gold
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		fire_only_once = yes
+		days_remove = 180
+		targeted_modifier = {
+			tag = FRA
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.1
+		}
+	}
+	USA_execute_war_plan_black = {
+		icon = generic_operation
+		available = {
+			has_war_with = GER
+		}
+		visible = {
+			has_completed_focus = TNA_war_plan_black
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		fire_only_once = yes
+		days_remove = 180
+		targeted_modifier = {
+			tag = GER
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.1
+		}
+	}
+	USA_execute_war_plan_white = {
+		icon = generic_operation
+		available = {
+			has_war_with = SOV
+		}
+		visible = {
+			has_completed_focus = TNA_war_plan_white
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		fire_only_once = yes
+		days_remove = 180
+		targeted_modifier = {
+			tag = SOV
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.1
 		}
 	}
 }

@@ -110,16 +110,6 @@ ideas = {
 				stability_weekly = 0.005
 			}
 		}
-		TNA_new_socialist_americas2 = {
-
-			removal_cost = -1
-
-			picture = trotskyite_plot_purged
-			
-			modifier = {
-				communism_drift = 0.1
-			}
-		}
 		TNA_company_resource_management = {
 		
 			allowed_civil_war = {
@@ -205,6 +195,22 @@ ideas = {
 			modifier = {
 				trade_opinion_factor = 0.5
 				democratic_acceptance = 50
+			}
+		}
+		 TNA_bilingual_schools = {
+		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = jap_supremacy_of_technology
+			
+			modifier = {
+				research_speed_factor = 0.01
+				neutrality_drift = 0.02
+				conscription = 0.05
 			}
 		}
 		TNA_mosley_plot_idea = {

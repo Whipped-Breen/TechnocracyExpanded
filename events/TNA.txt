@@ -12,7 +12,7 @@ country_event = {
 	desc = tna.1.d
 	picture = GFX_report_event_gathering_protest
 	
-	fIRL_only_once = yes
+	fire_only_once = yes
 	
 	trigger = {
 		original_tag = USA
@@ -74,15 +74,6 @@ country_event = {
 		}
 		USA = { set_autonomy = { target = ROOT autonomy_state = autonomy_technocratic_autonomous_state } }
 		set_party_name = { ideology = neutrality long_name = PHI_technocrat_party name = PHI_technocrat_party }
-		create_country_leader = {
-			name = "Federal Council"
-			desc = "POLITICS_FEDERAL_COUNCIL_DESC"
-			picture = "Portrait_TNA_Technate_Council.tga"
-			expIRL = "1965.1.1"
-			ideology = centrism
-			traits = {
-			}
-		}
 	}
 }
 ###OPPRESS LATIN AMERICAN COUNTRY###
@@ -99,7 +90,7 @@ country_event = {
 		ai_chance = {
 			base = 0
 			modifier = {
-				add = 0.6
+				add = 0.7
 				has_government = democratic
 			}
 			modifier = {
@@ -134,7 +125,7 @@ country_event = {
 				has_government = neutrality
 			}
 			modifier = {
-				add = 0.4
+				add = 0.3
 					has_government = democratic
 			}
 		}
@@ -164,6 +155,8 @@ country_event = {
 		load_focus_tree = tec_focus
 		set_cosmetic_tag = TNAM
 		hidden_effect = {
+			remove_ideas = { MEX_womens_suffrage }
+			remove_ideas = { MEX_ejido_worker_militias }
 			add_threat = -1
 		}
 	}
@@ -185,13 +178,14 @@ country_event = {
 	
 	option = {
 		name = tna.7.a
+		set_global_flag = mexico_refused
 		create_wargoal = {
 			type = annex_everything
 			target = FROM
 		}
 	}
 }
-###OPPRESS THE EMPIRL###
+###OPPRESS THE EMPIRE###
 country_event = {
 	id = tna.8
 	title = tna.8.t
@@ -258,12 +252,13 @@ country_event = {
 		}
 		CAN = {
 			set_party_name = { ideology = neutrality long_name = CAN_technocrat_party name = CAN_technocrat_party }
+			set_country_flag = TNAC_neutrality_flag
 			set_cosmetic_tag = TNAC
 			create_country_leader = {
 				name = "Dr. Joshua Haldeman"
-				desc = ""
+				desc = "POLITICS__DESC"
 				picture = "Portrait_TNA_Joshua_Haldeman.tga"
-				expIRL = "1965.1.1"
+				expire = "1965.1.1"
 				ideology = centrism
 				traits = {
 					
@@ -375,6 +370,7 @@ country_event = {
 	
 	option = {
 		name = tna.11.a
+		set_global_flag = mosley_refused
 		create_wargoal = {
 			type = annex_everything
 			target = ENG
@@ -408,7 +404,7 @@ country_event = {
 				name = "Oswald Mosley"
 				desc = "POLITICS_OSWALD_MOSLEY_DESC"
 				picture = "Portrait_Britain_Oswald_Mosley.dds"
-				expIRL = "1965.1.1"
+				expire = "1965.1.1"
 				ideology = centrism
 				traits = {
 					champion_of_peace_1
@@ -503,8 +499,8 @@ country_event = {
 		create_country_leader = {
 			name = "Douglas MacArthur"
 			desc = "POLITICS_DOUGLAS_MACARTHUR_DESC"
-			picture = "Portrait_USA_Douglas_MacArthur.dds"
-			expIRL = "1965.1.1"
+			picture = "gfx/leaders/USA/Portrait_USA_Douglas_MacArthur.dds"
+			expire = "1965.1.1"
 			ideology = centrism
 			traits = {
 				american_caesar
@@ -534,9 +530,9 @@ country_event = {
 			add_popularity = { ideology = neutrality popularity = 0.50 }
 			create_country_leader = {
 				name = "Justin Marconi"
-				desc = ""
-				picture = "Portrait_TNA_Justin_Marconi.dds"
-				expIRL = "1965.1.1"
+				desc = "POLITICS_JUSTIN_MARCONI_DESC"
+				picture = "gfx/leaders/Europe/portrait_europe_generic_land_19.dds"
+				expire = "1965.1.1"
 				ideology = centrism
 				traits = { }
 			}
@@ -635,9 +631,9 @@ country_event = {
 			add_popularity = { ideology = neutrality popularity = 0.50 }
 			create_country_leader = {
 				name = "H.I. Skot"
-				desc = ""
-				picture = "Portrait_TNA_H.I._Skot.dds"
-				expIRL = "1965.1.1"
+				desc = "POLITICS_H.I._SKOT_DESC"
+				picture = "gfx/leaders/Asia/Portrait_Asia_Generic_land_5.dds"
+				expire = "1965.1.1"
 				ideology = centrism
 				traits = { }
 			}
@@ -682,9 +678,9 @@ country_event = {
 			add_popularity = { ideology = neutrality popularity = 0.50 }
 			create_country_leader = {
 				name = "Bartholemy Griffin"
-				desc = ""
-				picture = "Portrait_TNA_Bartholemy_Griffin.dds"
-				expIRL = "1965.1.1"
+				desc = "POLITICS_BARTHOLEMY_GRIFFIN_DESC"
+				picture = "gfx/leaders/Europe/portrait_europe_generic_5.dds"
+				expire = "1965.1.1"
 				ideology = centrism
 				traits = {
 					silent_workhorse
@@ -797,6 +793,7 @@ country_event = {
 	
 	option = {
 		name = tna.161.a
+		set_global_flag = australia_refused
 		create_wargoal = {
 			type = annex_everything
 			target = AST
@@ -813,6 +810,7 @@ country_event = {
 	
 	option = {
 		name = tna.162.a
+		set_global_flag = india_refused
 		create_wargoal = {
 			type = annex_everything
 			target = RAJ
@@ -829,6 +827,7 @@ country_event = {
 	
 	option = {
 		name = tna.163.a
+		set_global_flag = africa_refused
 		create_wargoal = {
 			type = annex_everything
 			target = SAF
@@ -977,10 +976,5 @@ news_event = {
 	option = {
 		name = tnews.005.c
 		trigger = { TAG = USA }
-	}
-	option = {
-		name = tnews.005.d
-		trigger = { TAG = IRE }
-		IRE = { transfer_state = 119 }
 	}
 }

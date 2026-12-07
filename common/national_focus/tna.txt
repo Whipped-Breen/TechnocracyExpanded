@@ -75,10 +75,10 @@ focus_tree = {
 			add_stability = 0.1
 			add_popularity = { ideology = neutrality popularity = 0.1 }
 			create_country_leader = {
-				name = "Federal Council"
+				name = "The Federal Council"
 				desc = "POLITICS_FEDERAL_COUNCIL_DESC"
 				picture = "Portrait_TNA_Technate_Council.tga"
-				expIRL = "1965.1.1"
+				expire = "1965.1.1"
 				ideology = centrism
 				traits = {
 					dislikes_germany
@@ -118,7 +118,7 @@ focus_tree = {
 		available = {
 			has_war = no
 			if = {
-				congress_large_support_trigger = yes
+				congress_high_support_trigger = yes
 			}
 			else = {
 				congress_low_support_trigger = yes
@@ -168,7 +168,7 @@ focus_tree = {
 		available = {
 			has_war = no
 			if = {
-				congress_low_support_trigger = yes
+				congress_medium_support_trigger = yes
 			}
 			else = {
 				congress_low_support_trigger = yes
@@ -250,19 +250,15 @@ focus_tree = {
 		cost = 2
 		
 		available = {
-			if = {
-				JAP = { is_puppet_of = USA }
-			}
+			JAP = { is_subject_of = USA }
 		}
 		bypass = { 
 			OR = {
-				JAP = { is_puppet_of = CHI }
-				JAP = { is_puppet_of = SOV }
-				JAP = { is_puppet_of = PRC }
-				JAP = { is_puppet_of = ENG }
-				JAP = { is_puppet_of = MAN }
 				JAP = { exists = no }
-				
+				AND = {
+					JAP = { is_subject = yes }
+					JAP = { NOT = { is_subject_of = USA } }
+				}
 			}
 		}	
 		completion_reward = {
@@ -279,7 +275,7 @@ focus_tree = {
 		cost = 10
 		
 		completion_reward = {
-			ROM = { add_research_slot = -1 }
+			HUN = { add_research_slot = -1 }
 			GER = { add_research_slot = -1 }
 			ITA = { add_research_slot = -1 }
 			add_research_slot = 3
@@ -301,12 +297,57 @@ focus_tree = {
 				uses = 1
 				category = nuclear
 			}
-			add_tech_bonus = {
-				name = TNA_manhattan_project
-				bonus = 1.0
-				uses = 1
-				category = nuclear
+		}
+	}
+	
+##### SOCIAL JUSTICE #####
+	focus = {
+		id = TNA_bilingual_schools
+		icon = GFX_goal_tripartite_pact
+		prerequisite = { focus = TNA_education_reform }
+		
+		x = 5
+		y = 5
+		cost = 10
+
+		available = {
+			AND = {
+				has_completed_focus = TNA_mexico
+				has_completed_focus = TNA_canada
 			}
+		}
+
+		completion_reward = {
+			add_ideas = TNA_bilingual_schools
+			CAN = { add_ideas = TNA_bilingual_schools add_popularity = { ideology = neutrality popularity = 0.1 } }
+			MEX = { add_ideas = TNA_bilingual_schools add_popularity = { ideology = neutrality popularity = 0.1 } }
+		}
+	}
+	focus = {
+		id = TNA_desegregate_the_armed_forces
+		icon = GFX_goal_generic_small_arms
+		x = 5
+		y = 6
+		prerequisite = { focus = TNA_bilingual_schools }
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+		
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			add_ideas = USA_armed_forces_desegregation
 		}
 	}
 	
@@ -517,7 +558,7 @@ focus_tree = {
 					add_building_construction = {
 						type = industrial_complex
 						level = 1
-						instant_build = yes
+						iinstant_build = yes
 					}
 				}
 			}
@@ -530,7 +571,7 @@ focus_tree = {
 					add_building_construction = {
 						type = industrial_complex
 						level = 1
-						instant_build = yes
+						iinstant_build = yes
 					}
 				}
 			}
@@ -543,7 +584,7 @@ focus_tree = {
 					add_building_construction = {
 						type = industrial_complex
 						level = 2
-						instant_build = yes
+						iinstant_build = yes
 					}
 				}
 			}
@@ -576,154 +617,154 @@ focus_tree = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				instant_build = yes
+				iinstant_build = yes
 				}
 			}
 			467 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				instant_build = yes
+				iinstant_build = yes
 				}
 			}
 			467 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				instant_build = yes
+				iinstant_build = yes
 				}
 			}
 			387 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				instant_build = yes
+				iinstant_build = yes
 				}
 			}
 			388 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				instant_build = yes
+				iinstant_build = yes
 				}
 			}
 			381 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 2
-				instant_build = yes
+				iinstant_build = yes
 				}
 			}
 			379 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				instant_build = yes
+				iinstant_build = yes
 				}
 			}
 			380 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				instant_build = yes
+				iinstant_build = yes
 				}
 			}
 			382 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				instant_build = yes
+				iinstant_build = yes
 				}
 			}
 			377 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				instant_build = yes
+				iinstant_build = yes
 				}
 			}
 			376 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				instant_build = yes
+				iinstant_build = yes
 				}
 			}
 			389 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				instant_build = yes
+				iinstant_build = yes
 				}
 			}
 			390 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				instant_build = yes
+				iinstant_build = yes
 				}
 			}
 			384 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				instant_build = yes
+				iinstant_build = yes
 				}
 			}
 			383 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				instant_build = yes
+				iinstant_build = yes
 				}
 			}
 			374 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				instant_build = yes
+				iinstant_build = yes
 				}
 			}
 			373 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				instant_build = yes
+				iinstant_build = yes
 				}
 			}
 			372 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				instant_build = yes
+				iinstant_build = yes
 				}
 			}
 			370 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				instant_build = yes
+				iinstant_build = yes
 				}
 			}
 			483 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				instant_build = yes
+				iinstant_build = yes
 				}
 			}
 			482 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				instant_build = yes
+				iinstant_build = yes
 				}
 			}
 			481 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				instant_build = yes
+				iinstant_build = yes
 				}
 			}
 		}
@@ -732,7 +773,7 @@ focus_tree = {
 		id = TNA_neotropical_road
 		icon = GFX_focus_hol_prepare_the_inundation_lines
 		prerequisite = { focus = TNA_north_american_railroad }
-		x = 14
+		x = 13
 		y = 6
 		cost = 10
 		
@@ -741,168 +782,168 @@ focus_tree = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			476 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			475 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			366 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			690 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			693 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			315 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			689 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			318 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			319 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			686 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			474 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			311 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			313 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			314 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			312 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			317 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			316 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			304 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			493 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			489 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			307 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			309 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			687 = {
 				add_building_construction = {
 				type = infrastructure
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 		}
@@ -910,7 +951,7 @@ focus_tree = {
 	focus = {
 		id = TNA_technocratic_war_machine
 		icon = GFX_goal_generic_construct_mil_factory
-		prerequisite = { focus = TNA_neotropical_road }
+		prerequisite = { focus = TNA_north_american_railroad }
 		prerequisite = { focus = TNA_war_department }
 		x = 14
 		y = 7
@@ -924,35 +965,35 @@ focus_tree = {
 				add_building_construction = {
 				type = arms_factory
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			313 = {
 				add_building_construction = {
 				type = arms_factory
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			277 = {
 				add_building_construction = {
 				type = arms_factory
 				level = 2
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			375 = {
 				add_building_construction = {
 				type = arms_factory
 				level = 2
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 			468 = {
 				add_building_construction = {
 				type = arms_factory
 				level = 1
-				nstant_build = yes
+				instant_build = yes
 				}
 			}
 		}
@@ -1122,7 +1163,7 @@ focus_tree = {
 	#BRITISH AMERICA#
 	focus = {
 		id = TNA_greater_canada
-		icon = GFX_goal_generic_improve_relations
+		icon = GFX_goal_generic_forceful_treaty
 		prerequisite = { focus = TNA_scott_doctrine }
 		x = 18
 		y = 1
@@ -1347,6 +1388,8 @@ focus_tree = {
 		cost = 10
 		
 		available = {
+			has_idea = TNA_bilingual_schools
+			not = { has_idea = great_depression }
 			custom_trigger_tooltip = {
 				tooltip = north_america_tt
 				AND = {
@@ -1385,23 +1428,23 @@ focus_tree = {
 								CAN = { is_puppet_of = ROOT }
 								
 								AND = {
-								331 = { is_controlled_by = FROM }
-								332 = { is_controlled_by = FROM }
-								276 = { is_controlled_by = FROM }
-								464 = { is_controlled_by = FROM }
-								465 = { is_controlled_by = FROM }
-								466 = { is_controlled_by = FROM }
-								467 = { is_controlled_by = FROM }
-								468 = { is_controlled_by = FROM }
-								469 = { is_controlled_by = FROM }
-								470 = { is_controlled_by = FROM }
-								471 = { is_controlled_by = FROM }
-								472 = { is_controlled_by = FROM }
-								473 = { is_controlled_by = FROM }
-								682 = { is_controlled_by = FROM }
-								683 = { is_controlled_by = FROM }
-								739 = { is_controlled_by = FROM }
-								740 = { is_controlled_by = FROM }
+									331 = { is_controlled_by = FROM }
+									332 = { is_controlled_by = FROM }
+									276 = { is_controlled_by = FROM }
+									464 = { is_controlled_by = FROM }
+									465 = { is_controlled_by = FROM }
+									466 = { is_controlled_by = FROM }
+									467 = { is_controlled_by = FROM }
+									468 = { is_controlled_by = FROM }
+									469 = { is_controlled_by = FROM }
+									470 = { is_controlled_by = FROM }
+									471 = { is_controlled_by = FROM }
+									472 = { is_controlled_by = FROM }
+									473 = { is_controlled_by = FROM }
+									682 = { is_controlled_by = FROM }
+									683 = { is_controlled_by = FROM }
+									739 = { is_controlled_by = FROM }
+									740 = { is_controlled_by = FROM }
 								}
 							}
 						}
@@ -1576,6 +1619,8 @@ focus_tree = {
 					set_nationality = USA
 					}
 				}
+				set_variable = { var = representatives_support value = 900 }
+				set_variable = { var = representatives_total value = 1000 }
 				news_event = { id = tnews.002 days = 1 }
 			}
 		}
@@ -1599,7 +1644,7 @@ focus_tree = {
 		}
 		
 		available = {
-			has_completed_focus = TNA_scientific_revolution
+		
 		}
 		
 		completion_reward = {
@@ -1683,7 +1728,7 @@ focus_tree = {
 					ideology = fascism
 					capital = 126
 					states = { 122 128 132 127 }
-					size = 0.4
+					size = 0.5
 				}
 			}
 			random_other_country = {
@@ -1842,7 +1887,7 @@ focus = {
 	}
 	focus = {
 		id = TNA_intervention_in_the_americas
-		icon = GFX_goal_generic_occupy_states_ongoing_war
+		icon = GFX_goal_generic_defence
 		x = -4
 		y = 1
 		prerequisite = { focus = TNA_war_plans_division focus = TNA_scott_doctrine }
@@ -2420,13 +2465,13 @@ focus = {
 					type = coastal_bunker
 					province = 13067
 					level = 2
-					instant_build = yes
+					iinstant_build = yes
 				}
 				add_building_construction = {
 					type = naval_base
 					province = 13067
 					level = 2
-					instant_build = yes
+					iinstant_build = yes
 				}
 			}
 			631 = {
@@ -2435,13 +2480,13 @@ focus = {
 					type = coastal_bunker
 					province = 13052
 					level = 2
-					instant_build = yes
+					iinstant_build = yes
 				}
 				add_building_construction = {
 					type = naval_base
 					province = 13052
 					level = 2
-					instant_build = yes
+					iinstant_build = yes
 				}
 			}
 			632 = {
@@ -2450,13 +2495,13 @@ focus = {
 					type = coastal_bunker
 					province = 13047
 					level = 2
-					instant_build = yes
+					iinstant_build = yes
 				}
 				add_building_construction = {
 					type = naval_base
 					province = 13047
 					level = 2
-					instant_build = yes
+					iinstant_build = yes
 				}
 			}
 			638 = {
@@ -2465,13 +2510,13 @@ focus = {
 					type = coastal_bunker
 					province = 12140
 					level = 2
-					instant_build = yes
+					iinstant_build = yes
 				}
 				add_building_construction = {
 					type = naval_base
 					province = 12140
 					level = 2
-					instant_build = yes
+					iinstant_build = yes
 				}
 			}
 			642 = {
@@ -2480,13 +2525,13 @@ focus = {
 					type = coastal_bunker
 					province = 13050
 					level = 2
-					instant_build = yes
+					iinstant_build = yes
 				}
 				add_building_construction = {
 					type = naval_base
 					province = 13050
 					level = 2
-					instant_build = yes
+					iinstant_build = yes
 				}
 			}
 		}
@@ -2919,7 +2964,6 @@ focus = {
 		#	factor = 1
 		#}
 		prerequisite = { focus = TNA_war_department }
-		prerequisite = { focus = TNA_state_industry }
 		relative_position_id = TNA_war_department
 		available_if_capitulated = yes
 		#search_filters = {FOCUS_FILTER_RESEARCH}
@@ -3177,7 +3221,6 @@ focus = {
 		x = 8
 		y = 1
 		prerequisite = { focus = TNA_war_department }
-		prerequisite = { focus = TNA_state_industry }
 		relative_position_id = TNA_war_department
 		cost = 10
 
@@ -3214,7 +3257,7 @@ focus = {
 				add_building_construction = {
 					type = dockyard
 					level = 5
-					instant_build = yes
+					iinstant_build = yes
 				}
 			}
 			358 = { 
@@ -3222,7 +3265,7 @@ focus = {
 				add_building_construction = {
 					type = dockyard
 					level = 5
-					instant_build = yes
+					iinstant_build = yes
 				}
 			}
 		}
@@ -3249,7 +3292,7 @@ focus = {
 					add_building_construction = {
 						type = dockyard
 						level = 5
-						instant_build = yes
+						iinstant_build = yes
 					}
 				}
 			}
@@ -3268,7 +3311,7 @@ focus = {
 					add_building_construction = {
 						type = dockyard
 						level = 5
-						instant_build = yes
+						iinstant_build = yes
 					}
 				}
 			}
@@ -3424,7 +3467,7 @@ focus = {
 					type = naval_base
 					province = 12140
 					level = 2
-					instant_build = yes
+					iinstant_build = yes
 				}
 			}
 			if = {
@@ -3440,7 +3483,7 @@ focus = {
 						type = naval_base
 						province = 10265
 						level = 2
-						instant_build = yes
+						iinstant_build = yes
 					}
 				}
 			}

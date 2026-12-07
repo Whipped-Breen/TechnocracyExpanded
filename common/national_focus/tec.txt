@@ -73,9 +73,9 @@ focus_tree = {
 			add_stability = 0.1
 			add_popularity = { ideology = neutrality popularity = 0.1 }
 			create_country_leader = {
-				name = "Federal Council"
+				name = "The Federal Council"
 				desc = "POLITICS_FEDERAL_COUNCIL_DESC"
-				picture = "Portrait_TNA_Technate_Council.tga"
+				picture = "gfx/leaders/USA/Portrait_TNA_Technate_Council.tga"
 				expire = "1965.1.1"
 				ideology = centrism
 				traits = {
