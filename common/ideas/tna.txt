@@ -1,0 +1,220 @@
+ideas = {
+
+	country = {
+		TNA_technocrat_campaign = {
+		
+			removal_cost = -1
+
+			picture = generic_neutrality_drift_bonus
+			
+			modifier = {
+				neutrality_drift = 0.1
+			}
+		}
+		TNA_encourage_decision_making = {
+		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = generic_army_war_college
+			
+			modifier = {
+				political_power_factor = -0.05
+				planning_speed = 0.2
+			}
+		}
+		TNA_protectionism = {
+		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = YUG_federal_defense_council
+			
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.3
+			}
+		}
+		TNA_state_industry = {
+		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = generic_exploit_mines
+			
+			modifier = {
+				production_speed_industrial_complex_factor = 0.3
+			}
+		}
+		TNA_STV = {
+		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = limited_exports
+			
+			modifier = {
+				political_power_factor = -0.05
+			}
+		}
+		TNA_adapt_senate = {
+		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = generic_pp_unity_bonus
+			
+			modifier = {
+				political_power_factor = -0.1
+				drift_defence_factor = 0.3
+				research_speed_factor = 0.1
+			}
+		}
+		TNA_IQ_based_elections = {
+		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = generic_constitutional_guarantees
+			
+			modifier = {
+				research_speed_factor = 0.1
+				democratic_drift = -0.05
+			}
+		}	
+		TNA_social_technocracy = {
+
+			removal_cost = -1
+
+			picture = generic_constitutional_guarantees
+			
+			modifier = {
+				research_speed_factor = 0.1
+				stability_weekly = 0.005
+			}
+		}
+		TNA_new_socialist_americas2 = {
+
+			removal_cost = -1
+
+			picture = trotskyite_plot_purged
+			
+			modifier = {
+				communism_drift = 0.1
+			}
+		}
+		TNA_company_resource_management = {
+		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = generic_central_management
+			
+			modifier = {
+				consumer_goods_factor = -0.2   
+			}
+		}
+		TNA_new_timetables = {
+		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+			
+			modifier = {
+				production_factory_max_efficiency_factor = 0.1
+			}
+		}
+		TNA_education_reform = {
+		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = generic_research_bonus
+			
+			modifier = {
+				research_speed_factor = 0.1
+			}
+		}
+		TNA_party_propaganda = {
+		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = generic_research_bonus
+			
+			modifier = {
+				research_speed_factor = 0.1
+				neutrality_drift = 0.1
+			}
+		}
+		TNA_adopt_metric_system = {
+		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = meter
+			
+			modifier = {
+				research_speed_factor = 0.1
+				planning_speed = 0.1
+			}
+		}
+		TNA_product_unit_standardization = {
+		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = can_wartime_prices_and_trade_board
+			
+			modifier = {
+				trade_opinion_factor = 0.5
+				democratic_acceptance = 50
+			}
+		}
+		TNA_mosley_plot_idea = {
+
+			removal_cost = -1
+
+			picture = generic_fascism_drift_bonus
+			
+			modifier = {
+				fascism_drift = 0.1
+			}
+		}
+	}

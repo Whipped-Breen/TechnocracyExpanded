@@ -1,0 +1,910 @@
+focus_tree = {
+	id = tec_focus
+	
+	country = {
+		factor = 0
+		
+		modifier = {
+			add = 20
+			tag = TEC
+		}
+	}
+	
+	default = no
+	
+	continuous_focus_position = { x = 50, y = 1500 }
+	
+	focus = {
+		id = TEC_scientific_revolution
+		icon = GFX_goal_tfv_generic_tech_sharing
+		x = 3
+		y = 0
+		cost = 5
+
+		completion_reward = {
+			add_political_power = 150
+			hidden_effect = {
+			
+			}
+		}
+	}
+	focus = {
+		id = TEC_encourage_decision_making
+		icon = GFX_focus_generic_military_academy
+		prerequisite = { focus = TEC_scientific_revolution }
+		x = -1
+		y = 1
+		relative_position_id = TEC_scientific_revolution
+		cost = 10
+		
+		completion_reward = {
+			add_ideas = TNA_encourage_decision_making
+		}
+	}
+	focus = {
+		id = TEC_STV
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = TEC_scientific_revolution }
+		x = 1
+		y = 1
+		relative_position_id = TEC_scientific_revolution
+		cost = 10
+		
+		completion_reward = {
+			add_ideas = TNA_STV
+			add_stability = 0.2
+			add_popularity = { ideology = neutrality popularity = 0.1 }
+		}
+	}
+	focus = {
+		id = TEC_minister_reform
+		icon = GFX_focus_generic_self_management
+		prerequisite = { focus = TEC_encourage_decision_making }
+		x = -1
+		y = 2
+		relative_position_id = TEC_scientific_revolution
+		cost = 10
+		
+		available = {
+			
+		}
+		
+		completion_reward = {
+			add_stability = 0.1
+			add_popularity = { ideology = neutrality popularity = 0.1 }
+			create_country_leader = {
+				name = "Federal Council"
+				desc = "POLITICS_FEDERAL_COUNCIL_DESC"
+				picture = "Portrait_TNA_Technate_Council.tga"
+				expire = "1965.1.1"
+				ideology = centrism
+				traits = {
+					technocrat
+				}
+			}
+		}
+	}
+	focus = {
+		id = TEC_adapt_senate
+		icon = GFX_goal_generic_production2
+		prerequisite = { focus = TEC_STV }
+		x = 1
+		y = 2
+		relative_position_id = TEC_scientific_revolution
+		cost = 10
+		
+		available = {
+			
+		}
+		
+		completion_reward = {
+			swap_ideas = { remove_idea = TNA_STV add_idea = TNA_adapt_senate }
+			add_popularity = { ideology = democratic popularity = 0.1 }
+		}
+	}
+	focus = {
+		id = TEC_IQ_based_elections
+		icon = GFX_focus_generic_strike_at_democracy3
+		prerequisite = { focus = TEC_minister_reform }
+		prerequisite = { focus = TEC_adapt_senate }
+		mutually_exclusive = { focus = TEC_social_technocracy }
+		x = -1
+		y = 3
+		relative_position_id = TEC_scientific_revolution
+		cost = 10
+		
+		available = {
+			USA = { has_completed_focus = TNA_IQ_based_elections }
+		}
+		
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = -0.3 }
+			add_ideas = TNA_IQ_based_elections
+			hidden_effect = {
+				set_politics = { ruling_party = neutrality elections_allowed = no election_frequency = 12 }
+			}
+		}
+	}
+	focus = {
+		id = TEC_social_technocracy
+		icon = GFX_focus_generic_the_giant_wakes
+		prerequisite = { focus = TEC_minister_reform }
+		prerequisite = { focus = TEC_adapt_senate }
+		mutually_exclusive = { focus = TEC_IQ_based_elections }
+		x = 1
+		y = 3
+		relative_position_id = TEC_scientific_revolution
+		cost = 10
+		
+		available = {
+			USA = { has_completed_focus = TNA_social_technocracy }
+		}
+		
+		completion_reward = {
+			add_ideas = TNA_social_technocracy
+			hidden_effect = {
+				set_politics = { ruling_party = neutrality elections_allowed = yes election_frequency = 12 }
+			}
+		}
+	}
+	focus = {
+		id = TEC_planned_economy
+		icon = GFX_focus_generic_industry_3
+		prerequisite = { focus = TEC_IQ_based_elections focus = TEC_social_technocracy }
+		x = 0
+		y = 4
+		relative_position_id = TEC_scientific_revolution
+		cost = 10
+		
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = TEC_education_reform
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = TEC_planned_economy }
+		x = -1
+		y = 5
+		relative_position_id = TEC_scientific_revolution
+		cost = 10
+		
+		completion_reward = {
+			add_ideas = TNA_education_reform
+		}
+	}
+	focus = {
+		id = TEC_party_propaganda
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = TEC_education_reform }
+		x = -2
+		y = 7
+		relative_position_id = TEC_scientific_revolution
+		cost = 10
+		
+		completion_reward = {
+				swap_ideas = { remove_idea = TNA_education_reform add_idea = TNA_party_propaganda }
+				add_popularity = { ideology = democratic  popularity = 0.1 }
+		}
+	}
+	focus = {
+		id = TEC_science_heaven
+		icon = GFX_focus_research
+		prerequisite = { focus = TEC_adopt_metric_system }
+		x = 0
+		y = 2
+		relative_position_id = TEC_adopt_metric_system
+		cost = 10
+		
+		completion_reward = {
+			SOV = { add_research_slot = -1 }
+			HUN = { add_research_slot = -1 }
+			add_research_slot = 2
+		}
+	}
+	focus = {
+		id = TEC_adopt_metric_system
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = TEC_education_reform }
+		x = -1
+		y = 6
+		relative_position_id = TEC_scientific_revolution
+		cost = 10
+		
+		completion_reward = {
+			add_ideas = TNA_adopt_metric_system
+		}
+	}
+	focus = {
+		id = TEC_new_timetables
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = TEC_planned_economy }
+		x = 1
+		y = 5
+		relative_position_id = TEC_scientific_revolution
+		cost = 10
+		
+		completion_reward = {
+			add_ideas = TNA_new_timetables
+		}
+	}
+	focus = {
+		id = TEC_company_resource_management
+		icon = GFX_focus_generic_the_giant_wakes
+		prerequisite = { focus = TEC_new_timetables }
+		x = 1
+		y = 6
+		relative_position_id = TEC_scientific_revolution
+		cost = 10
+		
+		completion_reward = {
+			add_ideas = TNA_company_resource_management
+			add_popularity = { ideology = democratic popularity = 0.05 }
+		}
+	}
+	focus = {
+		id = TEC_protectionism
+		icon = GFX_goal_generic_defence
+		prerequisite = { focus = TEC_new_timetables }
+		x = 2
+		y = 7
+		relative_position_id = TEC_scientific_revolution
+		cost = 10
+		
+		completion_reward = {
+			add_ideas = TNA_protectionism
+		}
+	}
+	focus = {
+		id = TEC_closed_economy
+		icon = GFX_focus_generic_coastal_fort
+		prerequisite = { focus = TEC_protectionism }
+		mutually_exclusive = { focus = TEC_limited_exports }
+		x = -1
+		y = 1
+		relative_position_id = TEC_protectionism
+		cost = 10
+		
+		bypass = {
+			has_idea = closed_economy
+		}
+		
+		completion_reward = {
+			add_ideas = closed_economy
+		}
+	}
+	focus = {
+		id = TEC_limited_exports
+		icon = GFX_focus_generic_coastal_fort
+		prerequisite = { focus = TEC_protectionism }
+		mutually_exclusive = { focus = TEC_closed_economy }
+		x = 1
+		y = 1
+		relative_position_id = TEC_protectionism
+		cost = 10
+		
+		bypass = {
+			has_idea = limited_exports
+		}
+		
+		completion_reward = {
+			add_ideas = limited_exports
+		}
+	}
+	focus = {
+		id = TEC_product_unit_standardization
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = TEC_company_resource_management }
+		prerequisite = { focus = TEC_adopt_metric_system }
+		x = 0
+		y = 7
+		relative_position_id = TEC_scientific_revolution
+		cost = 10
+		
+		completion_reward = {
+			add_ideas = TNA_product_unit_standardization
+		}
+	}
+	focus = {
+		id = TEC_air_war_plans_division
+		icon = GFX_goal_generic_build_airforce
+		x = 8
+		y = 0
+		cost = 10
+		#ai_will_do = {
+		#	factor = 1
+		#}
+		
+		available = {
+			has_completed_focus = TEC_scientific_revolution
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			air_experience = 25
+			add_tech_bonus = {
+				name = TNA_air_war_plans_division
+				bonus = 0.5
+				uses = 2
+				category = air_doctrine
+			} # REVISIT May use modifier?
+			add_ideas = air_war_plans_division_focus
+		}
+	}
+	focus = {
+		id = TEC_air_support
+		icon = GFX_goal_generic_air_fighter
+		prerequisite = { focus = TEC_air_war_plans_division }
+		mutually_exclusive = { focus = TEC_strategic_bombing }
+		x = -1
+		y = 1
+		relative_position_id = TEC_air_war_plans_division
+		cost = 10
+		#ai_will_do = {
+		#	factor = 1
+		#}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			air_experience = 25
+			add_ideas = air_support_focus
+		}
+	}
+	focus = {
+		id = TEC_strategic_bombing
+		icon = GFX_goal_generic_occupy_start_war
+		prerequisite = { focus = TEC_air_war_plans_division }
+		mutually_exclusive = { focus = TEC_air_support }
+		x = 1
+		y = 1
+		relative_position_id = TEC_air_war_plans_division
+		cost = 10
+		#ai_will_do = {
+		#	factor = 1
+		#}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			air_experience = 25
+			add_ideas = strategic_bombing_focus
+		}
+	}
+	focus = {
+		id = TEC_TAC
+		icon = GFX_goal_generic_air_doctrine
+		prerequisite = { focus = TEC_air_support }
+		x = 1
+		y = 2
+		relative_position_id = TEC_air_support
+		cost = 10
+		#ai_will_do = {
+		#	factor = 1
+		#}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			air_experience = 25
+			add_tech_bonus = {
+				name = TNA_TAC
+				uses = 1
+				bonus = 0.5
+				category = tactical_bomber
+			}
+		}
+	}
+	focus = {
+		id = TEC_CAS
+		text = CAS_effort
+		icon = GFX_goal_generic_CAS
+		prerequisite = { focus = TEC_air_support }
+		x = 0
+		y = 1
+		relative_position_id = TEC_air_support
+		cost = 10
+		#ai_will_do = {
+		#	factor = 1
+		#}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = CAS_effort
+				uses = 1
+				bonus = 0.5
+				category = cas_bomber
+			}
+		}
+	}
+	focus = {
+		id = TEC_combined_bomber_offensive
+		icon = GFX_goal_generic_air_bomber
+		prerequisite = { focus = TEC_strategic_bombing }
+		available = {
+			has_war = yes
+			OR = {
+				is_in_faction_with = GER
+				is_in_faction_with = JAP
+				is_in_faction_with = ITA
+				is_in_faction_with = SOV
+				is_in_faction_with = FRA
+				is_in_faction_with = ENG
+			}
+		}
+		x = 0
+		y = 1
+		relative_position_id = TEC_strategic_bombing
+		cost = 10
+		#ai_will_do = {
+		#	factor = 1
+		#}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			air_experience = 25
+			add_tech_bonus = {
+				name = TNA_combined_bomber_offensive
+				bonus = 0.5
+				uses = 1
+				category = heavy_air
+			}
+			add_ideas = combined_bomber_offensive
+		}
+	}
+	focus = {
+		id = TEC_bureau_of_ships
+		icon = GFX_goal_generic_build_navy
+		x = 15
+		y = 0
+		cost = 10
+		#ai_will_do = {
+		#	factor = 1
+		#}
+		
+		available = {
+			has_completed_focus = TEC_scientific_revolution
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			navy_experience = 50
+			add_ideas = bureau_of_ships_focus
+		}
+	}
+	focus = {
+		id = TEC_battleship_primacy
+		icon = GFX_goal_generic_navy_battleship
+		prerequisite = { focus = TEC_bureau_of_ships }
+		mutually_exclusive = { focus = TEC_carrier_primacy }
+		x = -3
+		y = 1
+		relative_position_id = TEC_bureau_of_ships
+		cost = 10
+		#ai_will_do = {
+		#	factor = 1
+		#}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = TNA_battleship_primacy
+				bonus = 0.5
+				uses = 2
+				category = bb_tech
+			}
+		}
+	}
+	focus = {
+		id = TEC_advanced_mahanian_doctrine
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		prerequisite = { focus = TEC_battleship_primacy }
+		x = 0
+		y = 1
+		relative_position_id = TEC_battleship_primacy
+		cost = 10
+		#ai_will_do = {
+		#	factor = 1
+		#}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = TNA_advanced_mahanian_doctrine
+				bonus = 0.5
+				category = base_strike_main
+			}
+		}
+	}
+	focus = {
+		id = TEC_carrier_primacy
+		icon = GFX_goal_generic_navy_carrier
+		prerequisite = { focus = TEC_bureau_of_ships }
+		mutually_exclusive = { focus = TEC_battleship_primacy }
+		x = -1
+		y = 1
+		relative_position_id = TEC_bureau_of_ships
+		cost = 10
+		#ai_will_do = {
+		#	factor = 1
+		#}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = TNA_carrier_primacy
+				bonus = 0.5
+				uses = 2
+				category = cv_tech
+			}
+		}
+	}
+	focus = {
+		id = TEC_bureau_of_aeronautics
+		icon = GFX_goal_generic_air_naval_bomber
+		prerequisite = { focus = TEC_carrier_primacy }
+		x = 0
+		y = 1
+		relative_position_id = TEC_carrier_primacy
+		cost = 10
+		#ai_will_do = {
+		#	factor = 1
+		#}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = TNA_bureau_of_aeronautics
+				bonus = 0.5
+				uses = 1
+				category = naval_bomber
+			}
+		}
+	}
+	focus = {
+		id = TEC_escort_effort
+		icon = GFX_goal_generic_navy_anti_submarine
+		prerequisite = { focus = TEC_bureau_of_ships }
+		x = 1
+		y = 1
+		relative_position_id = TEC_bureau_of_ships
+		cost = 10
+		#ai_will_do = {
+		#	factor = 1
+		#}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_ideas = escort_effort_focus
+		}
+	}
+	focus = {
+		id = TEC_convoy_tactics
+		icon = GFX_goal_generic_navy_cruiser
+		prerequisite = { focus = TEC_escort_effort }
+		x = 0
+		y = 1
+		relative_position_id = TEC_escort_effort
+		cost = 10
+		#ai_will_do = {
+		#	factor = 1
+		#}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			navy_experience = 25
+			add_tech_bonus = {
+				name = TNA_convoy_tactics
+				bonus = 0.5
+				uses = 2
+				category = convoy_defense_tree
+			}
+		}
+	}
+	focus = {
+		id = TEC_fund_the_navy
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 3
+		y = 1
+		relative_position_id = TEC_bureau_of_ships
+		cost = 10
+		prerequisite = { focus = TEC_bureau_of_ships }
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = TNA_fund_the_navy
+				uses = 3
+				bonus = 0.5
+				category = naval_doctrine
+			}
+		}
+	}
+	focus = {
+		id = TEC_expand_the_USMC
+		icon = GFX_goal_generic_special_forces
+		prerequisite = { focus = TEC_fund_the_navy }
+		x = 0
+		y = 1
+		relative_position_id = TEC_fund_the_navy
+		cost = 10
+		#ai_will_do = {
+		#	factor = 1
+		#}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = TNA_expand_the_USMC
+				bonus = 0.5
+				uses = 1
+				technology = marines
+				technology = marines2
+			}
+		}
+	}
+	focus = {
+		id = TEC_amphibious_operations
+		icon = GFX_goal_generic_amphibious_assault
+		prerequisite = { focus = TEC_expand_the_USMC }
+		x = 0
+		y = 1
+		relative_position_id = TEC_expand_the_USMC
+		cost = 10
+		#ai_will_do = {
+		#	factor = 1
+		#}
+
+		available_if_capitulated = yes
+		
+		completion_reward = {
+			add_tech_bonus = {
+				name = TNA_amphibious_operations
+				bonus = 0.5
+				uses = 2
+				category = tp_tech
+			}
+		}
+	}
+	
+	focus = {
+		id = TEC_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 22
+		y = 0
+		cost = 10
+		
+		available = {
+			has_completed_focus = TEC_scientific_revolution
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			army_experience = 5
+			add_tech_bonus = {
+				name = land_doc_bonus
+				bonus = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = TEC_equipment_effort
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = TEC_army_effort }
+		x = -1
+		y = 1
+		relative_position_id = TEC_army_effort
+		cost = 10
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = infantry_artillery_bonus
+				bonus = 0.5
+				uses = 1
+				category = infantry_weapons
+				category = artillery
+			}
+		}
+	}
+
+	focus = {
+		id = TEC_motorization_effort
+		icon = GFX_goal_generic_army_motorized
+		prerequisite = { focus = TEC_army_effort }
+		bypass = { has_tech = motorised_infantry }
+		x = 1
+		y = 1
+		relative_position_id = TEC_army_effort
+		cost = 10
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = motorized_bonus
+				bonus = 0.75
+				technology = motorised_infantry
+			}
+		}
+	}
+
+	focus = {
+		id = TEC_doctrine_effort
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = TEC_army_effort }
+		x = 0
+		y = 2
+		relative_position_id = TEC_army_effort
+		cost = 10
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			army_experience = 5
+			add_tech_bonus = {
+				name = land_doc_bonus
+				bonus = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = TEC_equipment_effort_2
+		icon = GFX_goal_generic_army_artillery
+		prerequisite = { focus = TEC_equipment_effort }
+		x = -1
+		y = 3
+		relative_position_id = TEC_army_effort
+		cost = 10
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = infantry_artillery_bonus
+				bonus = 0.5
+				uses = 1
+				category = infantry_weapons
+				category = artillery
+			}
+		}
+	}
+
+	focus = {
+		id = TEC_mechanization_effort
+		icon = GFX_goal_generic_build_tank
+		prerequisite = { focus = TEC_motorization_effort }
+		x = 1
+		y = 3
+		relative_position_id = TEC_army_effort
+		cost = 10
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = motorized_bonus
+				ahead_reduction = 0.5
+				uses = 1
+				category = motorized_equipment
+			}
+		}
+	}
+
+	focus = {
+		id = TEC_doctrine_effort_2
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = TEC_doctrine_effort }
+		x = 0
+		y = 4
+		relative_position_id = TEC_army_effort
+		cost = 10
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			army_experience = 5
+			add_tech_bonus = {
+				name = land_doc_bonus
+				bonus = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = TEC_equipment_effort_3
+		icon = GFX_goal_generic_army_artillery2
+		prerequisite = { focus = TEC_equipment_effort_2 }
+		x = -1
+		y = 5
+		relative_position_id = TEC_army_effort
+		cost = 10
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = infantry_artillery_bonus
+				ahead_reduction = 1
+				uses = 1
+				category = infantry_weapons
+				category = artillery
+			}
+		}
+	}
+
+	focus = {
+		id = TEC_armor_effort
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = { focus = TEC_mechanization_effort }
+		x = 1
+		y = 5
+		relative_position_id = TEC_army_effort
+		cost = 10
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = armor_bonus
+				bonus = 0.5
+				uses = 2
+				category = armor
+			}
+		}
+	}
+
+	focus = {
+		id = TEC_special_forces
+		icon = GFX_goal_generic_special_forces
+		prerequisite = { focus = TEC_equipment_effort_3 }
+		prerequisite = { focus = TEC_doctrine_effort_2 }
+		prerequisite = { focus = TEC_armor_effort }
+		x = 0
+		y = 6
+		relative_position_id = TEC_army_effort
+		cost = 10
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_ideas = special_forces
+			add_tech_bonus = {
+				name = special_forces_bonus
+				bonus = 0.5
+				uses = 1
+				technology = paratroopers
+				technology = paratroopers2
+				technology = marines
+				technology = marines2
+				technology = tech_mountaineers
+				technology = tech_mountaineers2
+			}
+		}
+	}

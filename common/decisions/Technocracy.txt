@@ -1,0 +1,39 @@
+scottia_category = {
+	build_scottia_1 = {
+	
+		icon = border_war
+
+		highlight_states = {
+			state = 395
+		}
+		
+		cost = 50
+		
+		fire_only_once = yes
+		
+		visible = {
+			#date > 1940.1.1
+			original_tag = USA
+			has_government = neutrality
+			has_completed_focus = TNA_IQ_based_elections
+		}
+		available = {
+			has_war = no
+			num_of_civilian_factories > 10
+		}
+		icon = generic_infiltrate_state
+		complete_effect = {
+		}
+		modifier = {
+			civilian_factory_use = 10
+		}
+		days_remove = 5
+		remove_effect = {
+			395 { add_manpower = 1000000 }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

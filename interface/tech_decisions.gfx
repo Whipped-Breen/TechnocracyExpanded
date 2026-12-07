@@ -1,0 +1,6 @@
+spriteTypes = {	
+	spriteType = {
+		name = "GFX_decision_category_scottia"
+		texturefile = "gfx/interface/decisions/decision_picture_scottia.dds"
+	}
+}

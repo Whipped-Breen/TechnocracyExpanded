@@ -1,0 +1,45 @@
+﻿##### Division Templates ####
+###### OOB ######
+units = {
+	division = {			
+		name = "Whiteshirt Division"
+		location = 3957
+		division_template = "Whiteshirt"
+		start_experience_factor = 0.75
+		start_equipment_factor = 1
+		
+	}
+	division = {			
+		name = "Whiteshirt Division"
+		location = 3957
+		division_template = "Whiteshirt"
+		start_experience_factor = 0.75
+		start_equipment_factor = 1
+		
+	}
+	division = {			
+		name = "Whiteshirt Division"
+		location = 3957
+		division_template = "Whiteshirt"
+		start_experience_factor = 0.75
+		start_equipment_factor = 1
+		
+	}
+	division = {			
+		name = "Whiteshirt Division"
+		location = 3957
+		division_template = "Whiteshirt"
+		start_experience_factor = 0.75
+		start_equipment_factor = 1
+		
+	}
+	division = {			
+		name = "Whiteshirt Division"
+		location = 3957
+		division_template = "Whiteshirt"
+		start_experience_factor = 0.75
+		start_equipment_factor = 1
+		
+	}
+}
+#####################

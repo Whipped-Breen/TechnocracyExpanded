@@ -1,0 +1,15 @@
+spriteTypes = {	
+
+	spriteType = {
+		name = "GFX_goal_joule"
+		texturefile = "gfx/interface/goals/joule.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_meter"
+		texturefile = "gfx/interface/ideas/meter.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_rosebowl"
+		texturefile = "gfx/interface/event_pictures/rosebowl.dds"
+	}
+}
