@@ -1523,48 +1523,33 @@ country_event = {
 			start_civil_war = {
 				ideology = democratic
 				size = 0
-				army_ratio = 0
 				capital = 371
 				states = { 371 372 370 367 365 366 364 }
 				keep_unit_leaders = { 57 }
 				keep_political_leader = yes
-				
+
 				add_war_support = 100
 				save_event_target_as = usa_democratic
+				
+				USA_great_depression_level_down = yes
+				load_focus_tree = usa_focus
+				load_oob = USA_Civil_War
+				add_political_power = 600
+				add_ideas = { 
+					home_of_the_free
+					partial_economic_mobilisation
+				}
 
 				create_corps_commander = {
 					name = "Azalee Stranford"
 					portrait_path = "gfx/leaders/Europe/Portrait_europe_generic_land_19.dds"
-					traits = {  trickster brilliant_strategist trait_engineer trait_reckless }
+					traits = { trickster brilliant_strategist trait_engineer trait_reckless }
 					skill = 4
 
 					attack_skill = 2 
 					defense_skill = 9
 					planning_skill = 4
 					logistics_skill = 2
-				}
-
-				USA_great_depression_level_down = yes
-				load_focus_tree = usa_focus
-				load_oob = TNA
-				every_controlled_state = {
-					limit = {
-						any_neighbor_state = {
-							is_controlled_by = USA
-						}
-					}
-					create_unit = {
-						division = "division_template = \"Freedom Militia\" start_experience_factor = 0.1 start_equipment_factor = 0.5 start_manpower_factor = 1" 
-						owner = PREV
-					}
-					create_unit = {
-						division = "division_template = \"Freedom Militia\" start_experience_factor = 0.1 start_equipment_factor = 0.5 start_manpower_factor = 1" 
-						owner = PREV
-					}
-					create_unit = {
-						division = "division_template = \"Freedom Militia\" start_experience_factor = 0.1 start_equipment_factor = 0.5 start_manpower_factor = 1" 
-						owner = PREV
-					}
 				}
 			}
 			
@@ -1588,42 +1573,6 @@ country_event = {
 				set_variable = { var = quorum_low value = 39 }
 				set_variable = { var = quorum_medium value = 49 }
 				set_variable = { var = quorum_high value = 58 }
-			}
-			every_other_country = {
-				limit = {
-					OR = {
-						has_government = communism
-						has_government = democratic
-					}
-				}
-				add_ai_strategy = {
-					type = support
-					id = USA
-					value = 100
-				}
-				add_ai_strategy = {
-					type = send_volunteers_desire
-					id = USA
-					value = 100
-				}
-			}
-			every_other_country = {
-				limit = {
-					OR = {
-						has_government = fascism
-						has_government = democratic
-					}
-				}
-				add_ai_strategy = {
-					type = support
-					id = event_target:usa_democratic
-					value = 100
-				}
-				add_ai_strategy = {
-					type = send_volunteers_desire
-					id = event_target:usa_democratic
-					value = 100
-				}
 			}
 		}
 	}
@@ -1661,9 +1610,6 @@ country_event = {
 	
 	option = {
 		name = tna_civil_war.21.a
-		ai_chance = {
-			factor = 0
-		}
 		random_other_country = {
 			limit = {
 				original_tag = USA

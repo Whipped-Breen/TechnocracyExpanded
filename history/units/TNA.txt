@@ -1,17 +1,19 @@
 ﻿##### Division Templates ####
 division_template = {
-	name = "Freedom Militia"
-	division_names_group = CSA_INF_01
+	name = "Whiteshirt"
+
 	regiments = {
-		irregular_infantry = { x = 0 y = 0 }
-		irregular_infantry= { x = 0 y = 1 }
-		irregular_infantry = { x = 0 y = 2 }
-		irregular_infantry = { x = 0 y = 3 }
-		irregular_infantry = { x = 1 y = 0 }
-		irregular_infantry = { x = 1 y = 1 }
-		irregular_infantry = { x = 1 y = 2 }
-		irregular_infantry = { x = 1 y = 3 }
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 0 y = 2 }
+		motorized = { x = 1 y = 0 }
+		motorized = { x = 1 y = 1 }
+		motorized = { x = 1 y = 2 }
 	}
-	priority = 1
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+	priority = 2
 }
 #####################
