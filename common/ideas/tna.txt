@@ -510,6 +510,40 @@ ideas = {
 				}
 			}
 		}
+		TNA_armed_forces = {	
+			picture = usa_war_department
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				max_command_power = 20
+			}
+		}
+		TNA_armed_forces_1 = {	
+			picture = usa_department_of_defense
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				max_command_power = 30	
+				command_power_gain_mult = 0.1
+				experience_gain_factor = 0.1
+			}
+		}
 		TNA_teu = {
 
 			removal_cost = -1

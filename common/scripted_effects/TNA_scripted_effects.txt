@@ -522,7 +522,7 @@ TNA_complete_same_focuses = {
 	###
 	if = {
 		limit = { has_country_flag = USA_war_department }
-		complete_national_focus = TNA_war_department
+		complete_national_focus = TNA_armed_forces
 		clr_country_flag = USA_war_department
 	}
 	if = {
@@ -568,7 +568,7 @@ TNA_complete_same_focuses = {
 	}
 	if = {
 		limit = { has_country_flag = USA_department_of_defense }
-		complete_national_focus = TNA_department_of_defense
+		complete_national_focus = TNA_armed_forces_1
 		clr_country_flag = USA_department_of_defense
 	}
 	###

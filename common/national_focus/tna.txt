@@ -2471,7 +2471,7 @@ focus = {
 ##### WAR DEPARTMENT #####
 	
 	focus = {
-		id = TNA_war_department
+		id = TNA_armed_forces
 		icon = GFX_focus_usa_recruit_the_free_corps
 		x = 19
 		y = 6
@@ -2491,7 +2491,7 @@ focus = {
 		}
 
 		completion_reward = {
-			add_ideas = USA_war_department
+			add_ideas = TNA_armed_forces
 		}
 	}
 	focus = {
@@ -2499,8 +2499,8 @@ focus = {
 		icon = GFX_focus_generic_military_mission
 		x = -5
 		y = 1
-		prerequisite = { focus = TNA_war_department }
-		relative_position_id = TNA_war_department
+		prerequisite = { focus = TNA_armed_forces }
+		relative_position_id = TNA_armed_forces
 		cost = 10
 
 		ai_will_do = {
@@ -2852,9 +2852,9 @@ focus = {
 	focus = {
 		id = TNA_total_conscription
 		icon = GFX_goal_total_conscription
-		prerequisite = { focus = TNA_war_department }
+		prerequisite = { focus = TNA_armed_forces }
 		prerequisite = { focus = TNA_adopt_joule }
-		relative_position_id = TNA_war_department
+		relative_position_id = TNA_armed_forces
 		x = -8
 		y = 1
 		cost = 10
@@ -3070,8 +3070,8 @@ focus = {
 		icon = GFX_focus_usa_build_the_pentagon
 		x = -1
 		y = 1
-		prerequisite = { focus = TNA_war_department }
-		relative_position_id = TNA_war_department
+		prerequisite = { focus = TNA_armed_forces }
+		relative_position_id = TNA_armed_forces
 		cost = 10
 
 		ai_will_do = {
@@ -3091,12 +3091,12 @@ focus = {
 		}
 	}
 	focus = {
-		id = TNA_department_of_defense
+		id = TNA_armed_forces_1
 		icon = GFX_goal_generic_army_doctrines
 		x = -1
 		y = 2
 		prerequisite = { focus = TNA_build_the_pentagon }
-		relative_position_id = TNA_war_department
+		relative_position_id = TNA_armed_forces
 		cost = 10
 
 		ai_will_do = {
@@ -3113,8 +3113,8 @@ focus = {
 
 		completion_reward = {
 			swap_ideas = {
-				remove_idea = USA_war_department
-				add_idea = USA_department_of_defense
+				remove_idea = TNA_armed_forces
+				add_idea = TNA_armed_forces_1
 			}
 			add_ideas = USA_militia_organization_act
 		}
@@ -3137,8 +3137,8 @@ focus = {
 		#ai_will_do = {
 		#	factor = 1
 		#}
-		prerequisite = { focus = TNA_war_department }
-		relative_position_id = TNA_war_department
+		prerequisite = { focus = TNA_armed_forces }
+		relative_position_id = TNA_armed_forces
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 	
@@ -3416,8 +3416,8 @@ focus = {
 		icon = GFX_focus_generic_navy_battleship2
 		x = 8
 		y = 1
-		prerequisite = { focus = TNA_war_department }
-		relative_position_id = TNA_war_department
+		prerequisite = { focus = TNA_armed_forces }
+		relative_position_id = TNA_armed_forces
 		cost = 10
 
 		ai_will_do = {
