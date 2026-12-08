@@ -903,8 +903,10 @@ USA_war_plans = {
 			has_war_with = MEX
 		}
 		visible = {
-			has_completed_focus = USA_war_plan_green
-			has_completed_focus = TNA_war_plan_green
+			OR = {
+				has_completed_focus = USA_war_plan_green
+				has_completed_focus = TNA_war_plan_green
+			}
 		}
 		ai_will_do = {
 			factor = 1
@@ -926,8 +928,10 @@ USA_war_plans = {
 			has_war_with = ENG
 		}
 		visible = {
-			has_completed_focus = USA_war_plan_red
-			has_completed_focus = TNA_war_plan_red
+			OR = {
+				has_completed_focus = USA_war_plan_red
+				has_completed_focus = TNA_war_plan_red
+			}
 		}
 		ai_will_do = {
 			factor = 1
@@ -949,8 +953,10 @@ USA_war_plans = {
 			has_war_with = ITA
 		}
 		visible = {
-			has_completed_focus = USA_war_plan_silver
-			has_completed_focus = TNA_war_plan_silver
+			OR = {
+				has_completed_focus = USA_war_plan_silver
+				has_completed_focus = TNA_war_plan_silver
+			}
 		}
 		ai_will_do = {
 			factor = 1
@@ -969,8 +975,10 @@ USA_war_plans = {
 			has_war_with = RAJ
 		}
 		visible = {
-			has_completed_focus = USA_war_plan_ruby
-			has_completed_focus = TNA_war_plan_ruby
+			OR = {
+				has_completed_focus = USA_war_plan_ruby
+				has_completed_focus = TNA_war_plan_ruby
+			}
 		}
 		ai_will_do = {
 			factor = 1
@@ -990,8 +998,10 @@ USA_war_plans = {
 			has_war_with = NZL
 		}
 		visible = {
-			has_completed_focus = USA_war_plan_scarlet_garnet
-			has_completed_focus = TNA_war_plan_scarlet_garnet
+			OR = {
+				has_completed_focus = USA_war_plan_scarlet_garnet
+				has_completed_focus = TNA_war_plan_scarlet_garnet
+			}
 		}
 		ai_will_do = {
 			factor = 1
@@ -1015,7 +1025,10 @@ USA_war_plans = {
 			has_war_with = JAP
 		}
 		visible = {
-			has_completed_focus = USA_war_plan_orange
+			OR = {
+				has_completed_focus = USA_war_plan_orange
+				has_completed_focus = TNA_war_plan_orange
+			}
 		}
 		ai_will_do = {
 			factor = 1
@@ -1057,7 +1070,10 @@ USA_war_plans = {
 			}
 		}
 		visible = {
-			has_completed_focus = USA_war_plan_yellow
+			OR = {
+				has_completed_focus = USA_war_plan_yellow
+				has_completed_focus = TNA_war_plan_yellow
+			}
 		}
 		ai_will_do = {
 			factor = 1
@@ -1106,8 +1122,10 @@ USA_war_plans = {
 			has_war_with = CAN
 		}
 		visible = {
-			has_completed_focus = USA_war_plan_crimson
-			has_completed_focus = TNA_war_plan_crimson
+			OR = {
+				has_completed_focus = USA_war_plan_crimson
+				has_completed_focus = TNA_war_plan_crimson
+			}
 		}
 		ai_will_do = {
 			factor = 1
@@ -1136,8 +1154,10 @@ USA_war_plans = {
 			}
 		}
 		visible = {
-			has_completed_focus = USA_war_plan_gray
-			has_completed_focus = TNA_war_plan_gray
+			OR = {
+				has_completed_focus = USA_war_plan_gray
+				has_completed_focus = TNA_war_plan_gray
+			}
 		}
 		ai_will_do = {
 			factor = 1
@@ -1156,8 +1176,10 @@ USA_war_plans = {
 			has_war_with = FRA
 		}
 		visible = {
-			has_completed_focus = USA_war_plan_gold
-			has_completed_focus = TNA_war_plan_gold
+			OR = {
+				has_completed_focus = USA_war_plan_gold
+				has_completed_focus = TNA_war_plan_gold
+			}
 		}
 		ai_will_do = {
 			factor = 1
@@ -1176,8 +1198,10 @@ USA_war_plans = {
 			has_war_with = GER
 		}
 		visible = {
-			has_completed_focus = USA_war_plan_black
-			has_completed_focus = TNA_war_plan_black
+			OR = {
+				has_completed_focus = USA_war_plan_black
+				has_completed_focus = TNA_war_plan_black
+			}
 		}
 		ai_will_do = {
 			factor = 1
@@ -1196,8 +1220,10 @@ USA_war_plans = {
 			has_war_with = SOV
 		}
 		visible = {
-			has_completed_focus = USA_war_plan_white
-			has_completed_focus = TNA_war_plan_white
+			OR = {
+				has_completed_focus = USA_war_plan_white
+				has_completed_focus = TNA_war_plan_white
+			}
 		}
 		ai_will_do = {
 			factor = 1
