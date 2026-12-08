@@ -1690,7 +1690,7 @@ country_event = {
 		ENG = { annex_country = { target = ROOT  transfer_troops = yes } }
 		
 		ROOT = {
-			every_unit_leader = {
+			every_character = {
 				set_nationality = ENG
 			}
 		}
