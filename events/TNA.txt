@@ -27,6 +27,7 @@ country_event = {
 		date > 1936.1.1
 		not = {
 			has_government = neutrality
+			has_global_flag = TNA_civil_war_fired
 		}
 	}
 	
@@ -1239,7 +1240,7 @@ country_event = {
 		random_list = {
 			25 = { country_event = { id = tna_civil_war.10 days = 5 random_days = 6 } } #armory raided
 			10 = { country_event = { id = tna_civil_war.11 days = 5 random_days = 6 } } #state refuses to transfer funds
-			35 = { country_event = { id = tna_civil_war.13 days = 5 random_days = 6 } } #governor mobilizes national guard
+			45 = { country_event = { id = tna_civil_war.13 days = 5 random_days = 6 } } #governor mobilizes national guard
 			20 = { country_event = { id = tna_civil_war.14 days = 5 random_days = 6 } } #soldiers desert
 		}
 	}
@@ -1348,6 +1349,7 @@ unit_leader_event = {
 				}
 			}
 		}
+		add_to_variable = { var = usa_democrat_funds value = 1}
 	}
 }
 #
@@ -1365,7 +1367,7 @@ country_event = {
 			random_owned_state = {
 				limit = {
 					is_core_of = ROOT
-					OR = { is_rebellion_tna_state = yes is_rebellion_tna_state_2 = yes }
+					OR = { is_rebellion_tna_state = yes } # is_rebellion_tna_state_2 = yes
 					not = { has_state_flag = ng_mobilized }
 				}
 				set_state_flag = ng_mobilized
@@ -1525,7 +1527,6 @@ country_event = {
 				size = 0
 				capital = 371
 				states = { 371 372 370 367 365 366 364 }
-				keep_unit_leaders = { 57 }
 				keep_all_characters = yes
 
 				add_war_support = 100
@@ -1534,10 +1535,26 @@ country_event = {
 				USA_great_depression_level_down = yes
 				load_focus_tree = usa_focus
 				load_oob = USA_Civil_War
+				set_war_support = 0.7
 				add_political_power = 600
 				add_ideas = { 
 					home_of_the_free
+					limited_conscription
 					partial_economic_mobilisation
+				}
+				add_manpower = USA.usa_democrat_recruits
+				add_offsite_building = { type = industrial_complex level = USA.usa_democrat_funds }
+				add_equipment_to_stockpile = {
+					type = infantry_equipment	amount = 27500
+				}
+				add_equipment_to_stockpile = {
+					type = support_equipment	amount = 750
+				}
+				add_equipment_to_stockpile = {
+					type = artillery_equipment	amount = 250
+				}
+				add_equipment_to_stockpile = {
+					type = infantry_equipment	amount = USA.usa_democrat_arms_stockpile
 				}
 
 				create_corps_commander = {
@@ -1550,6 +1567,14 @@ country_event = {
 					defense_skill = 9
 					planning_skill = 4
 					logistics_skill = 2
+				}
+				every_controlled_state = {
+					limit = {
+						has_state_flag = ng_mobilized
+					}
+					create_unit = {
+						division = "name = \"National Guard\" division_template = \"National Guard\" start_experience_factor = 0.7" owner = event_target:usa_democratic
+					}
 				}
 			}
 			

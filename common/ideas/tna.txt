@@ -380,7 +380,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = GFX_idea_chi_wargaming_division
+			picture = chi_wargaming_division
 			
 			modifier = {
 				consumer_goods_factor = 0.05

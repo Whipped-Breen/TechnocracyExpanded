@@ -68,6 +68,7 @@ TNA_technocracy_in_canada = {
 	scripted_gui = TNA_canada_scripted_decision_ui
 	allowed = {
 		original_tag = USA
+		has_government = neutrality
 	}
 	visible = {
 		OR = {
