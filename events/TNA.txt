@@ -1526,7 +1526,7 @@ country_event = {
 				capital = 371
 				states = { 371 372 370 367 365 366 364 }
 				keep_unit_leaders = { 57 }
-				keep_political_leader = yes
+				keep_all_characters = yes
 
 				add_war_support = 100
 				save_event_target_as = usa_democratic
