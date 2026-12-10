@@ -160,15 +160,15 @@ country_event = {
 		ai_chance = {
 			base = 0
 			modifier = {
-				add = 1
+				add = 0.8
 				has_government = democratic
 			}
 			modifier = {
-				add = 0.7
+				add = 1
 				has_government = communism
 			}
 			modifier = {
-				add = 0.6
+				add = 0.5
 				has_government = neutrality
 			}
 		}
@@ -185,14 +185,14 @@ country_event = {
 			base = 0
 			modifier = {
 				add = 0.3
-				has_government = communism
+				has_government = democratic
 			}
 			modifier = {
 				add = 1
 				has_government = fascism
 			}
 			modifier = {
-				add = 0.4
+				add = 0.5
 				has_government = neutrality
 			}
 		}
