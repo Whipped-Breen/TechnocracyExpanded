@@ -715,3 +715,15 @@ TNA_mexican_rubber = {
 		}
 	}
 }
+TNA_set_latin_ai_weights = {
+	# Option A (oppress / accept)
+	set_variable = { TNA_opp_dem = 0.8 }
+	set_variable = { TNA_opp_com = 1 }
+	set_variable = { TNA_opp_neu = 0.5 }
+	set_variable = { TNA_opp_fas = 0 }
+	# option B (refuse)
+	set_variable = { TNA_ref_dem = { value = 1 subtract = TNA_opp_dem } }
+	set_variable = { TNA_ref_com = { value = 1 subtract = TNA_opp_com } }
+	set_variable = { TNA_ref_neu = { value = 1 subtract = TNA_opp_neu } }
+	set_variable = { TNA_ref_fas = { value = 1 subtract = TNA_opp_fas } }
+}

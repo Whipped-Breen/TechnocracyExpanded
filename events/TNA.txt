@@ -156,20 +156,26 @@ country_event = {
 	
 	is_triggered_only = yes
 	
+	immediate = { TNA_set_latin_ai_weights = yes }
+	
 	option = {
 		name = tna.6.a
 		ai_chance = {
 			base = 0
 			modifier = {
-				add = 0.8
+				add = var:TNA_opp_dem
 				has_government = democratic
 			}
 			modifier = {
-				add = 1
+				add = var:TNA_opp_com
 				has_government = communism
 			}
 			modifier = {
-				add = 0.5
+				add = var:TNA_opp_fas
+				has_government = fascism
+			}
+			modifier = {
+				add = var:TNA_opp_neu
 				has_government = neutrality
 			}
 		}
@@ -185,15 +191,19 @@ country_event = {
 		ai_chance = {
 			base = 0
 			modifier = {
-				add = 0.3
+				add = var:TNA_ref_dem
 				has_government = democratic
 			}
 			modifier = {
-				add = 1
+				add = var:TNA_ref_com
+				has_government = communism
+			}
+			modifier = {
+				add = var:TNA_ref_fas
 				has_government = fascism
 			}
 			modifier = {
-				add = 0.5
+				add = var:TNA_ref_neu
 				has_government = neutrality
 			}
 		}
@@ -208,23 +218,30 @@ country_event = {
 	
 	is_triggered_only = yes
 	
+	immediate = { TNA_set_latin_ai_weights = yes }
+	
 	option = {
 		name = tna.7.a
 		ai_chance = {
 			base = 0
 			modifier = {
 				add = 1
-				OR = {
-					has_government = democratic
-					has_country_leader = { ruling_only = yes name = "Lázaro Cárdenas" }
-				}
+				has_country_leader = { ruling_only = yes character = MEX_lazaro_cardenas }
 			}
 			modifier = {
-				add = 0.7
+				add = var:TNA_opp_dem
+				has_government = democratic
+			}
+			modifier = {
+				add = var:TNA_opp_com
 				has_government = communism
 			}
 			modifier = {
-				add = 0.6
+				add = var:TNA_opp_fas
+				has_government = fascism
+			}
+			modifier = {
+				add = var:TNA_opp_neu
 				has_government = neutrality
 			}
 		}
@@ -234,7 +251,6 @@ country_event = {
 			ruling_party = neutrality
 			elections_allowed = no
 		}
-		USA = { set_autonomy = { target = ROOT autonomy_state = autonomy_tech_puppet freedom_level = 0.5 } }
 		set_party_name = { ideology = neutrality long_name = MEX_technocrat_party name = MEX_technocrat_party }
 		add_country_leader_role = {
 			character = MEX_lazaro_cardenas
@@ -245,8 +261,11 @@ country_event = {
 			promote_leader = yes
 		}
 		TNA_join_research_north_american_technate = yes
+		FROM = {
+			country_event = tna.701 
+			set_autonomy = { target = ROOT autonomy_state = autonomy_tech_puppet freedom_level = 0.1 }
+		}
 		hidden_effect = {
-			FROM = { country_event = tna.701 }
 			country_event = { id = tna_cleanup.2 days = 1 }
 			remove_ideas = MEX_womens_suffrage 
 			remove_ideas = MEX_ejido_worker_militias
@@ -260,17 +279,20 @@ country_event = {
 		ai_chance = {
 			base = 0
 			modifier = {
-				add = 0.3
+				add = var:TNA_ref_dem
+				has_government = democratic
+			}
+			modifier = {
+				add = var:TNA_ref_com
 				has_government = communism
 			}
 			modifier = {
-				add = 1
+				add = var:TNA_ref_fas
 				has_government = fascism
 			}
 			modifier = {
-				add = 0.4
+				add = var:TNA_ref_neu
 				has_government = neutrality
-				NOT = { has_country_leader = { ruling_only = yes name = "Lázaro Cárdenas" } }
 			}
 		}
 		set_global_flag = mexico_refused
@@ -281,7 +303,7 @@ country_event = {
 	id = tna.701
 	title = tna.701.t
 	desc = tna.701.desc
-	picture = GFX_report_event_generic_sign_treaty3
+	picture = GFX_report_event_ARG_coup_detat
 	
 	is_triggered_only = yes
 	
