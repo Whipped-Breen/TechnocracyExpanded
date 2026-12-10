@@ -1687,13 +1687,24 @@ country_event = {
 		ai_chance = {
 			base = 1
 		}
-		ENG = { annex_country = { target = ROOT  transfer_troops = yes } }
-		
-		ROOT = {
-			every_character = {
-				set_nationality = ENG
+		if = {
+			limit = {
+				has_dlc = "Gotterdammerung"
+				has_subject = COG
+			}
+			ENG = {
+				set_autonomy = {
+					target = COG
+					autonomous_state = autonomy_colony
+					end_wars = no
+					end_civil_wars = no
+			    }
 			}
 		}
+
+		ENG = { annex_country = { target = ROOT  transfer_troops = yes } }
+		
+		every_character = {set_nationality = ENG}
 	}
 }
 
