@@ -326,10 +326,6 @@ country_event = {
 			set_country_flag = technate
 			set_cosmetic_tag = TNA_president_scott
 		}
-		if = {
-			limit = { is_debug = yes }
-			add_popularity = { ideology = neutrality popularity = 0.51 }
-		}
 	}
 }
 

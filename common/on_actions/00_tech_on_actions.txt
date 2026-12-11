@@ -25,7 +25,8 @@ on_actions = {
 							original_tag = SAF
 						}
 					}
-					USA = {
+					FROM = {
+						original_tag = USA
 						has_focus_tree = tna_focus
 					}
 				}
@@ -55,7 +56,6 @@ on_actions = {
 	
 	#used when puppeting through the occupied territories menu during peace time (or when releasing from non-core but owned territory, f.e. Britain releasing Egypt)
 	#ROOT = nation being released, FROM = overlord
-	
 	on_release_as_puppet = {
 		effect = {
 			if = {
@@ -70,7 +70,6 @@ on_actions = {
 		}
 	}
 
-
 	on_civil_war_end = {
 		effect = {
 			if = {
@@ -84,6 +83,25 @@ on_actions = {
 			#	set_autonomy = { target = AST autonomous_state = autonomy_satellite }
 			#	set_autonomy = { target = NZL autonomous_state = autonomy_satellite }
 				set_autonomy = { target = MAL autonomous_state = autonomy_reichskommissariat }
+				set_autonomy = { target = PAL autonomous_state = autonomy_reichskommissariat }
+				set_autonomy = { target = KUW autonomous_state = autonomy_reichskommissariat }
+				set_autonomy = { target = JOR autonomous_state = autonomy_reichskommissariat }
+			}
+		}
+	}
+	
+	#ROOT is subject FROM is previous overlord
+	on_subject_free = {
+		effect = {
+			if = {
+				limit = {
+					AND = {
+						original_tag = PHI
+						has_cosmetic_tag = TAS_philippines
+					}
+				}
+				drop_cosmetic_tag = yes
+				set_cosmetic_tag = TAS_philippines
 			}
 		}
 	}

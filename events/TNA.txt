@@ -743,12 +743,7 @@ country_event = {
 		every_state = {
 			limit = {
 				is_TOC_state = yes
-				NOT = {
-					state = 669 # Dutch New Guinea
-					state = 523 # New Guinea
-					state = 737 # New Britain
-					state = 712 # Cocos Islands
-				}
+				NOT = { is_core_of = WPG }
 			}
 			add_core_of = ROOT
 		}
@@ -762,18 +757,14 @@ country_event = {
 		hidden_effect = {
 			every_owned_state = {
 				limit = {
-					OR = {
-						state = 669 # Dutch New Guinea
-						state = 523 # New Guinea
-						state = 737 # New Britain
-					}
+					is_core_of = WPG
 				}
-				add_compliance = 35
+				add_compliance = 70
 				add_dynamic_modifier = { modifier = self_governing_district }
 			}
 		}
 		set_country_flag = technate
-		USA = { set_autonomy = { target = ROOT autonomy_state = autonomy_tech_partner } }
+		USA = { set_autonomy = { target = ROOT autonomy_state = autonomy_tech_partner freedom_level = 0.1 } }
 	}
 	option = {
 		name = tna.15.b
@@ -808,13 +799,13 @@ country_event = {
 				}
 			}
 			AST = { annex_country = { target = PREV  transfer_troops = yes } }
-			every_unit_leader = { set_nationality = AST }
+			every_character = { set_nationality = AST }
 		}
 		else = {
 			set_country_flag = TNA_accepted_pacific
 			effect_tooltip = {
 				AST = { annex_country = { target = PREV  transfer_troops = yes } }
-				every_unit_leader = { set_nationality = AST }
+				every_character = { set_nationality = AST }
 			}
 		}
 	}
@@ -868,9 +859,7 @@ country_event = {
 			}
 			if = {
 				limit = {
-					AST = {
-						has_cosmetic_tag = TOC_australia_technate
-					}
+					AST = { has_cosmetic_tag = TOC_australia_technate }
 				}
 				AST = { transfer_state = PREV }
 			}
@@ -1695,6 +1684,7 @@ country_event = {
 		}
 		set_cosmetic_tag = TEU_european_technate
 		set_country_flag = technate
+		set_global_flag = TEU_formed_european_technate_flag
 		
 		every_state = {
 			limit = {

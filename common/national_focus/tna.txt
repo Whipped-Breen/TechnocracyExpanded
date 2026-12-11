@@ -148,7 +148,9 @@ focus_tree = {
 			set_politics = { ruling_party = neutrality elections_allowed = no }
 			add_country_leader_trait = dislikes_germany
 
-			custom_effect_tooltip = civil_war	
+			custom_effect_tooltip = civil_war
+
+			mark_focus_tree_layout_dirty = yes
 			
 			country_event = tna_civil_war.2
 		}
@@ -202,7 +204,7 @@ focus_tree = {
 		relative_position_id = TNA_education_reform
 		x = -1
 		y = 2
-		cost = 3
+		cost = 2
 		
 		available = {
 			PHI = { is_subject_of = USA }
@@ -235,7 +237,7 @@ focus_tree = {
 		relative_position_id = TNA_education_reform
 		x = -1
 		y = 3
-		cost = 3
+		cost = 2
 		
 		available = {
 			JAP = { is_subject_of = USA }
@@ -553,7 +555,7 @@ focus_tree = {
 		relative_position_id = TNA_energy_accounting
 		x = 4
 		y = 1
-		cost = 10
+		cost = 5
 		search_filters = {FOCUS_FILTER_INDUSTRY}
 		
 		ai_will_do = {
@@ -739,9 +741,31 @@ focus_tree = {
 		completion_reward = {
 			USA_depression_clear_all = yes
 
-			if = {
-				limit = { CAN = { is_subject_of = ROOT has_idea = CAN_great_depression_2 } }
-				CAN = { remove_ideas = CAN_great_depression_2 }
+			CAN = {
+				if = {
+					limit = { is_subject_of = ROOT has_idea = CAN_great_depression_2 }
+					remove_ideas = CAN_great_depression_2
+				}
+			}
+			PHI = {
+				if = {
+					limit = { 
+						OR = { is_subject_of = ROOT USA = { has_completed_focus = TNA_teknolohiya } }
+					}
+					if = {
+						limit = { has_dynamic_modifier = PHI_the_great_depression_dynamic_modifier }
+						remove_dynamic_modifier = { modifier = PHI_the_great_depression_dynamic_modifier }
+						add_dynamic_modifier = { modifier = PHI_economic_growth_dynamic_modifier  }
+					} else_if = {
+						limit = { has_dynamic_modifier = PHI_shaken_economy_dynamic_modifier }
+						remove_dynamic_modifier = { modifier = PHI_shaken_economy_dynamic_modifier }
+						add_dynamic_modifier = { modifier = PHI_economic_growth_dynamic_modifier  }
+					} else_if = {
+						limit = { has_dynamic_modifier = PHI_recovering_economy_dynamic_modifier  }
+						remove_dynamic_modifier = { modifier = PHI_recovering_economy_dynamic_modifier  }
+						add_dynamic_modifier = { modifier = PHI_economic_growth_dynamic_modifier  }
+					}
+				}
 			}
 		}
 	}
@@ -1238,7 +1262,7 @@ focus_tree = {
 		relative_position_id = TNA_scott_doctrine
 		x = 0
 		y = 1
-		cost = 10
+		cost = 5
 		
 		completion_reward = {
 			add_to_array = { TNA_canadian_provinces = 470 }# Alberta
@@ -1411,7 +1435,13 @@ focus_tree = {
 		available = {
 			strength_ratio = { tag = DEN ratio > 2 }
 			DEN = { 
-				has_capitulated = yes
+				OR = {
+					has_capitulated = yes
+					AND = {
+						has_dlc = "Arms Against Tyranny"
+						has_country_flag = DEN_has_occupation_flag
+					}
+				}
 				any_owned_state = {
 					OR = {
 						is_on_continent = north_america
@@ -1571,6 +1601,8 @@ focus_tree = {
 				set_variable = { var = continental_support_medium value = 30 }
 				set_variable = { var = continental_support_large value = 60 }
 				TNA_recalc_administration_icon_frames = yes
+				
+				mark_focus_tree_layout_dirty = yes
 
 				news_event = { id = tech_news.002 days = 1 }
 			}
@@ -1640,7 +1672,14 @@ focus_tree = {
 		}
 		
 		available = {
-			GER = { exists = no }
+			GER = { 
+				OR = {
+					exists = no
+					has_government = democratic
+					is_ally_with = ROOT
+					has_cosmetic_tag = WGR
+				}
+			}
 			ENG = { 
 				NOT = { has_government = fascism }
 				fascism > 0.29
@@ -1991,7 +2030,7 @@ focus = {
 		cost = 5
 
 		available = {
-			threat > 0.99
+			threat > 0.25
 		}
 		
 		bypass = {
