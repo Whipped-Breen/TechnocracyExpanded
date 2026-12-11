@@ -1303,7 +1303,7 @@ TNA_europe_category = {
 						original_tag = WGR
 					}
 				}
-				PREV = { add_ideas = TNA_teu }
+				add_ideas = TNA_teu
 			}
 		}
 	}
@@ -1465,6 +1465,7 @@ TNA_europe_category = {
 						original_tag = LUX
 						original_tag = WGR
 						original_tag = ITA
+						original_tag = ENG
 						has_idea = TNA_teu
 						has_cosmetic_tag = WGR
 					}
@@ -1519,12 +1520,13 @@ TNA_europe_category = {
 			BEL = { has_idea = TNA_teu }
 			LUX = { has_idea = TNA_teu }
 			any_country_of = {
+				exists = yes
 				target = { WGR GER }
 				has_idea = TNA_teu
 			}
 			ITA = { has_idea = TNA_teu }
 			
-			ENG = { has_political_power > 99 }
+			ENG = { has_political_power > 24 }
 		}
 		visible = {
 			has_completed_focus = TNA_technate_of_europe
@@ -1548,7 +1550,6 @@ TNA_europe_category = {
 			ENG = { country_event = teu.1 }
 			every_country = {
 				limit = {
-					capital_scope = { is_on_continent = europe }
 					has_idea = TNA_teu
 					NOT = { original_tag = ENG }
 				}
