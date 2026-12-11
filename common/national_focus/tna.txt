@@ -221,10 +221,7 @@ focus_tree = {
 					set_cosmetic_tag = TAS_philippines
 					add_stability = -0.1
 					add_popularity = { ideology = neutrality popularity = 0.5 }
-					set_politics = {
-						ruling_party = neutrality
-						elections_allowed = no
-					}
+					set_politics = { ruling_party = neutrality elections_allowed = no }
 				}
 				set_autonomy = { target = PHI autonomy_state = autonomy_tech_puppet } 
 			}
