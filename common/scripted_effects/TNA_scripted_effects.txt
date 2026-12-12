@@ -211,6 +211,7 @@ TNA_civil_war_create_divisions = {
 }
 
 TNA_save_same_focuses = {
+	### WAR PLANS
 	if = {
 		limit = { has_completed_focus = USA_war_plans_division }
 		set_country_flag = USA_war_plans_division
@@ -228,10 +229,7 @@ TNA_save_same_focuses = {
 		limit = { has_completed_focus = USA_war_plan_crimson }
 		set_country_flag = USA_war_plan_crimson
 	}
-	if = {
-		limit = { has_completed_focus = USA_reinforce_monroe_doctrine }
-		set_country_flag = USA_reinforce_monroe_doctrine
-	}
+	#USA_reinforce_monroe_doctrine is not saved: the TNA focus tree has no counterpart for it
 	if = {
 		limit = { has_completed_focus = USA_war_plan_gray }
 		set_country_flag = USA_war_plan_gray
@@ -290,24 +288,7 @@ TNA_save_same_focuses = {
 		limit = { has_completed_focus = USA_defense_of_the_pacific }
 		set_country_flag = USA_defense_of_the_pacific
 	}
-	###
-	if = {
-		limit = { has_completed_focus = USA_intervention_in_asia }
-		set_country_flag = USA_intervention_in_asia
-	}
-	if = {
-		limit = { has_completed_focus = USA_war_plan_orange }
-		set_country_flag = USA_war_plan_orange
-	}
-	if = {
-		limit = { has_completed_focus = USA_war_plan_yellow }
-		set_country_flag = USA_war_plan_yellow
-	}
-	if = {
-		limit = { has_completed_focus = USA_defense_of_the_pacific }
-		set_country_flag = USA_defense_of_the_pacific
-	}
-	###
+	### WAR DEPARTMENT
 	if = {
 		limit = { has_completed_focus = USA_war_department }
 		set_country_flag = USA_war_department
@@ -339,6 +320,27 @@ TNA_save_same_focuses = {
 	if = {
 		limit = { has_completed_focus = USA_tank_experiments }
 		set_country_flag = USA_tank_experiments
+	}
+	###
+	if = {
+		limit = { has_completed_focus = USA_main_battle_tanks }
+		set_country_flag = USA_main_battle_tanks
+	}
+	if = {
+		limit = { has_completed_focus = USA_tank_destroyer_doctrine }
+		set_country_flag = USA_tank_destroyer_doctrine
+	}
+	if = {
+		limit = { has_completed_focus = USA_armored_infantry }
+		set_country_flag = USA_armored_infantry
+	}
+	if = {
+		limit = { has_completed_focus = USA_womens_armed_service_integration_act }
+		set_country_flag = USA_womens_armed_service_integration_act
+	}
+	if = {
+		limit = { has_completed_focus = USA_desegregate_the_armed_forces }
+		set_country_flag = USA_desegregate_the_armed_forces
 	}
 	###
 	if = {
@@ -377,6 +379,23 @@ TNA_save_same_focuses = {
 	if = {
 		limit = { has_completed_focus = USA_escort_fighters }
 		set_country_flag = USA_escort_fighters
+	}
+	###
+	if = {
+		limit = { has_completed_focus = USA_bureau_of_aeronautics }
+		set_country_flag = USA_bureau_of_aeronautics
+	}
+	if = {
+		limit = { has_completed_focus = USA_us_army_airforce }
+		set_country_flag = USA_us_army_airforce
+	}
+	if = {
+		limit = { has_completed_focus = USA_us_air_force }
+		set_country_flag = USA_us_air_force
+	}
+	if = {
+		limit = { has_completed_focus = USA_manhattan_project }
+		set_country_flag = USA_manhattan_project
 	}
 	###
 	if = {
@@ -419,8 +438,33 @@ TNA_save_same_focuses = {
 		limit = { has_completed_focus = USA_expand_the_USMC }
 		set_country_flag = USA_expand_the_USMC
 	}
+	if = {
+		limit = { has_completed_focus = USA_convoy_tactics }
+		set_country_flag = USA_convoy_tactics
+	}
+	if = {
+		limit = { has_completed_focus = USA_unrestricted_submarine_warfare }
+		set_country_flag = USA_unrestricted_submarine_warfare
+	}
+	if = {
+		limit = { has_completed_focus = USA_amphibious_operations }
+		set_country_flag = USA_amphibious_operations
+	}
+	if = {
+		limit = { has_completed_focus = USA_advanced_mahanian_doctrine }
+		set_country_flag = USA_advanced_mahanian_doctrine
+	}
+	if = {
+		limit = { has_completed_focus = USA_advanced_basing }
+		set_country_flag = USA_advanced_basing
+	}
+	if = {
+		limit = { has_completed_focus = USA_naval_radar }
+		set_country_flag = USA_naval_radar
+	}
 }
 TNA_complete_same_focuses = {
+	### WAR PLANS
 	if = {
 		limit = { has_country_flag = USA_war_plans_division }
 		complete_national_focus = TNA_war_plans_division
@@ -442,11 +486,7 @@ TNA_complete_same_focuses = {
 		complete_national_focus = TNA_war_plan_crimson
 		clr_country_flag = USA_war_plan_crimson
 	}
-#	if = {
-#		limit = { has_country_flag = USA_reinforce_monroe_doctrine }
-#		complete_national_focus = TNA_reinforce_monroe_doctrine
-#		clr_country_flag = USA_reinforce_monroe_doctrine
-#	}
+	#USA_reinforce_monroe_doctrine is not completed: the TNA focus tree has no counterpart for it
 	if = {
 		limit = { has_country_flag = USA_war_plan_gray }
 		complete_national_focus = TNA_war_plan_gray
@@ -516,14 +556,15 @@ TNA_complete_same_focuses = {
 	}
 	if = {
 		limit = { has_country_flag = USA_defense_of_the_pacific }
-		unlock_national_focus = TNA_defense_of_the_pacific
+		complete_national_focus = TNA_defense_of_the_pacific
 		clr_country_flag = USA_defense_of_the_pacific
 	}
-	###
+	### WAR DEPARTMENT
 	if = {
 		limit = { has_country_flag = USA_war_department }
 		complete_national_focus = TNA_armed_forces
 		clr_country_flag = USA_war_department
+		remove_ideas = USA_war_department
 	}
 	if = {
 		limit = { has_country_flag = USA_selective_training_act }
@@ -562,6 +603,32 @@ TNA_complete_same_focuses = {
 	}
 	###
 	if = {
+		limit = { has_country_flag = USA_main_battle_tanks }
+		complete_national_focus = TNA_main_battle_tanks
+		clr_country_flag = USA_main_battle_tanks
+	}
+	if = {
+		limit = { has_country_flag = USA_tank_destroyer_doctrine }
+		complete_national_focus = TNA_tank_destroyer_doctrine
+		clr_country_flag = USA_tank_destroyer_doctrine
+	}
+	if = {
+		limit = { has_country_flag = USA_armored_infantry }
+		complete_national_focus = TNA_armored_infantry
+		clr_country_flag = USA_armored_infantry
+	}
+	if = {
+		limit = { has_country_flag = USA_womens_armed_service_integration_act }
+		complete_national_focus = TNA_womens_armed_service_integration_act
+		clr_country_flag = USA_womens_armed_service_integration_act
+	}
+	if = {
+		limit = { has_country_flag = USA_desegregate_the_armed_forces }
+		complete_national_focus = TNA_desegregate_the_armed_forces
+		clr_country_flag = USA_desegregate_the_armed_forces
+	}
+	###
+	if = {
 		limit = { has_country_flag = USA_build_the_pentagon }
 		complete_national_focus = TNA_build_the_pentagon
 		clr_country_flag = USA_build_the_pentagon
@@ -570,6 +637,7 @@ TNA_complete_same_focuses = {
 		limit = { has_country_flag = USA_department_of_defense }
 		complete_national_focus = TNA_armed_forces_1
 		clr_country_flag = USA_department_of_defense
+		remove_ideas = USA_department_of_defense
 	}
 	###
 	if = {
@@ -606,6 +674,22 @@ TNA_complete_same_focuses = {
 		limit = { has_country_flag = USA_escort_fighters }
 		complete_national_focus = TNA_escort_fighters
 		clr_country_flag = USA_escort_fighters
+	}
+	###
+	if = {
+		limit = { has_country_flag = USA_bureau_of_aeronautics }
+		complete_national_focus = TNA_bureau_of_aeronautics
+		clr_country_flag = USA_bureau_of_aeronautics
+	}
+	if = {
+		limit = { has_country_flag = USA_us_army_airforce }
+		complete_national_focus = TNA_us_army_airforce
+		clr_country_flag = USA_us_army_airforce
+	}
+	if = {
+		limit = { has_country_flag = USA_us_air_force }
+		complete_national_focus = TNA_us_air_force
+		clr_country_flag = USA_us_air_force
 	}
 	###
 	if = {
@@ -657,6 +741,36 @@ TNA_complete_same_focuses = {
 		limit = { has_country_flag = USA_expand_the_USMC }
 		complete_national_focus = TNA_expand_the_USMC
 		clr_country_flag = USA_expand_the_USMC
+	}
+	if = {
+		limit = { has_country_flag = USA_convoy_tactics }
+		complete_national_focus = TNA_convoy_tactics
+		clr_country_flag = USA_convoy_tactics
+	}
+	if = {
+		limit = { has_country_flag = USA_unrestricted_submarine_warfare }
+		complete_national_focus = TNA_unrestricted_submarine_warfare
+		clr_country_flag = USA_unrestricted_submarine_warfare
+	}
+	if = {
+		limit = { has_country_flag = USA_amphibious_operations }
+		complete_national_focus = TNA_amphibious_operations
+		clr_country_flag = USA_amphibious_operations
+	}
+	if = {
+		limit = { has_country_flag = USA_advanced_mahanian_doctrine }
+		complete_national_focus = TNA_advanced_mahanian_doctrine
+		clr_country_flag = USA_advanced_mahanian_doctrine
+	}
+	if = {
+		limit = { has_country_flag = USA_advanced_basing }
+		complete_national_focus = TNA_advanced_basing
+		clr_country_flag = USA_advanced_basing
+	}
+	if = {
+		limit = { has_country_flag = USA_naval_radar }
+		complete_national_focus = TNA_naval_radar
+		clr_country_flag = USA_naval_radar
 	}
 }
 TNA_mexican_rubber = {

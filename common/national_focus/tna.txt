@@ -271,6 +271,10 @@ focus_tree = {
 		y = 3
 		cost = 10
 
+		bypass = {
+			has_country_flag = USA_manhattan_project
+		}
+
 		completion_reward = {
 			add_tech_bonus = {
 				name = TNA_manhattan_project
@@ -1884,9 +1888,9 @@ focus_tree = {
 			}
 		}
 	}
+
 ##### WAR PLANS #####
-	
-focus = {
+	focus = {
 		id = TNA_war_plans_division
 		icon = GFX_goal_generic_position_armies
 		x = 27

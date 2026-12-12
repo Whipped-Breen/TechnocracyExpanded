@@ -66,6 +66,13 @@ on_actions = {
 					}
 				}
 				TNA_join_technate = yes
+
+				if = {
+					limit = {
+						original_tag = JAP
+					}
+					
+				}
 			}
 		}
 	}
