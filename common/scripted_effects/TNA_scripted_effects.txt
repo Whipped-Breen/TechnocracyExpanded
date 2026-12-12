@@ -556,7 +556,7 @@ TNA_complete_same_focuses = {
 	}
 	if = {
 		limit = { has_country_flag = USA_defense_of_the_pacific }
-		complete_national_focus = TNA_defense_of_the_pacific
+		unlock_national_focus = TNA_defense_of_the_pacific
 		clr_country_flag = USA_defense_of_the_pacific
 	}
 	### WAR DEPARTMENT
