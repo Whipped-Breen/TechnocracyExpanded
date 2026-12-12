@@ -2346,16 +2346,10 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			create_corps_commander = {
-				name = "Alexander Vandegrift"
-				gfx = GFX_portrait_usa_alexander_vandegrift
-				skill = 3
-				attack_skill = 3
-				defense_skill = 1
-				planning_skill = 3
-				logistics_skill = 3
-				traits = { naval_invader }
+			hidden_effect = {
+				complete_national_focus = USA_intervention_in_asia
 			}
+			show_unit_leaders_tooltip = USA_alexander_vandegrift
 		}
 	}
 	focus = {
