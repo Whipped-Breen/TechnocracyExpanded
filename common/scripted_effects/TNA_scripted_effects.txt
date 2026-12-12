@@ -393,10 +393,6 @@ TNA_save_same_focuses = {
 		limit = { has_completed_focus = USA_us_air_force }
 		set_country_flag = USA_us_air_force
 	}
-	if = {
-		limit = { has_completed_focus = USA_manhattan_project }
-		set_country_flag = USA_manhattan_project
-	}
 	###
 	if = {
 		limit = { has_completed_focus = USA_two_ocean_navy_act }
