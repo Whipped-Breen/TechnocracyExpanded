@@ -701,7 +701,8 @@ country_event = {
 		}
 		set_cosmetic_tag = TAS_japan
 		add_ideas = JAP_hirohito
-		USA = { set_autonomy = { target = ROOT autonomy_state = autonomy_tech_partner } }
+		set_country_flag = technate
+		FROM = { set_autonomy = { target = ROOT autonomy_state = autonomy_tech_partner } }
 	}
 }
 

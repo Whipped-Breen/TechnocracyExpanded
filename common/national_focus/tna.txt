@@ -2220,18 +2220,29 @@ focus_tree = {
 		
 		available = {
 			is_faction_leader = yes
-			any_country = {
+			any_allied_country = {
 				has_country_flag = technate
-				is_in_faction_with = ROOT
+				OR = {
+					is_subject = no 
+					compare_autonomy_state > autonomy_tech_puppet
+					compare_autonomy_state > autonomy_colony
+				}
 			}
 		}
 		
 		completion_reward = {
 			add_to_tech_sharing_group = TNA_research_sphere
-			every_other_country = {
+			every_allied_country = {
 				limit = {
-					has_country_flag = technate
-					is_in_faction_with = ROOT
+					OR = {
+						has_country_flag = technate
+						original_tag = ENG
+					}
+					OR = {
+						is_subject = no 
+						compare_autonomy_state > autonomy_tech_puppet
+						compare_autonomy_state > autonomy_colony
+					}
 				}
 				add_to_tech_sharing_group = TNA_research_sphere
 			}
