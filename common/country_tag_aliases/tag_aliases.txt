@@ -201,7 +201,7 @@ TNA = {
 	has_country_flag = TNA_north_american_technate_flag
 }
 
-TUE = {
+TEU = {
 	original_tag = ENG
 	has_country_flag = technate
 }
