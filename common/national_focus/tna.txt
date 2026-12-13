@@ -2118,6 +2118,12 @@ focus_tree = {
 
 		completion_reward = {
 			add_ideas = USA_intervention_in_europe
+			IF = {
+				limit = {
+					has_dlc = "La Resistance"
+				}
+				USA_create_george_musulin_operative = yes
+			}
 		}
 	}
 	focus = {
@@ -3438,16 +3444,16 @@ focus_tree = {
 	}
 	focus = {
 		id = TNA_lockheed_P_80
-		icon = GFX_goal_generic_air_fighter2
+		icon = GFX_focus_generic_jet_planes
 		x = 0
 		y = 5
 		prerequisite = { focus = TNA_escort_fighters }
 		relative_position_id = TNA_air_war_plans_division
 		cost = 10
 
-		#ai_will_do = {
-		#	factor = 1
-		#}
+		ai_will_do = {
+			factor = 1
+		}
 
 		available = {
 
